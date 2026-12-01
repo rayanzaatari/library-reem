@@ -1,0 +1,56 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "LibrarySystem.Infrastructure/1.0.0": {
+        "dependencies": {
+          "LibrarySystem.Application": "1.0.0",
+          "LibrarySystem.Domain": "1.0.0"
+        },
+        "runtime": {
+          "LibrarySystem.Infrastructure.dll": {}
+        }
+      },
+      "LibrarySystem.Application/1.0.0": {
+        "dependencies": {
+          "LibrarySystem.Domain": "1.0.0"
+        },
+        "runtime": {
+          "LibrarySystem.Application.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "LibrarySystem.Domain/1.0.0": {
+        "runtime": {
+          "LibrarySystem.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "LibrarySystem.Infrastructure/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "LibrarySystem.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "LibrarySystem.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

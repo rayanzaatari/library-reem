@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="LibrarySystem.Application/LibrarySystem.Application.csproj" />
+  <Project Path="LibrarySystem.Domain/LibrarySystem.Domain.csproj" />
+  <Project Path="LibrarySystem.Infrastructure/LibrarySystem.Infrastructure.csproj" />
+  <Project Path="LibrarySystem.Tests/LibrarySystem.Tests.csproj" Id="cdf820e0-e84a-48e7-9aa0-75cd593496c8" />
+  <Project Path="LibrarySystem.Web/LibrarySystem.Web.csproj" />
+</Solution>

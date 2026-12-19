@@ -23,6 +23,14 @@ builder.Services
 builder.Services.AddRazorPages();
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    var cultures = new[] { "en", "ar", "fr" };
+    options.SetDefaultCulture("en");
+    options.AddSupportedCultures(cultures);
+    options.AddSupportedUICultures(cultures);
+});
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -42,6 +50,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseRouting();
+app.UseRequestLocalization();
 
 app.UseAuthentication();
 app.UseAuthorization();
@@ -59,6 +68,7 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.Run();
+
 
 
 

@@ -42,7 +42,14 @@
         <a class="nav-link text-dark" asp-area="" asp-page="/Admin/Index">@Localizer["Admin"]</a>
     </li>
 }
-</ul>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-page="/Admin/Users/Index">@Localizer["Users"]</a>
+                        </li>
+                    }
+                </ul>
                 </div>
 <form asp-controller="Localization" asp-action="SetLanguage" method="post" class="d-flex align-items-center ms-auto">
     <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
@@ -74,6 +81,7 @@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+
 
 
 

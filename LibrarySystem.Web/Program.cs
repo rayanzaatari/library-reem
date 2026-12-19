@@ -22,6 +22,13 @@ builder.Services
 
 builder.Services.AddRazorPages();
 
+builder.Services.AddControllersWithViews();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+});
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -41,7 +48,17 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 app.MapRazorPages()
-   .WithStaticAssets();
+.WithStaticAssets();
+app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}");
+
+using (var scope = app.Services.CreateScope())
+{
+    await LibrarySystem.Infrastructure.Identity.IdentitySeeder.SeedAsync(
+        scope.ServiceProvider,
+        app.Configuration);
+}
 
 app.Run();
+
+
 

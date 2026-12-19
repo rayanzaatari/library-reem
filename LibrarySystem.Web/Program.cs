@@ -1,3 +1,5 @@
+﻿using LibrarySystem.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity;
 using LibrarySystem.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,6 +12,14 @@ builder.Services.AddDbContext<LibraryDbContext>(options =>
     options.UseSqlServer(connectionString));
 
 // Add services to the container.
+builder.Services
+    .AddIdentity<ApplicationUser, IdentityRole>(options =>
+    {
+        options.User.RequireUniqueEmail = true;
+    })
+    .AddEntityFrameworkStores<LibraryDbContext>()
+    .AddDefaultTokenProviders();
+
 builder.Services.AddRazorPages();
 
 var app = builder.Build();
@@ -26,6 +36,7 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
@@ -33,3 +44,4 @@ app.MapRazorPages()
    .WithStaticAssets();
 
 app.Run();
+

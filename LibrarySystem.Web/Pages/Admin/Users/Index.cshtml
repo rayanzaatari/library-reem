@@ -1,0 +1,84 @@
+﻿@page
+@model LibrarySystem.Web.Pages.Admin.Users.IndexModel
+@{
+    ViewData["Title"] = "User Management";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">User Management</h1>
+    <a asp-page="Create" class="btn btn-primary">Create Librarian</a>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+{
+    <div class="alert alert-success">@Model.StatusMessage</div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Full Name</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Change Role</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var user in Model.Users)
+    {
+        <tr>
+            <td>@user.Email</td>
+            <td>@user.FullName</td>
+            <td>@user.Role</td>
+            <td>
+                @if (user.IsActive)
+                {
+                    <span class="badge bg-success">Active</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">Inactive</span>
+                }
+            </td>
+            <td>
+                <form method="post" asp-page-handler="ChangeRole" class="d-flex gap-2">
+                    <input type="hidden" name="userId" value="@user.Id" />
+                    <select name="newRole" class="form-select form-select-sm" style="width: auto;">
+                        @foreach (var role in Model.Roles)
+                        {
+                            var disabled = user.IsCurrentUser && role != "Admin";
+                            <option value="@role" selected="@(role == user.Role)" disabled="@disabled">@role</option>
+                        }
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
+                </form>
+            </td>
+            <td>
+                <form method="post" asp-page-handler="ToggleActive" class="d-inline">
+                    <input type="hidden" name="userId" value="@user.Id" />
+                    @if (user.IsActive)
+                    {
+                        <button type="submit"
+                                class="btn btn-sm btn-outline-danger"
+                                disabled="@user.IsCurrentUser">
+                            Deactivate
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="submit" class="btn btn-sm btn-outline-success">
+                            Activate
+                        </button>
+                    }
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

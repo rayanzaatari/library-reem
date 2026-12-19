@@ -1,4 +1,7 @@
-﻿using LibrarySystem.Infrastructure.Identity;
+﻿using LibrarySystem.Infrastructure.Services;
+using LibrarySystem.Infrastructure.Repositories;
+using LibrarySystem.Application.Interfaces;
+using LibrarySystem.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using LibrarySystem.Infrastructure;
 using Microsoft.EntityFrameworkCore;
@@ -11,6 +14,11 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<LibraryDbContext>(options =>
     options.UseSqlServer(connectionString));
 
+
+builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<IAuthorService, AuthorService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 // Add services to the container.
 builder.Services
     .AddIdentity<ApplicationUser, IdentityRole>(options =>
@@ -68,6 +76,8 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.Run();
+
+
 
 
 

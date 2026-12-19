@@ -1,0 +1,41 @@
+﻿@page
+@model LibrarySystem.Web.Pages.Authors.IndexModel
+@{
+    ViewData["Title"] = "Authors";
+}
+
+<h1>Authors</h1>
+
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger" role="alert">@errorMessage</div>
+}
+@if (TempData["StatusMessage"] is string statusMessage)
+{
+    <div class="alert alert-success" role="alert">@statusMessage</div>
+}
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Add Author</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var author in Model.Authors)
+    {
+        <tr>
+            <td>@author.Name</td>
+            <td>
+                <a asp-page="Edit" asp-route-id="@author.Id">Edit</a> |
+                <a asp-page="Delete" asp-route-id="@author.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

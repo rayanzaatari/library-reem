@@ -1,0 +1,42 @@
+﻿using LibrarySystem.Application.DTOs;
+using LibrarySystem.Application.Interfaces;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace LibrarySystem.Web.Pages.Books;
+
+public sealed class DeleteModel(IBookService bookService) : PageModel
+{
+    public BookDto? Book { get; private set; }
+
+    [BindProperty]
+    public int Id { get; set; }
+
+    [TempData]
+    public string? StatusMessage { get; set; }
+
+    public async Task<IActionResult> OnGetAsync(int id, CancellationToken cancellationToken)
+    {
+        Book = await bookService.GetByIdAsync(id, cancellationToken);
+        if (Book is null)
+            return NotFound();
+
+        Id = Book.Id;
+        return Page();
+    }
+
+    public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
+    {
+        var result = await bookService.DeleteAsync(Id, cancellationToken);
+        if (!result.Succeeded)
+        {
+            Book = await bookService.GetByIdAsync(Id, cancellationToken);
+            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? "Unable to delete book.");
+            return Page();
+        }
+
+        StatusMessage = "Book deleted.";
+        return RedirectToPage("Index");
+    }
+}
+

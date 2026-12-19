@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.EntityFrameworkCore;
+using LibrarySystem.Domain.Entities;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -52,5 +54,25 @@ public static class IdentitySeeder
         {
             await userManager.AddToRoleAsync(adminUser, AppRoles.Admin);
         }
+        var dbContext = services.GetRequiredService<LibraryDbContext>();
+
+        if (!await dbContext.Authors.AnyAsync())
+        {
+            dbContext.Authors.AddRange(
+                new Author("George Orwell"),
+                new Author("Jane Austen")
+            );
+        }
+
+        if (!await dbContext.Categories.AnyAsync())
+        {
+            dbContext.Categories.AddRange(
+                new Category("Fiction"),
+                new Category("Technology")
+            );
+        }
+
+        await dbContext.SaveChangesAsync();
     }
+
 }

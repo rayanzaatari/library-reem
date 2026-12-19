@@ -1,0 +1,142 @@
+using LibrarySystem.Domain.Common;
+using LibrarySystem.Application.DTOs;
+using LibrarySystem.Application.Interfaces;
+using LibrarySystem.Domain.Entities;
+using LibrarySystem.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+
+namespace LibrarySystem.Infrastructure.Services;
+
+public sealed class BookService(IBookRepository repository, LibraryDbContext dbContext) : IBookService
+{
+    public async Task<IReadOnlyList<BookDto>> GetAllAsync(
+        string? search = null,
+        int? categoryId = null,
+        int? authorId = null,
+        CancellationToken cancellationToken = default)
+    {
+        var books = await repository.GetAllAsync(search, categoryId, authorId, cancellationToken);
+        return books.Select(MapToDto).ToList();
+    }
+
+    public async Task<BookDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var book = await repository.GetByIdAsync(id, cancellationToken);
+        return book is null ? null : MapToDto(book);
+    }
+
+    public async Task<OperationResult> CreateAsync(CreateBookDto dto, CancellationToken cancellationToken = default)
+    {
+        if (dto.TotalCopies < 0)
+            return OperationResult.Conflict("Total copies cannot be negative.");
+
+        if (!await repository.AuthorExistsAsync(dto.AuthorId, cancellationToken))
+            return OperationResult.NotFound("Author not found.");
+
+        if (!await repository.CategoryExistsAsync(dto.CategoryId, cancellationToken))
+            return OperationResult.NotFound("Category not found.");
+
+        if (await repository.IsbnExistsAsync(dto.Isbn, cancellationToken: cancellationToken))
+            return OperationResult.Conflict("A book with this ISBN already exists.");
+
+        try
+        {
+            var book = new Book(dto.Isbn, dto.Title, dto.AuthorId, dto.CategoryId, dto.TotalCopies);
+            await repository.AddAsync(book, cancellationToken);
+            await repository.SaveChangesAsync(cancellationToken);
+            return OperationResult.Ok();
+        }
+        catch (DomainException ex)
+        {
+            return OperationResult.Conflict(ex.Message);
+        }
+        catch (DbUpdateException)
+        {
+            return OperationResult.Conflict("Unable to save book due to a database constraint (possibly duplicate ISBN).");
+        }
+    }
+
+    public async Task<OperationResult> UpdateAsync(int id, UpdateBookDto dto, CancellationToken cancellationToken = default)
+    {
+        if (dto.TotalCopies < 0)
+            return OperationResult.Conflict("Total copies cannot be negative.");
+
+        var book = await repository.GetByIdAsync(id, cancellationToken);
+        if (book is null)
+            return OperationResult.NotFound("Book not found.");
+
+        if (!await repository.AuthorExistsAsync(dto.AuthorId, cancellationToken))
+            return OperationResult.NotFound("Author not found.");
+
+        if (!await repository.CategoryExistsAsync(dto.CategoryId, cancellationToken))
+            return OperationResult.NotFound("Category not found.");
+
+        if (await repository.IsbnExistsAsync(dto.Isbn, id, cancellationToken))
+            return OperationResult.Conflict("A book with this ISBN already exists.");
+
+        var checkedOutCopies = book.TotalCopies - book.AvailableCopies;
+        if (dto.TotalCopies < checkedOutCopies)
+            return OperationResult.Conflict("Total copies cannot be less than currently loaned copies.");
+
+        var entry = dbContext.Entry(book);
+        if (dto.RowVersion is null || dto.RowVersion.Length == 0)
+            return OperationResult.Conflict("Missing concurrency token. Please reload and try again.");
+
+        entry.Property(nameof(Book.RowVersion)).OriginalValue = dto.RowVersion;
+
+        entry.Property(nameof(Book.Title)).CurrentValue = dto.Title.Trim();
+        entry.Property(nameof(Book.Isbn)).CurrentValue = dto.Isbn.Trim();
+        entry.Property(nameof(Book.AuthorId)).CurrentValue = dto.AuthorId;
+        entry.Property(nameof(Book.CategoryId)).CurrentValue = dto.CategoryId;
+        entry.Property(nameof(Book.TotalCopies)).CurrentValue = dto.TotalCopies;
+        entry.Property(nameof(Book.AvailableCopies)).CurrentValue = dto.TotalCopies - checkedOutCopies;
+
+        try
+        {
+            await repository.SaveChangesAsync(cancellationToken);
+            return OperationResult.Ok();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return OperationResult.Conflict("This book was modified by another user. Please reload and try again.");
+        }
+        catch (DbUpdateException)
+        {
+            return OperationResult.Conflict("Unable to update book due to a database constraint (possibly duplicate ISBN).");
+        }
+    }
+
+    public async Task<OperationResult> DeleteAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var book = await repository.GetByIdAsync(id, cancellationToken);
+        if (book is null)
+            return OperationResult.NotFound("Book not found.");
+
+        if (await repository.HasActiveLoansAsync(id, cancellationToken))
+            return OperationResult.Conflict("Cannot delete a book that has active loans.");
+
+        try
+        {
+            await repository.RemoveAsync(book, cancellationToken);
+            return OperationResult.Ok();
+        }
+        catch (DbUpdateException)
+        {
+            return OperationResult.Conflict("Cannot delete this book because it is referenced by existing records.");
+        }
+    }
+
+    private static BookDto MapToDto(Book book) => new(
+        book.Id,
+        book.Title,
+        book.Isbn,
+        book.AuthorId,
+        book.Author?.FullName ?? string.Empty,
+        book.CategoryId,
+        book.Category?.Name ?? string.Empty,
+        book.TotalCopies,
+        book.AvailableCopies,
+        book.RowVersion);
+}
+
+

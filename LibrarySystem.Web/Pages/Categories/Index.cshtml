@@ -1,0 +1,41 @@
+﻿@page
+@model LibrarySystem.Web.Pages.Categories.IndexModel
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<h1>Categories</h1>
+
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger" role="alert">@errorMessage</div>
+}
+@if (TempData["StatusMessage"] is string statusMessage)
+{
+    <div class="alert alert-success" role="alert">@statusMessage</div>
+}
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Add Category</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var category in Model.Categories)
+    {
+        <tr>
+            <td>@category.Name</td>
+            <td>
+                <a asp-page="Edit" asp-route-id="@category.Id">Edit</a> |
+                <a asp-page="Delete" asp-route-id="@category.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

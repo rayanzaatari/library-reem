@@ -1,7 +1,7 @@
 ﻿@page
 @model LibrarySystem.Web.Pages.Loans.IndexModel
 @{
-    ViewData["Title"] = "Issue Loan";
+    ViewData["Title"] = "Loans";
 }
 
 <h1>Issue Loan</h1>
@@ -13,7 +13,7 @@
 
 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-<form method="post">
+<form method="post" class="mb-5">
     <div class="mb-3">
         <label asp-for="BorrowerId" class="form-label">Borrower</label>
         <select asp-for="BorrowerId" asp-items="Model.Borrowers" class="form-select">
@@ -32,3 +32,75 @@
 
     <button type="submit" class="btn btn-primary">Issue Loan</button>
 </form>
+
+<h2>Overdue Loans</h2>
+@if (Model.OverdueLoans.Count == 0)
+{
+    <p class="text-muted">No overdue loans.</p>
+}
+else
+{
+    <table class="table table-bordered table-sm mb-5">
+        <thead>
+            <tr>
+                <th>Book</th>
+                <th>Borrower</th>
+                <th>Due (UTC)</th>
+                <th>Days Overdue</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var loan in Model.OverdueLoans)
+            {
+                <tr class="table-danger">
+                    <td>@loan.BookTitle</td>
+                    <td>@loan.BorrowerId</td>
+                    <td>@loan.DueAtUtc.ToString("yyyy-MM-dd")</td>
+                    <td>@loan.DaysOverdue</td>
+                    <td>
+                        <form method="post" asp-page-handler="Return" asp-route-loanId="@loan.LoanId" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-warning">Return</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h2>Active Loans</h2>
+@if (Model.ActiveLoans.Count == 0)
+{
+    <p class="text-muted">No active loans.</p>
+}
+else
+{
+    <table class="table table-striped table-sm">
+        <thead>
+            <tr>
+                <th>Book</th>
+                <th>Borrower</th>
+                <th>Borrowed (UTC)</th>
+                <th>Due (UTC)</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var loan in Model.ActiveLoans)
+            {
+                <tr>
+                    <td>@loan.BookTitle</td>
+                    <td>@loan.BorrowerLabel</td>
+                    <td>@loan.BorrowedAtUtc.ToString("yyyy-MM-dd")</td>
+                    <td>@loan.DueAtUtc.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        <form method="post" asp-page-handler="Return" asp-route-loanId="@loan.LoanId" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-primary">Return</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -66,4 +66,10 @@
   <data name="InvalidCredentials" xml:space="preserve">
     <value>E-mail ou mot de passe invalide.</value>
   </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Administrateur</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>Utilisateur</value>
+  </data>
 </root>

@@ -40,21 +40,24 @@ public class IndexModel : PageModel
 
     public List<SelectListItem> Borrowers { get; private set; } = [];
     public List<SelectListItem> Books { get; private set; } = [];
+    public List<ActiveLoanRow> ActiveLoans { get; private set; } = [];
+    public IReadOnlyList<OverdueLoanDto> OverdueLoans { get; private set; } = [];
 
     [TempData]
     public string? StatusMessage { get; set; }
 
     public async Task OnGetAsync(CancellationToken ct)
     {
-        await LoadSelectListsAsync(ct);
+        await LoadPageDataAsync(ct);
     }
 
     public async Task<IActionResult> OnPostAsync(CancellationToken ct)
     {
-        await LoadSelectListsAsync(ct);
-
         if (!ModelState.IsValid || BookId is null)
+        {
+            await LoadPageDataAsync(ct);
             return Page();
+        }
 
         var result = await _loanService.IssueAsync(
             new IssueLoanRequest(BookId.Value, BorrowerId),
@@ -62,11 +65,8 @@ public class IndexModel : PageModel
 
         if (!result.Succeeded)
         {
-            var localizedError = !string.IsNullOrWhiteSpace(result.ErrorCode)
-                ? _localizer[result.ErrorCode].Value
-                : result.ErrorMessage ?? "Could not issue loan.";
-
-            ModelState.AddModelError(string.Empty, localizedError);
+            AddLocalizedError(result);
+            await LoadPageDataAsync(ct);
             return Page();
         }
 
@@ -74,7 +74,31 @@ public class IndexModel : PageModel
         return RedirectToPage();
     }
 
-    private async Task LoadSelectListsAsync(CancellationToken ct)
+    public async Task<IActionResult> OnPostReturnAsync(int loanId, CancellationToken ct)
+    {
+        var result = await _loanService.ReturnAsync(new ReturnLoanRequest(loanId), ct);
+
+        if (!result.Succeeded)
+        {
+            AddLocalizedError(result);
+            await LoadPageDataAsync(ct);
+            return Page();
+        }
+
+        StatusMessage = _localizer["Loan_ReturnedSuccess"].Value;
+        return RedirectToPage();
+    }
+
+    private void AddLocalizedError(LoanOperationResult result)
+    {
+        var message = !string.IsNullOrWhiteSpace(result.ErrorCode)
+            ? _localizer[result.ErrorCode].Value
+            : result.ErrorMessage ?? "Operation failed.";
+
+        ModelState.AddModelError(string.Empty, message);
+    }
+
+    private async Task LoadPageDataAsync(CancellationToken ct)
     {
         Books = await _db.Books
             .OrderBy(b => b.Title)
@@ -93,6 +117,36 @@ public class IndexModel : PageModel
                 Text = u.Email ?? u.UserName ?? u.Id
             })
             .ToListAsync(ct);
+
+        var borrowerLookup = Borrowers.ToDictionary(b => b.Value, b => b.Text);
+
+        ActiveLoans = await _db.Loans
+            .AsNoTracking()
+            .Include(l => l.Book)
+            .Where(l => l.ReturnedAtUtc == null)
+            .OrderBy(l => l.DueAtUtc)
+            .Select(l => new ActiveLoanRow(
+                l.Id,
+                l.Book != null ? l.Book.Title : string.Empty,
+                borrowerLookup.ContainsKey(l.BorrowerId) ? borrowerLookup[l.BorrowerId] : l.BorrowerId,
+                l.BorrowedAtUtc,
+                l.DueAtUtc))
+            .ToListAsync(ct);
+
+        var overdue = await _loanService.GetOverdueAsync(ct);
+        OverdueLoans = overdue
+            .Select(o => o with
+            {
+                BorrowerId = borrowerLookup.ContainsKey(o.BorrowerId) ? borrowerLookup[o.BorrowerId] : o.BorrowerId
+            })
+            .ToList();
     }
+
+    public record ActiveLoanRow(
+        int LoanId,
+        string BookTitle,
+        string BorrowerLabel,
+        DateTime BorrowedAtUtc,
+        DateTime DueAtUtc);
 }
 

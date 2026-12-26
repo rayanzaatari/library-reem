@@ -1,4 +1,5 @@
-﻿using LibrarySystem.Application.Interfaces;
+﻿using Microsoft.Extensions.Logging;
+using LibrarySystem.Application.Interfaces;
 using LibrarySystem.Domain.Common;
 using LibrarySystem.Domain.Entities;
 using LibrarySystem.Infrastructure.Persistence;
@@ -11,11 +12,13 @@ public class LoanService : ILoanService
     private const int MaxActiveLoansPerBorrower = 3;
     private readonly LibraryDbContext _db;
     private readonly TimeProvider _timeProvider;
+    private readonly ILogger<LoanService> _logger;
 
-    public LoanService(LibraryDbContext db, TimeProvider timeProvider)
+    public LoanService(LibraryDbContext db, TimeProvider timeProvider, ILogger<LoanService> logger)
     {
         _db = db;
         _timeProvider = timeProvider;
+        _logger = logger;
     }
 
     public async Task<LoanOperationResult> IssueAsync(IssueLoanRequest request, CancellationToken ct = default)
@@ -85,8 +88,9 @@ public class LoanService : ILoanService
         {
             await _db.SaveChangesAsync(ct);
         }
-        catch (DbUpdateConcurrencyException)
+        catch (DbUpdateConcurrencyException ex)
         {
+            _logger.LogWarning(ex, "Concurrency conflict while returning loan {LoanId} for book {BookId}.", loan.Id, loan.BookId);
             return new LoanOperationResult(false, "Concurrency_Conflict", "Stock changed while returning the loan. Please retry.");
         }
 
@@ -113,3 +117,4 @@ public class LoanService : ILoanService
             .ToListAsync(ct);
     }
 }
+

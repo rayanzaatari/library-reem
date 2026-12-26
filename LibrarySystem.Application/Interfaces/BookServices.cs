@@ -1,4 +1,4 @@
-﻿using LibrarySystem.Domain.Entities;
+using LibrarySystem.Domain.Entities;
 using LibrarySystem.Application.DTOs;
 
 namespace LibrarySystem.Application.Interfaces;
@@ -30,6 +30,13 @@ public sealed record UpdateBookDto(
     int TotalCopies,
     byte[] RowVersion);
 
+public sealed record StockMovementDto(
+    int Id,
+    int BookId,
+    int Quantity,
+    string Reason,
+    string CreatedByUserId,
+    DateTime CreatedAtUtc);
 public interface IBookService
 {
     Task<IReadOnlyList<BookDto>> GetAllAsync(string? search = null, int? categoryId = null, int? authorId = null, CancellationToken cancellationToken = default);
@@ -37,6 +44,8 @@ public interface IBookService
     Task<OperationResult> CreateAsync(CreateBookDto dto, CancellationToken cancellationToken = default);
     Task<OperationResult> UpdateAsync(int id, UpdateBookDto dto, CancellationToken cancellationToken = default);
     Task<OperationResult> DeleteAsync(int id, CancellationToken cancellationToken = default);
+    Task<OperationResult> AdjustStockAsync(int bookId, int quantityDelta, string reason, string createdByUserId, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<StockMovementDto>> GetStockMovementsAsync(int bookId, CancellationToken cancellationToken = default);
 }
 
 public interface IBookRepository

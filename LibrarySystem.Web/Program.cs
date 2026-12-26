@@ -22,6 +22,7 @@ builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IBookRepository, BookRepository>();
 builder.Services.AddScoped<IBookService, BookService>();
 builder.Services.AddScoped<ILoanService, LoanService>();
+builder.Services.AddScoped<IBorrowerLoanQueryService, BorrowerLoanQueryService>();
 builder.Services.AddSingleton(TimeProvider.System);
 // Add services to the container.
 builder.Services
@@ -80,6 +81,7 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.Run();
+
 
 
 

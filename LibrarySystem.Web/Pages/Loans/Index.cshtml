@@ -1,0 +1,34 @@
+﻿@page
+@model LibrarySystem.Web.Pages.Loans.IndexModel
+@{
+    ViewData["Title"] = "Issue Loan";
+}
+
+<h1>Issue Loan</h1>
+
+@if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+{
+    <div class="alert alert-success">@Model.StatusMessage</div>
+}
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="BorrowerId" class="form-label">Borrower</label>
+        <select asp-for="BorrowerId" asp-items="Model.Borrowers" class="form-select">
+            <option value="">-- Select borrower --</option>
+        </select>
+        <span asp-validation-for="BorrowerId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="BookId" class="form-label">Book</label>
+        <select asp-for="BookId" asp-items="Model.Books" class="form-select">
+            <option value="">-- Select book --</option>
+        </select>
+        <span asp-validation-for="BookId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Issue Loan</button>
+</form>

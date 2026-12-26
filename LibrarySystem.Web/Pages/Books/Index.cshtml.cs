@@ -42,5 +42,47 @@ public sealed class IndexModel(
         AuthorOptions = new SelectList(authors.OrderBy(a => a.Name), "Id", "Name", AuthorId);
         CategoryOptions = new SelectList(categories.OrderBy(c => c.Name), "Id", "Name", CategoryId);
     }
-}
 
+    [BindProperty]
+    public int AdjustBookId { get; set; }
+
+    [BindProperty]
+    public int QuantityDelta { get; set; }
+
+    [BindProperty]
+    public string StockReason { get; set; } = string.Empty;
+
+    [TempData]
+    public string? ErrorMessage { get; set; }
+
+    public int? SelectedBookId { get; private set; }
+    public IReadOnlyList<StockMovementDto> StockMovements { get; private set; } = [];
+
+    public async Task<IActionResult> OnPostAdjustStockAsync(CancellationToken cancellationToken)
+    {
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
+            ?? User.Identity?.Name
+            ?? "system";
+
+        var result = await bookService.AdjustStockAsync(
+            AdjustBookId,
+            QuantityDelta,
+            StockReason,
+            userId,
+            cancellationToken);
+
+        if (!result.Succeeded)
+            ErrorMessage = "Stock adjustment failed. Check quantity, reason, and available copies.";
+        else
+            StatusMessage = "Stock updated.";
+
+        return RedirectToPage(new { Search, AuthorId, CategoryId, bookId = AdjustBookId });
+    }
+
+    public async Task OnGetMovementsAsync(int bookId, CancellationToken cancellationToken)
+    {
+        SelectedBookId = bookId;
+        StockMovements = await bookService.GetStockMovementsAsync(bookId, cancellationToken);
+        await OnGetAsync(cancellationToken);
+    }
+}

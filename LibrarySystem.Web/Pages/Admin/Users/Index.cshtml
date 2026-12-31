@@ -34,8 +34,8 @@
     {
         <tr>
             <td>@user.Email</td>
-            <td>@user.FullName</td>
-            <td>@user.Role</td>
+            <td>@LocalizeUserFullName(user.FullName)</td>
+            <td>@LocalizeRoleName(user.Role)</td>
             <td>
                 @if (user.IsActive)
                 {
@@ -53,7 +53,7 @@
                         @foreach (var role in Model.Roles)
                         {
                             var disabled = user.IsCurrentUser && role != "Admin";
-                            <option value="@role" selected="@(role == user.Role)" disabled="@disabled">@role</option>
+                            <option value="@role" selected="@(role == user.Role)" disabled="@disabled">@LocalizeRoleName(role)</option>
                         }
                     </select>
                     <button type="submit" class="btn btn-sm btn-outline-primary">@Localizer["AdminUsers_Save"]</button>
@@ -82,3 +82,18 @@
     }
     </tbody>
 </table>
+
+@functions {
+    private string LocalizeRoleName(string? role) => (role ?? string.Empty).Trim() switch
+    {
+        "Admin" => Localizer["Role_Admin"].Value,
+        "Librarian" => Localizer["Role_Librarian"].Value,
+        "Member" => Localizer["Role_Member"].Value,
+        _ => role ?? string.Empty
+    };
+
+    private string LocalizeUserFullName(string? fullName) =>
+        string.Equals(fullName?.Trim(), "Library Admin", StringComparison.OrdinalIgnoreCase)
+            ? Localizer["AdminUsers_LibraryAdmin"].Value
+            : fullName ?? string.Empty;
+}

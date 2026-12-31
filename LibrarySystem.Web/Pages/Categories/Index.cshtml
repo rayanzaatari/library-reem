@@ -1,5 +1,3 @@
-;
-}
 @page
 @model LibrarySystem.Web.Pages.Categories.IndexModel
 @{
@@ -43,10 +41,19 @@
 </table>
 
 @functions {
-    private string LocalizeCategoryName(string? name) => name?.Trim().ToLowerInvariant() switch
+    private string LocalizeCategoryName(string? name)
     {
-        "fiction" => Localizer["Category_Fiction"].Value,
-        "non-fiction" => Localizer["Category_NonFiction"].Value,
-        "technology" => Localizer["Category_Technology"].Value,
-        _ => name ?? string.Empty
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return string.Empty;
+        }
+
+        return name.Trim().ToLowerInvariant() switch
+        {
+            "fiction" => Localizer["Category_Fiction"].Value,
+            "non-fiction" => Localizer["Category_NonFiction"].Value,
+            "technology" => Localizer["Category_Technology"].Value,
+            _ => name
+        };
     }
+}

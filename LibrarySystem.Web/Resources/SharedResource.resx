@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -81,4 +81,207 @@
   <data name="BackToHome" xml:space="preserve">
     <value>Back to Home</value>
   </data>
-</root>
+  <data name="Loan_IssuedSuccess" xml:space="preserve">
+    <value>Loan issued successfully.</value>
+  </data>
+  <data name="Loan_ReturnedSuccess" xml:space="preserve">
+    <value>Loan returned successfully.</value>
+  </data>
+  <data name="Loan_DuplicateBook" xml:space="preserve">
+    <value>This borrower already has an active loan for this book.</value>
+  </data>
+  <data name="Loans_ActiveLoans" xml:space="preserve">
+    <value>Active Loans</value>
+  </data>
+  <data name="Loans_NoOverdue" xml:space="preserve">
+    <value>No overdue loans.</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="Common_Borrower" xml:space="preserve">
+    <value>Borrower</value>
+  </data>
+  <data name="Loans" xml:space="preserve">
+    <value>Loans</value>
+  </data>
+  <data name="Loans_DueUtc" xml:space="preserve">
+    <value>Due (UTC)</value>
+  </data>
+  <data name="Loans_IssueLoan" xml:space="preserve">
+    <value>Issue Loan</value>
+  </data>
+  <data name="Loans_BorrowedUtc" xml:space="preserve">
+    <value>Borrowed (UTC)</value>
+  </data>
+  <data name="Loans_DaysOverdue" xml:space="preserve">
+    <value>Days Overdue</value>
+  </data>
+  <data name="Common_Book" xml:space="preserve">
+    <value>Book</value>
+  </data>
+  <data name="Account_NoPermission" xml:space="preserve">
+    <value>You do not have permission to view this page.</value>
+  </data>
+  <data name="Authors" xml:space="preserve">
+    <value>Authors</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="Loans_OverdueLoans" xml:space="preserve">
+    <value>Overdue Loans</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Common_Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Loans_NoActive" xml:space="preserve">
+    <value>No active loans.</value>
+  </data>
+  <data name="Books" xml:space="preserve">
+    <value>Books</value>
+  </data>
+  <data name="Account_SignIn" xml:space="preserve">
+    <value>Sign In</value>
+  </data>
+  <data name="Account_NeedAccount" xml:space="preserve">
+    <value>Create an account</value>
+  </data>
+  <data name="Loans_ReturnLoan" xml:space="preserve">
+    <value>Return Loan</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Common_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Account_HaveAccount" xml:space="preserve">
+    <value>Already have an account? Sign in</value>
+  </data>
+  <data name="Account_CreateAccount" xml:space="preserve">
+    <value>Create Account</value>
+  </data>
+  <data name="Categories_AddCategory" xml:space="preserve">
+    <value>Add Category</value>
+  </data>
+  <data name="Account_Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="Category_UpdateFailed" xml:space="preserve">
+    <value>Unable to update category.</value>
+  </data>
+  <data name="Author_Created" xml:space="preserve">
+    <value>Author created.</value>
+  </data>
+  <data name="Category_Deleted" xml:space="preserve">
+    <value>Category deleted.</value>
+  </data>
+  <data name="Author_Updated" xml:space="preserve">
+    <value>Author updated.</value>
+  </data>
+  <data name="Author_UpdateFailed" xml:space="preserve">
+    <value>Unable to update author.</value>
+  </data>
+  <data name="Book_UpdateFailed" xml:space="preserve">
+    <value>Unable to update book.</value>
+  </data>
+  <data name="Admin_CannotDeactivateSelf" xml:space="preserve">
+    <value>You cannot deactivate your own Admin account.</value>
+  </data>
+  <data name="Author_Deleted" xml:space="preserve">
+    <value>Author deleted.</value>
+  </data>
+  <data name="Category_Created" xml:space="preserve">
+    <value>Category created.</value>
+  </data>
+  <data name="Books_StockAdjustFailed" xml:space="preserve">
+    <value>Stock adjustment failed. Check quantity, reason, and available copies.</value>
+  </data>
+  <data name="Book_CreateFailed" xml:space="preserve">
+    <value>Unable to create book.</value>
+  </data>
+  <data name="Operation_Failed" xml:space="preserve">
+    <value>Operation failed.</value>
+  </data>
+  <data name="Category_DeleteFailed" xml:space="preserve">
+    <value>Cannot delete category.</value>
+  </data>
+  <data name="Category_Updated" xml:space="preserve">
+    <value>Category updated.</value>
+  </data>
+  <data name="Author_CreateFailed" xml:space="preserve">
+    <value>Unable to create author.</value>
+  </data>
+  <data name="Author_DeleteFailed" xml:space="preserve">
+    <value>Cannot delete author.</value>
+  </data>
+  <data name="ISBN" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="Book_DeleteFailed" xml:space="preserve">
+    <value>Unable to delete book.</value>
+  </data>
+  <data name="Category_CreateFailed" xml:space="preserve">
+    <value>Unable to create category.</value>
+  </data>
+  <data name="Admin_UserStatusUpdateFailed" xml:space="preserve">
+    <value>Failed to update user status.</value>
+  </data>
+<data name="Nav_Users" xml:space="preserve"><value>Users</value></data>
+<data name="Home_Title" xml:space="preserve"><value>Home page</value></data>
+<data name="Home_Welcome" xml:space="preserve"><value>Welcome</value></data>
+<data name="Home_LearnAbout" xml:space="preserve"><value>Learn about</value></data>
+<data name="Home_AspNetLink" xml:space="preserve"><value>building Web apps with ASP.NET Core</value></data>
+<data name="Privacy_Title" xml:space="preserve"><value>Privacy Policy</value></data>
+<data name="Privacy_Body" xml:space="preserve"><value>Use this page to detail your site's privacy policy.</value></data>
+<data name="Books_Title" xml:space="preserve"><value>Books</value></data>
+<data name="Books_Add" xml:space="preserve"><value>Add Book</value></data>
+<data name="Books_SearchPlaceholder" xml:space="preserve"><value>Search title or ISBN...</value></data>
+<data name="Books_AllAuthors" xml:space="preserve"><value>All Authors</value></data>
+<data name="Books_AllCategories" xml:space="preserve"><value>All Categories</value></data>
+<data name="Books_Filter" xml:space="preserve"><value>Filter</value></data>
+<data name="Books_Reset" xml:space="preserve"><value>Reset</value></data>
+<data name="Books_ColTitle" xml:space="preserve"><value>Title</value></data>
+<data name="Books_ColISBN" xml:space="preserve"><value>ISBN</value></data>
+<data name="Books_ColAuthor" xml:space="preserve"><value>Author</value></data>
+<data name="Books_ColCategory" xml:space="preserve"><value>Category</value></data>
+<data name="Books_ColCopies" xml:space="preserve"><value>Copies</value></data>
+<data name="Books_ColActions" xml:space="preserve"><value>Actions</value></data>
+<data name="Books_Edit" xml:space="preserve"><value>Edit</value></data>
+<data name="Books_Delete" xml:space="preserve"><value>Delete</value></data>
+<data name="Books_History" xml:space="preserve"><value>History</value></data>
+<data name="Books_AdjustStock" xml:space="preserve"><value>Adjust Stock</value></data>
+<data name="Books_BookLabel" xml:space="preserve"><value>Book</value></data>
+<data name="Books_DeltaLabel" xml:space="preserve"><value>Delta (+/-)</value></data>
+<data name="Books_ReasonLabel" xml:space="preserve"><value>Reason</value></data>
+<data name="Books_Apply" xml:space="preserve"><value>Apply</value></data>
+<data name="Authors_Title" xml:space="preserve"><value>Authors</value></data>
+<data name="Authors_Add" xml:space="preserve"><value>Add Author</value></data>
+<data name="Authors_ColName" xml:space="preserve"><value>Name</value></data>
+<data name="Categories_Title" xml:space="preserve"><value>Categories</value></data>
+<data name="Loans_Title" xml:space="preserve"><value>Loans</value></data>
+<data name="Loans_SelectBorrower" xml:space="preserve"><value>-- Select borrower --</value></data>
+<data name="Loans_SelectBook" xml:space="preserve"><value>-- Select book --</value></data>
+<data name="AdminUsers_Title" xml:space="preserve"><value>User Management</value></data>
+<data name="AdminUsers_CreateLibrarian" xml:space="preserve"><value>Create Librarian</value></data>
+<data name="AdminUsers_ColEmail" xml:space="preserve"><value>Email</value></data>
+<data name="AdminUsers_ColFullName" xml:space="preserve"><value>Full Name</value></data>
+<data name="AdminUsers_ColRole" xml:space="preserve"><value>Role</value></data>
+<data name="AdminUsers_ColStatus" xml:space="preserve"><value>Status</value></data>
+<data name="AdminUsers_ColChangeRole" xml:space="preserve"><value>Change Role</value></data>
+<data name="AdminUsers_Active" xml:space="preserve"><value>Active</value></data>
+<data name="AdminUsers_Inactive" xml:space="preserve"><value>Inactive</value></data>
+<data name="AdminUsers_Save" xml:space="preserve"><value>Save</value></data>
+<data name="AdminUsers_Deactivate" xml:space="preserve"><value>Deactivate</value></data>
+<data name="AdminUsers_Activate" xml:space="preserve"><value>Activate</value></data>
+<data name="Books_StockHistoryTitle" xml:space="preserve"><value>Stock Movement History</value></data>
+<data name="Books_BookPrefix" xml:space="preserve"><value>Book</value></data>
+<data name="Books_DateUtc" xml:space="preserve"><value>Date (UTC)</value></data>
+<data name="Books_Delta" xml:space="preserve"><value>Delta</value></data>
+<data name="Books_By" xml:space="preserve"><value>By</value></data>
+<data name="Books_NoStockMovements" xml:space="preserve"><value>No stock movements recorded yet.</value></data>
+<data name="Books_NoBooksMatch" xml:space="preserve"><value>No books match the current filters.</value></data><data name="Books_ColIsbn" xml:space="preserve"><value>ISBN</value></data><data name="Category_Fiction" xml:space="preserve"><value>Fiction</value></data><data name="Category_NonFiction" xml:space="preserve"><value>non-fiction</value></data><data name="Category_Technology" xml:space="preserve"><value>Technology</value></data><data name="Users" xml:space="preserve"><value>Users</value></data><data name="AdminUsers_LibraryAdmin" xml:space="preserve"><value>Library Admin</value></data><data name="Role_Member" xml:space="preserve"><value>Member</value></data><data name="Role_Admin" xml:space="preserve"><value>Admin</value></data><data name="Role_Librarian" xml:space="preserve"><value>Librarian</value></data><data name="BorrowerLoans_NoActive" xml:space="preserve"><value>You have no active loans.</value></data><data name="Common_Status" xml:space="preserve"><value>Status</value></data><data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data><data name="Categories_AddTitle" xml:space="preserve"><value>Add Category</value></data><data name="BorrowerLoans_NoReturned" xml:space="preserve"><value>You have no returned loans yet.</value></data><data name="Lang_English" xml:space="preserve"><value>English</value></data><data name="Categories_DeleteConfirm" xml:space="preserve"><value>Are you sure you want to delete</value></data><data name="BorrowerLoans_ReturnedUtc" xml:space="preserve"><value>Returned (UTC)</value></data><data name="Categories_DeleteTitle" xml:space="preserve"><value>Delete Category</value></data><data name="Common_SaveChanges" xml:space="preserve"><value>Save Changes</value></data><data name="BorrowerLoans_PastTitle" xml:space="preserve"><value>Past Loans</value></data><data name="Categories_EditTitle" xml:space="preserve"><value>Edit Category</value></data><data name="BorrowerLoans_CurrentTitle" xml:space="preserve"><value>Current Loans</value></data><data name="Common_Save" xml:space="preserve"><value>Save</value></data></root>

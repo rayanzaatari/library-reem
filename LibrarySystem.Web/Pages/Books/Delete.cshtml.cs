@@ -1,3 +1,5 @@
+using LibrarySystem.Web;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Authorization;
 using LibrarySystem.Application.DTOs;
 using LibrarySystem.Application.Interfaces;
@@ -6,9 +8,10 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace LibrarySystem.Web.Pages.Books;
 
-
 [Authorize]
-public sealed class DeleteModel(IBookService bookService) : PageModel
+public sealed class DeleteModel(
+    IBookService bookService,
+    IStringLocalizer<SharedResource> localizer) : PageModel
 {
     public BookDto? Book { get; private set; }
 
@@ -22,7 +25,9 @@ public sealed class DeleteModel(IBookService bookService) : PageModel
     {
         Book = await bookService.GetByIdAsync(id, cancellationToken);
         if (Book is null)
+        {
             return NotFound();
+        }
 
         Id = Book.Id;
         return Page();
@@ -34,12 +39,11 @@ public sealed class DeleteModel(IBookService bookService) : PageModel
         if (!result.Succeeded)
         {
             Book = await bookService.GetByIdAsync(Id, cancellationToken);
-            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? "Unable to delete book.");
+            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? localizer["Book_DeleteFailed"].Value);
             return Page();
         }
 
-        StatusMessage = "Book deleted.";
+        StatusMessage = localizer["Book_Deleted"].Value;
         return RedirectToPage("Index");
     }
 }
-

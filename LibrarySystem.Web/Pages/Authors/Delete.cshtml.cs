@@ -1,3 +1,5 @@
+using LibrarySystem.Web;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Authorization;
 using LibrarySystem.Application.DTOs;
 using LibrarySystem.Application.Interfaces;
@@ -8,7 +10,7 @@ namespace LibrarySystem.Web.Pages.Authors;
 
 
 [Authorize]
-public sealed class DeleteModel(IAuthorService authorService) : PageModel
+public sealed class DeleteModel(IAuthorService authorService, IStringLocalizer<SharedResource> localizer) : PageModel
 {
     public AuthorDto? Author { get; private set; }
 
@@ -29,11 +31,11 @@ public sealed class DeleteModel(IAuthorService authorService) : PageModel
             if (result.ErrorCode == "NotFound")
                 return NotFound();
 
-            TempData["ErrorMessage"] = result.ErrorMessage ?? "Cannot delete author.";
+            TempData["ErrorMessage"] = result.ErrorMessage ?? localizer["Author_DeleteFailed"].Value;
             return RedirectToPage("Index");
         }
 
-        TempData["StatusMessage"] = "Author deleted.";
+        TempData["StatusMessage"] = localizer["Author_Deleted"].Value;
         return RedirectToPage("Index");
     }
 }

@@ -1,7 +1,7 @@
-﻿@{
-    ViewData["Title"] = "Access Denied";
+@{
+    ViewData["Title"] = Localizer["AccessDenied"].Value;
 }
 
-<h2>Access Denied</h2>
-<p>You do not have permission to view this page.</p>
-<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Back to Home</a>
+<h2>@Localizer["AccessDenied"]</h2>
+<p>@Localizer["Account_NoPermission"]</p>
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">@Localizer["BackToHome"]</a>

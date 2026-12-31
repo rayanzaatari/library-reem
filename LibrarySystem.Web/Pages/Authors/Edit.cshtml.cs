@@ -1,3 +1,5 @@
+using LibrarySystem.Web;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Authorization;
 using System.ComponentModel.DataAnnotations;
 using LibrarySystem.Application.DTOs;
@@ -9,7 +11,7 @@ namespace LibrarySystem.Web.Pages.Authors;
 
 
 [Authorize]
-public sealed class EditModel(IAuthorService authorService) : PageModel
+public sealed class EditModel(IAuthorService authorService, IStringLocalizer<SharedResource> localizer) : PageModel
 {
     [BindProperty]
     public InputModel Input { get; set; } = new();
@@ -21,7 +23,7 @@ public sealed class InputModel
 
         [Required]
         [StringLength(150)]
-        [Display(Name = "Full Name")]
+        [Display(Name = "FullName", ResourceType = typeof(SharedResource))]
         public string Name { get; set; } = string.Empty;
     }
 
@@ -46,11 +48,11 @@ public sealed class InputModel
             if (result.ErrorCode == "NotFound")
                 return NotFound();
 
-            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? "Unable to update author.");
+            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? localizer["Author_UpdateFailed"].Value);
             return Page();
         }
 
-        TempData["StatusMessage"] = "Author updated.";
+        TempData["StatusMessage"] = localizer["Author_Updated"].Value;
         return RedirectToPage("Index");
     }
 }

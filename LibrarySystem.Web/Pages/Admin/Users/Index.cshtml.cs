@@ -1,4 +1,6 @@
-﻿using System.Security.Claims;
+using LibrarySystem.Web;
+using Microsoft.Extensions.Localization;
+using System.Security.Claims;
 using LibrarySystem.Infrastructure.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -12,10 +14,12 @@ namespace LibrarySystem.Web.Pages.Admin.Users;
 public class IndexModel : PageModel
 {
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
-    public IndexModel(UserManager<ApplicationUser> userManager)
+    public IndexModel(UserManager<ApplicationUser> userManager, IStringLocalizer<SharedResource> localizer)
     {
         _userManager = userManager;
+        _localizer = localizer;
     }
 
     public List<UserRow> Users { get; set; } = [];
@@ -112,7 +116,7 @@ public class IndexModel : PageModel
 
         if (user.Id == CurrentUserId && user.IsActive)
         {
-            ErrorMessage = "You cannot deactivate your own Admin account.";
+            ErrorMessage = _localizer["Admin_CannotDeactivateSelf"].Value;
             return RedirectToPage();
         }
 
@@ -122,7 +126,7 @@ public class IndexModel : PageModel
         var result = await _userManager.UpdateAsync(user);
         if (!result.Succeeded)
         {
-            ErrorMessage = "Failed to update user status.";
+            ErrorMessage = _localizer["Admin_UserStatusUpdateFailed"].Value;
             return RedirectToPage();
         }
 

@@ -1,10 +1,10 @@
-﻿@page
+@page
 @model LibrarySystem.Web.Pages.Authors.IndexModel
 @{
-    ViewData["Title"] = "Authors";
+    ViewData["Title"] = Localizer["Authors_Title"].Value;
 }
 
-<h1>Authors</h1>
+<h1>@Localizer["Authors_Title"]</h1>
 
 @if (TempData["ErrorMessage"] is string errorMessage)
 {
@@ -16,13 +16,13 @@
 }
 
 <p>
-    <a asp-page="Create" class="btn btn-primary">Add Author</a>
+    <a asp-page="Create" class="btn btn-primary">@Localizer["Authors_Add"]</a>
 </p>
 
 <table class="table">
     <thead>
         <tr>
-            <th>Name</th>
+            <th>@Localizer["Authors_ColName"]</th>
             <th></th>
         </tr>
     </thead>
@@ -32,8 +32,8 @@
         <tr>
             <td>@author.Name</td>
             <td>
-                <a asp-page="Edit" asp-route-id="@author.Id">Edit</a> |
-                <a asp-page="Delete" asp-route-id="@author.Id">Delete</a>
+                <a asp-page="Edit" asp-route-id="@author.Id">@Localizer["Books_Edit"]</a> |
+                <a asp-page="Delete" asp-route-id="@author.Id">@Localizer["Books_Delete"]</a>
             </td>
         </tr>
     }

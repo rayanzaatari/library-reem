@@ -1,3 +1,5 @@
+using LibrarySystem.Web;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Authorization;
 using LibrarySystem.Application.DTOs;
 using LibrarySystem.Application.Interfaces;
@@ -13,7 +15,7 @@ namespace LibrarySystem.Web.Pages.Books;
 public sealed class CreateModel(
     IBookService bookService,
     IAuthorRepository authorRepository,
-    ICategoryRepository categoryRepository) : PageModel
+    ICategoryRepository categoryRepository, IStringLocalizer<SharedResource> localizer) : PageModel
 {
     [BindProperty]
     public InputModel Input { get; set; } = new();
@@ -31,7 +33,7 @@ public sealed class InputModel
         public string Title { get; set; } = string.Empty;
 
         [Required, StringLength(32)]
-        [Display(Name = "ISBN")]
+        [Display(Name = "ISBN", ResourceType = typeof(SharedResource))]
         public string Isbn { get; set; } = string.Empty;
 
         [Required, Display(Name = "Author")]
@@ -65,7 +67,7 @@ public sealed class InputModel
         var result = await bookService.CreateAsync(dto, cancellationToken);
         if (!result.Succeeded)
         {
-            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? "Unable to create book.");
+            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? localizer["Book_CreateFailed"].Value);
             await LoadDropdownsAsync(cancellationToken);
             return Page();
         }

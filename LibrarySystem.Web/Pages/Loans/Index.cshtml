@@ -1,10 +1,10 @@
-﻿@page
+@page
 @model LibrarySystem.Web.Pages.Loans.IndexModel
 @{
-    ViewData["Title"] = "Loans";
+    ViewData["Title"] = Localizer["Loans_Title"].Value;
 }
 
-<h1>Issue Loan</h1>
+<h1>@Localizer["Loans_IssueLoan"]</h1>
 
 @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
 {
@@ -15,39 +15,39 @@
 
 <form method="post" class="mb-5">
     <div class="mb-3">
-        <label asp-for="BorrowerId" class="form-label">Borrower</label>
+        <label asp-for="BorrowerId" class="form-label">@Localizer["Common_Borrower"]</label>
         <select asp-for="BorrowerId" asp-items="Model.Borrowers" class="form-select">
-            <option value="">-- Select borrower --</option>
+            <option value="">@Localizer["Loans_SelectBorrower"]</option>
         </select>
         <span asp-validation-for="BorrowerId" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-        <label asp-for="BookId" class="form-label">Book</label>
+        <label asp-for="BookId" class="form-label">@Localizer["Common_Book"]</label>
         <select asp-for="BookId" asp-items="Model.Books" class="form-select">
-            <option value="">-- Select book --</option>
+            <option value="">@Localizer["Loans_SelectBook"]</option>
         </select>
         <span asp-validation-for="BookId" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary">Issue Loan</button>
+    <button type="submit" class="btn btn-primary">@Localizer["Loans_IssueLoan"]</button>
 </form>
 
-<h2>Overdue Loans</h2>
+<h2>@Localizer["Loans_OverdueLoans"]</h2>
 @if (Model.OverdueLoans.Count == 0)
 {
-    <p class="text-muted">No overdue loans.</p>
+    <p class="text-muted">@Localizer["Loans_NoOverdue"]</p>
 }
 else
 {
     <table class="table table-bordered table-sm mb-5">
         <thead>
             <tr>
-                <th>Book</th>
-                <th>Borrower</th>
-                <th>Due (UTC)</th>
-                <th>Days Overdue</th>
-                <th>Action</th>
+                <th>@Localizer["Common_Book"]</th>
+                <th>@Localizer["Common_Borrower"]</th>
+                <th>@Localizer["Loans_DueUtc"]</th>
+                <th>@Localizer["Loans_DaysOverdue"]</th>
+                <th>@Localizer["Common_Action"]</th>
             </tr>
         </thead>
         <tbody>
@@ -60,7 +60,7 @@ else
                     <td>@loan.DaysOverdue</td>
                     <td>
                         <form method="post" asp-page-handler="Return" asp-route-loanId="@loan.LoanId" class="d-inline">
-                            <button type="submit" class="btn btn-sm btn-warning">Return</button>
+                            <button type="submit" class="btn btn-sm btn-warning">@Localizer["Loans_ReturnLoan"]</button>
                         </form>
                     </td>
                 </tr>
@@ -69,21 +69,21 @@ else
     </table>
 }
 
-<h2>Active Loans</h2>
+<h2>@Localizer["Loans_ActiveLoans"]</h2>
 @if (Model.ActiveLoans.Count == 0)
 {
-    <p class="text-muted">No active loans.</p>
+    <p class="text-muted">@Localizer["Loans_NoActive"]</p>
 }
 else
 {
     <table class="table table-striped table-sm">
         <thead>
             <tr>
-                <th>Book</th>
-                <th>Borrower</th>
-                <th>Borrowed (UTC)</th>
-                <th>Due (UTC)</th>
-                <th>Action</th>
+                <th>@Localizer["Common_Book"]</th>
+                <th>@Localizer["Common_Borrower"]</th>
+                <th>@Localizer["Loans_BorrowedUtc"]</th>
+                <th>@Localizer["Loans_DueUtc"]</th>
+                <th>@Localizer["Common_Action"]</th>
             </tr>
         </thead>
         <tbody>
@@ -96,7 +96,7 @@ else
                     <td>@loan.DueAtUtc.ToString("yyyy-MM-dd")</td>
                     <td>
                         <form method="post" asp-page-handler="Return" asp-route-loanId="@loan.LoanId" class="d-inline">
-                            <button type="submit" class="btn btn-sm btn-outline-primary">Return</button>
+                            <button type="submit" class="btn btn-sm btn-outline-primary">@Localizer["Loans_ReturnLoan"]</button>
                         </form>
                     </td>
                 </tr>

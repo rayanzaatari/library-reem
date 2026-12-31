@@ -1,4 +1,4 @@
-﻿namespace LibrarySystem.Web;
+namespace LibrarySystem.Web;
 
 public class SharedResource
 {

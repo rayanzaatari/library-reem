@@ -1,10 +1,10 @@
-﻿@page "{id:int}"
+@page "{id:int}"
 @model LibrarySystem.Web.Pages.Categories.EditModel
 @{
     ViewData["Title"] = "Edit Category";
 }
 
-<h1>Edit Category</h1>
+<h1>@Localizer["Categories_EditTitle"]</h1>
 
 <form method="post">
     <input type="hidden" asp-for="Input.Id" />
@@ -14,8 +14,8 @@
         <input asp-for="Input.Name" class="form-control" />
         <span asp-validation-for="Input.Name" class="text-danger"></span>
     </div>
-    <button type="submit" class="btn btn-primary">Save</button>
-    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-primary">@Localizer["Common_Save"]</button>
+    <a asp-page="Index" class="btn btn-secondary">@Localizer["Common_Cancel"]</a>
 </form>
 
 @section Scripts {

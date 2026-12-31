@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model LibrarySystem.Web.Pages.Borrower.LoansModel
 @{
     ViewData["Title"] = "My Loans";
@@ -6,20 +6,20 @@
 
 <h1>My Loans</h1>
 
-<h2>Current Loans</h2>
+<h2>@Localizer["BorrowerLoans_CurrentTitle"]</h2>
 @if (Model.CurrentLoans.Count == 0)
 {
-    <p class="text-muted">You have no active loans.</p>
+    <p class="text-muted">@Localizer["BorrowerLoans_NoActive"]</p>
 }
 else
 {
     <table class="table table-striped table-sm mb-5">
         <thead>
             <tr>
-                <th>Book</th>
-                <th>Borrowed (UTC)</th>
-                <th>Due (UTC)</th>
-                <th>Status</th>
+                <th>@Localizer["Common_Book"]</th>
+                <th>@Localizer["Loans_BorrowedUtc"]</th>
+                <th>@Localizer["Loans_DueUtc"]</th>
+                <th>@Localizer["Common_Status"]</th>
             </tr>
         </thead>
         <tbody>
@@ -36,20 +36,20 @@ else
     </table>
 }
 
-<h2>Past Loans</h2>
+<h2>@Localizer["BorrowerLoans_PastTitle"]</h2>
 @if (Model.PastLoans.Count == 0)
 {
-    <p class="text-muted">You have no returned loans yet.</p>
+    <p class="text-muted">@Localizer["BorrowerLoans_NoReturned"]</p>
 }
 else
 {
     <table class="table table-bordered table-sm">
         <thead>
             <tr>
-                <th>Book</th>
-                <th>Borrowed (UTC)</th>
-                <th>Due (UTC)</th>
-                <th>Returned (UTC)</th>
+                <th>@Localizer["Common_Book"]</th>
+                <th>@Localizer["Loans_BorrowedUtc"]</th>
+                <th>@Localizer["Loans_DueUtc"]</th>
+                <th>@Localizer["BorrowerLoans_ReturnedUtc"]</th>
             </tr>
         </thead>
         <tbody>

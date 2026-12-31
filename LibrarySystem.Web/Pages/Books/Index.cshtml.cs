@@ -1,3 +1,5 @@
+using LibrarySystem.Web;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Authorization;
 using LibrarySystem.Application.DTOs;
 using LibrarySystem.Application.Interfaces;
@@ -12,7 +14,7 @@ namespace LibrarySystem.Web.Pages.Books;
 public sealed class IndexModel(
     IBookService bookService,
     IAuthorRepository authorRepository,
-    ICategoryRepository categoryRepository) : PageModel
+    ICategoryRepository categoryRepository, IStringLocalizer<SharedResource> localizer) : PageModel
 {
     [BindProperty(SupportsGet = true)]
     public string? Search { get; set; }
@@ -74,7 +76,7 @@ public sealed class IndexModel(
             cancellationToken);
 
         if (!result.Succeeded)
-            ErrorMessage = "Stock adjustment failed. Check quantity, reason, and available copies.";
+            ErrorMessage = localizer["Books_StockAdjustFailed"].Value;
         else
             StatusMessage = "Stock updated.";
 

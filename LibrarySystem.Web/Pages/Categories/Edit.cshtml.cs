@@ -7,12 +7,15 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace LibrarySystem.Web.Pages.Categories;
 
+
+[Authorize]
 public sealed class EditModel(ICategoryService categoryService) : PageModel
 {
     [BindProperty]
     public InputModel Input { get; set; } = new();
 
-    public sealed class InputModel
+    
+public sealed class InputModel
     {
         public int Id { get; set; }
 

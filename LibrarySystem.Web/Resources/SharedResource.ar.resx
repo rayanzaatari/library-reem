@@ -72,4 +72,13 @@
   <data name="User" xml:space="preserve">
     <value>مستخدم</value>
   </data>
+  <data name="NotFoundMessage" xml:space="preserve">
+    <value>تعذر العثور على الصفحة المطلوبة.</value>
+  </data>
+  <data name="NotFoundTitle" xml:space="preserve">
+    <value>الصفحة غير موجودة</value>
+  </data>
+  <data name="BackToHome" xml:space="preserve">
+    <value>العودة إلى الصفحة الرئيسية</value>
+  </data>
 </root>

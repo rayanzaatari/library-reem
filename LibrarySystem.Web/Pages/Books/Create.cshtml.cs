@@ -8,6 +8,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace LibrarySystem.Web.Pages.Books;
 
+
+[Authorize]
 public sealed class CreateModel(
     IBookService bookService,
     IAuthorRepository authorRepository,
@@ -22,7 +24,8 @@ public sealed class CreateModel(
     [TempData]
     public string? StatusMessage { get; set; }
 
-    public sealed class InputModel
+    
+public sealed class InputModel
     {
         [Required, StringLength(200)]
         public string Title { get; set; } = string.Empty;

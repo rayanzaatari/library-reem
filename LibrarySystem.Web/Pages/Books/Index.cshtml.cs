@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace LibrarySystem.Web.Pages.Books;
 
+
+[Authorize]
 public sealed class IndexModel(
     IBookService bookService,
     IAuthorRepository authorRepository,

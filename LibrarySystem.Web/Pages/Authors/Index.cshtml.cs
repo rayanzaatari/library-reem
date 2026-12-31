@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace LibrarySystem.Web.Pages.Authors;
 
+
+[Authorize]
 public sealed class IndexModel(IAuthorService authorService) : PageModel
 {
     public IReadOnlyList<AuthorDto> Authors { get; private set; } = [];

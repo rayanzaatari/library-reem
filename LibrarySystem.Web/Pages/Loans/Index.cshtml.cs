@@ -1,4 +1,6 @@
-﻿using LibrarySystem.Infrastructure;
+using LibrarySystem.Infrastructure.Identity;
+using Microsoft.AspNetCore.Authorization;
+using LibrarySystem.Infrastructure;
 using System.ComponentModel.DataAnnotations;
 using LibrarySystem.Application.Interfaces;
 using LibrarySystem.Infrastructure.Persistence;
@@ -11,17 +13,19 @@ using Microsoft.Extensions.Localization;
 
 namespace LibrarySystem.Web.Pages.Loans;
 
+
+[Authorize]
 public class IndexModel : PageModel
 {
     private readonly LibraryDbContext _db;
     private readonly ILoanService _loanService;
-    private readonly UserManager<IdentityUser> _userManager;
+    private readonly UserManager<ApplicationUser> _userManager;
     private readonly IStringLocalizer<IndexModel> _localizer;
 
     public IndexModel(
         LibraryDbContext db,
         ILoanService loanService,
-        UserManager<IdentityUser> userManager,
+        UserManager<ApplicationUser> userManager,
         IStringLocalizer<IndexModel> localizer)
     {
         _db = db;

@@ -278,4 +278,10 @@
 <data name="AdminUsers_Save" xml:space="preserve"><value>حفظ</value></data>
 <data name="AdminUsers_Deactivate" xml:space="preserve"><value>تعطيل</value></data>
 <data name="AdminUsers_Activate" xml:space="preserve"><value>تفعيل</value></data>
+<data name="Books_StockHistoryTitle" xml:space="preserve"><value>سجل حركة المخزون</value></data>
+<data name="Books_BookPrefix" xml:space="preserve"><value>كتاب</value></data>
+<data name="Books_DateUtc" xml:space="preserve"><value>التاريخ (UTC)</value></data>
+<data name="Books_Delta" xml:space="preserve"><value>التغيير</value></data>
+<data name="Books_By" xml:space="preserve"><value>بواسطة</value></data>
+<data name="Books_NoStockMovements" xml:space="preserve"><value>لا توجد حركات مخزون مسجلة بعد.</value></data>
 </root>

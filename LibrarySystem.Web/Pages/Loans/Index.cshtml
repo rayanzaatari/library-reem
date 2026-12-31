@@ -1,7 +1,7 @@
 @page
 @model LibrarySystem.Web.Pages.Loans.IndexModel
 @{
-    ViewData["Title"] = "Loans";
+    ViewData["Title"] = Localizer["Loans_Title"].Value;
 }
 
 <h1>@Localizer["Loans_IssueLoan"]</h1>
@@ -17,7 +17,7 @@
     <div class="mb-3">
         <label asp-for="BorrowerId" class="form-label">@Localizer["Common_Borrower"]</label>
         <select asp-for="BorrowerId" asp-items="Model.Borrowers" class="form-select">
-            <option value="">-- Select borrower --</option>
+            <option value="">@Localizer["Loans_SelectBorrower"]</option>
         </select>
         <span asp-validation-for="BorrowerId" class="text-danger"></span>
     </div>
@@ -25,7 +25,7 @@
     <div class="mb-3">
         <label asp-for="BookId" class="form-label">@Localizer["Common_Book"]</label>
         <select asp-for="BookId" asp-items="Model.Books" class="form-select">
-            <option value="">-- Select book --</option>
+            <option value="">@Localizer["Loans_SelectBook"]</option>
         </select>
         <span asp-validation-for="BookId" class="text-danger"></span>
     </div>

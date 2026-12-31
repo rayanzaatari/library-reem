@@ -1,3 +1,12 @@
+@functions {
+    private string LocalizeCategoryName(string? name) => name?.Trim().ToLowerInvariant() switch
+    {
+        "fiction" => Localizer["Category_Fiction"].Value,
+        "non-fiction" => Localizer["Category_NonFiction"].Value,
+        "technology" => Localizer["Category_Technology"].Value,
+        _ => name ?? string.Empty
+    };
+}
 @page
 @model LibrarySystem.Web.Pages.Categories.IndexModel
 @{
@@ -30,7 +39,7 @@
     @foreach (var category in Model.Categories)
     {
         <tr>
-            <td>@category.Name</td>
+            <td>@LocalizeCategoryName(category.Name)</td>
             <td>
                 <a asp-page="Edit" asp-route-id="@category.Id">@Localizer["Common_Edit"]</a> |
                 <a asp-page="Delete" asp-route-id="@category.Id">@Localizer["Common_Delete"]</a>

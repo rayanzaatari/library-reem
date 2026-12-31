@@ -284,4 +284,4 @@
 <data name="Books_Delta" xml:space="preserve"><value>التغيير</value></data>
 <data name="Books_By" xml:space="preserve"><value>بواسطة</value></data>
 <data name="Books_NoStockMovements" xml:space="preserve"><value>لا توجد حركات مخزون مسجلة بعد.</value></data>
-<data name="Books_NoBooksMatch" xml:space="preserve"><value>لا يوجد كتب تطابق المرشحات الحالية.</value></data><data name="Books_ColIsbn" xml:space="preserve"><value>ISBN</value></data></root>
+<data name="Books_NoBooksMatch" xml:space="preserve"><value>لا يوجد كتب تطابق المرشحات الحالية.</value></data><data name="Books_ColIsbn" xml:space="preserve"><value>ISBN</value></data><data name="Category_Fiction" xml:space="preserve"><value>خيال</value></data><data name="Category_NonFiction" xml:space="preserve"><value>غير خيالي</value></data><data name="Category_Technology" xml:space="preserve"><value>تكنولوجيا</value></data></root>

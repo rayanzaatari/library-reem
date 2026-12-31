@@ -31,19 +31,19 @@
                             <a class="nav-link text-dark" asp-area="" asp-page="/Index">@Localizer["Home"]</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">@Localizer["Privacy"]</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Books/Index">Books</a>
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Books/Index">@Localizer["Books"]</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Authors/Index">Authors</a>
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Authors/Index">@Localizer["Authors"]</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Categories/Index">Categories</a>
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Categories/Index">@Localizer["Categories"]</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Loans/Index">Loans</a>
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Loans/Index">@Localizer["Loans"]</a>
                         </li>
                     @if (User.Identity?.IsAuthenticated == true && (User.IsInRole("Admin") || User.IsInRole("Librarian")))
 {
@@ -79,7 +79,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - @Localizer["AppTitle"] - <a asp-area="" asp-page="/Privacy">Privacy</a>
+            &copy; 2026 - @Localizer["AppTitle"] - <a asp-area="" asp-page="/Privacy">@Localizer["Privacy"]</a>
         </div>
     </footer>
 

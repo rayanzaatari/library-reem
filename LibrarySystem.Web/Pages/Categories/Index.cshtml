@@ -1,10 +1,10 @@
-﻿@page
+@page
 @model LibrarySystem.Web.Pages.Categories.IndexModel
 @{
     ViewData["Title"] = "Categories";
 }
 
-<h1>Categories</h1>
+<h1>@Localizer["Categories"]</h1>
 
 @if (TempData["ErrorMessage"] is string errorMessage)
 {
@@ -16,13 +16,13 @@
 }
 
 <p>
-    <a asp-page="Create" class="btn btn-primary">Add Category</a>
+    <a asp-page="Create" class="btn btn-primary">@Localizer["Categories_AddCategory"]</a>
 </p>
 
 <table class="table">
     <thead>
         <tr>
-            <th>Name</th>
+            <th>@Localizer["Common_Name"]</th>
             <th></th>
         </tr>
     </thead>
@@ -32,8 +32,8 @@
         <tr>
             <td>@category.Name</td>
             <td>
-                <a asp-page="Edit" asp-route-id="@category.Id">Edit</a> |
-                <a asp-page="Delete" asp-route-id="@category.Id">Delete</a>
+                <a asp-page="Edit" asp-route-id="@category.Id">@Localizer["Common_Edit"]</a> |
+                <a asp-page="Delete" asp-route-id="@category.Id">@Localizer["Common_Delete"]</a>
             </td>
         </tr>
     }

@@ -1,9 +1,9 @@
-﻿@model LibrarySystem.Web.ViewModels.Account.RegisterViewModel
+@model LibrarySystem.Web.ViewModels.Account.RegisterViewModel
 @{
     ViewData["Title"] = "Register";
 }
 
-<h2>Create Account</h2>
+<h2>@Localizer["Account_CreateAccount"]</h2>
 
 <form asp-action="Register" method="post">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -32,6 +32,6 @@
         <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary">Register</button>
-    <a asp-action="Login" class="btn btn-link">Already have an account? Sign in</a>
+    <button type="submit" class="btn btn-primary">@Localizer["Account_Register"]</button>
+    <a asp-action="Login" class="btn btn-link">@Localizer["Account_HaveAccount"]</a>
 </form>

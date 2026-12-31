@@ -1,9 +1,9 @@
-﻿@model LibrarySystem.Web.ViewModels.Account.LoginViewModel
+@model LibrarySystem.Web.ViewModels.Account.LoginViewModel
 @{
     ViewData["Title"] = "Sign In";
 }
 
-<h2>Sign In</h2>
+<h2>@Localizer["Account_SignIn"]</h2>
 
 <form asp-action="Login" method="post">
     <input type="hidden" asp-for="ReturnUrl" />
@@ -26,6 +26,6 @@
         <label asp-for="RememberMe" class="form-check-label"></label>
     </div>
 
-    <button type="submit" class="btn btn-primary">Sign In</button>
-    <a asp-action="Register" class="btn btn-link">Create an account</a>
+    <button type="submit" class="btn btn-primary">@Localizer["Account_SignIn"]</button>
+    <a asp-action="Register" class="btn btn-link">@Localizer["Account_NeedAccount"]</a>
 </form>

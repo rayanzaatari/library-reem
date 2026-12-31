@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -89,5 +89,86 @@
   </data>
   <data name="Loan_DuplicateBook" xml:space="preserve">
     <value>This borrower already has an active loan for this book.</value>
+  </data>
+  <data name="Loans_ActiveLoans" xml:space="preserve">
+    <value>Active Loans</value>
+  </data>
+  <data name="Loans_NoOverdue" xml:space="preserve">
+    <value>No overdue loans.</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="Common_Borrower" xml:space="preserve">
+    <value>Borrower</value>
+  </data>
+  <data name="Loans" xml:space="preserve">
+    <value>Loans</value>
+  </data>
+  <data name="Loans_DueUtc" xml:space="preserve">
+    <value>Due (UTC)</value>
+  </data>
+  <data name="Loans_IssueLoan" xml:space="preserve">
+    <value>Issue Loan</value>
+  </data>
+  <data name="Loans_BorrowedUtc" xml:space="preserve">
+    <value>Borrowed (UTC)</value>
+  </data>
+  <data name="Loans_DaysOverdue" xml:space="preserve">
+    <value>Days Overdue</value>
+  </data>
+  <data name="Common_Book" xml:space="preserve">
+    <value>Book</value>
+  </data>
+  <data name="Account_NoPermission" xml:space="preserve">
+    <value>You do not have permission to view this page.</value>
+  </data>
+  <data name="Authors" xml:space="preserve">
+    <value>Authors</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="Loans_OverdueLoans" xml:space="preserve">
+    <value>Overdue Loans</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Common_Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Loans_NoActive" xml:space="preserve">
+    <value>No active loans.</value>
+  </data>
+  <data name="Books" xml:space="preserve">
+    <value>Books</value>
+  </data>
+  <data name="Account_SignIn" xml:space="preserve">
+    <value>Sign In</value>
+  </data>
+  <data name="Account_NeedAccount" xml:space="preserve">
+    <value>Create an account</value>
+  </data>
+  <data name="Loans_ReturnLoan" xml:space="preserve">
+    <value>Return Loan</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Common_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Account_HaveAccount" xml:space="preserve">
+    <value>Already have an account? Sign in</value>
+  </data>
+  <data name="Account_CreateAccount" xml:space="preserve">
+    <value>Create Account</value>
+  </data>
+  <data name="Categories_AddCategory" xml:space="preserve">
+    <value>Add Category</value>
+  </data>
+  <data name="Account_Register" xml:space="preserve">
+    <value>Register</value>
   </data>
 </root>

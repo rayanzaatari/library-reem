@@ -81,4 +81,13 @@
   <data name="BackToHome" xml:space="preserve">
     <value>Retour à l'accueil</value>
   </data>
+  <data name="Loan_IssuedSuccess" xml:space="preserve">
+    <value>Prêt enregistré avec succès.</value>
+  </data>
+  <data name="Loan_ReturnedSuccess" xml:space="preserve">
+    <value>Retour enregistré avec succès.</value>
+  </data>
+  <data name="Loan_DuplicateBook" xml:space="preserve">
+    <value>Cet emprunteur a déjà un emprunt actif pour ce livre.</value>
+  </data>
 </root>

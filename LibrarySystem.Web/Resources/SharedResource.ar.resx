@@ -81,4 +81,13 @@
   <data name="BackToHome" xml:space="preserve">
     <value>العودة إلى الصفحة الرئيسية</value>
   </data>
+  <data name="Loan_IssuedSuccess" xml:space="preserve">
+    <value>تمت إعارة الكتاب بنجاح.</value>
+  </data>
+  <data name="Loan_ReturnedSuccess" xml:space="preserve">
+    <value>تم إرجاع الكتاب بنجاح.</value>
+  </data>
+  <data name="Loan_DuplicateBook" xml:space="preserve">
+    <value>لدى هذا المستعير إعارة نشطة بالفعل لهذا الكتاب.</value>
+  </data>
 </root>

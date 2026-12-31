@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -86,5 +86,8 @@
   </data>
   <data name="Loan_ReturnedSuccess" xml:space="preserve">
     <value>تم إرجاع الكتاب بنجاح.</value>
+  </data>
+  <data name="Loan_DuplicateBook" xml:space="preserve">
+    <value>لدى هذا المستعير إعارة نشطة بالفعل لهذا الكتاب.</value>
   </data>
 </root>

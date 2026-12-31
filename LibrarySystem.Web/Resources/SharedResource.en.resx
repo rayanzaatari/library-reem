@@ -203,4 +203,4 @@
 <data name="Books_Delta" xml:space="preserve"><value>Delta</value></data>
 <data name="Books_By" xml:space="preserve"><value>By</value></data>
 <data name="Books_NoStockMovements" xml:space="preserve"><value>No stock movements recorded yet.</value></data>
-</root>
+<data name="Books_NoBooksMatch" xml:space="preserve"><value>No books match the current filters.</value></data></root>

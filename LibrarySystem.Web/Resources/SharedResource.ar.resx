@@ -284,4 +284,4 @@
 <data name="Books_Delta" xml:space="preserve"><value>التغيير</value></data>
 <data name="Books_By" xml:space="preserve"><value>بواسطة</value></data>
 <data name="Books_NoStockMovements" xml:space="preserve"><value>لا توجد حركات مخزون مسجلة بعد.</value></data>
-</root>
+<data name="Books_NoBooksMatch" xml:space="preserve"><value>لا يوجد كتب تطابق المرشحات الحالية.</value></data></root>

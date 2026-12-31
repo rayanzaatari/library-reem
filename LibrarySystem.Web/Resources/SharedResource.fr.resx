@@ -172,52 +172,52 @@
     <value>S'inscrire</value>
   </data>
   <data name="Category_UpdateFailed" xml:space="preserve">
-    <value>Impossible de mettre \u00E0 jour la cat\u00E9gorie.</value>
+    <value>Impossible de mettre à jour la catégorie.</value>
   </data>
   <data name="Author_Created" xml:space="preserve">
-    <value>Auteur cr\u00E9\u00E9.</value>
+    <value>Auteur créé.</value>
   </data>
   <data name="Category_Deleted" xml:space="preserve">
-    <value>Cat\u00E9gorie supprim\u00E9e.</value>
+    <value>Catégorie supprimée.</value>
   </data>
   <data name="Author_Updated" xml:space="preserve">
-    <value>Auteur mis \u00E0 jour.</value>
+    <value>Auteur mis à jour.</value>
   </data>
   <data name="Author_UpdateFailed" xml:space="preserve">
-    <value>Impossible de mettre \u00E0 jour l\u0027auteur.</value>
+    <value>Impossible de mettre à jour l'auteur.</value>
   </data>
   <data name="Book_UpdateFailed" xml:space="preserve">
-    <value>Impossible de mettre \u00E0 jour le livre.</value>
+    <value>Impossible de mettre à jour le livre.</value>
   </data>
   <data name="Admin_CannotDeactivateSelf" xml:space="preserve">
-    <value>Vous ne pouvez pas d\u00E9sactiver votre propre compte administrateur.</value>
+    <value>Vous ne pouvez pas désactiver votre propre compte administrateur.</value>
   </data>
   <data name="Author_Deleted" xml:space="preserve">
-    <value>Auteur supprim\u00E9.</value>
+    <value>Auteur supprimé.</value>
   </data>
   <data name="Category_Created" xml:space="preserve">
-    <value>Cat\u00E9gorie cr\u00E9\u00E9e.</value>
+    <value>Catégorie créée.</value>
   </data>
   <data name="Books_StockAdjustFailed" xml:space="preserve">
-    <value>\u00C9chec de l\u0027ajustement du stock. V\u00E9rifiez la quantit\u00E9, le motif et les exemplaires disponibles.</value>
+    <value>Échec de l'ajustement du stock. Vérifiez la quantité, le motif et les exemplaires disponibles.</value>
   </data>
   <data name="Book_CreateFailed" xml:space="preserve">
-    <value>Impossible de cr\u00E9er le livre.</value>
+    <value>Impossible de créer le livre.</value>
   </data>
   <data name="Operation_Failed" xml:space="preserve">
-    <value>L\u0027op\u00E9ration a \u00E9chou\u00E9.</value>
+    <value>L'opération a échoué.</value>
   </data>
   <data name="Category_DeleteFailed" xml:space="preserve">
-    <value>Impossible de supprimer la cat\u00E9gorie.</value>
+    <value>Impossible de supprimer la catégorie.</value>
   </data>
   <data name="Category_Updated" xml:space="preserve">
-    <value>Cat\u00E9gorie mise \u00E0 jour.</value>
+    <value>Catégorie mise à jour.</value>
   </data>
   <data name="Author_CreateFailed" xml:space="preserve">
-    <value>Impossible de cr\u00E9er l\u0027auteur.</value>
+    <value>Impossible de créer l'auteur.</value>
   </data>
   <data name="Author_DeleteFailed" xml:space="preserve">
-    <value>Impossible de supprimer l\u0027auteur.</value>
+    <value>Impossible de supprimer l'auteur.</value>
   </data>
   <data name="ISBN" xml:space="preserve">
     <value>ISBN</value>
@@ -226,10 +226,10 @@
     <value>Impossible de supprimer le livre.</value>
   </data>
   <data name="Category_CreateFailed" xml:space="preserve">
-    <value>Impossible de cr\u00E9er la cat\u00E9gorie.</value>
+    <value>Impossible de créer la catégorie.</value>
   </data>
   <data name="Admin_UserStatusUpdateFailed" xml:space="preserve">
-    <value>\u00C9chec de la mise \u00E0 jour du statut de l\u0027utilisateur.</value>
+    <value>Échec de la mise à jour du statut de l'utilisateur.</value>
   </data>
 <data name="Nav_Users" xml:space="preserve"><value>Utilisateurs</value></data>
 <data name="Home_Title" xml:space="preserve"><value>Accueil</value></data>
@@ -284,4 +284,4 @@
 <data name="Books_Delta" xml:space="preserve"><value>Variation</value></data>
 <data name="Books_By" xml:space="preserve"><value>Par</value></data>
 <data name="Books_NoStockMovements" xml:space="preserve"><value>Aucun mouvement de stock enregistré pour le moment.</value></data>
-<data name="Books_NoBooksMatch" xml:space="preserve"><value>Aucun livre ne correspond aux filtres actuels.</value></data><data name="Books_ColIsbn" xml:space="preserve"><value>ISBN</value></data><data name="Category_Fiction" xml:space="preserve"><value>Fiction</value></data><data name="Category_NonFiction" xml:space="preserve"><value>Non-fiction</value></data><data name="Category_Technology" xml:space="preserve"><value>Technologie</value></data></root>
+<data name="Books_NoBooksMatch" xml:space="preserve"><value>Aucun livre ne correspond aux filtres actuels.</value></data><data name="Books_ColIsbn" xml:space="preserve"><value>ISBN</value></data><data name="Category_Fiction" xml:space="preserve"><value>Fiction</value></data><data name="Category_NonFiction" xml:space="preserve"><value>Documentaires</value></data><data name="Category_Technology" xml:space="preserve"><value>Technologie</value></data></root>

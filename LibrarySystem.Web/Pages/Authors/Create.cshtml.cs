@@ -7,12 +7,15 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace LibrarySystem.Web.Pages.Authors;
 
+
+[Authorize]
 public sealed class CreateModel(IAuthorService authorService) : PageModel
 {
     [BindProperty]
     public InputModel Input { get; set; } = new();
 
-    public sealed class InputModel
+    
+public sealed class InputModel
     {
         [Required]
         [StringLength(150)]

@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace LibrarySystem.Web.Pages.Authors;
 
+
+[Authorize]
 public sealed class DeleteModel(IAuthorService authorService) : PageModel
 {
     public AuthorDto? Author { get; private set; }

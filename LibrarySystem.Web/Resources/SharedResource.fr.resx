@@ -72,4 +72,13 @@
   <data name="User" xml:space="preserve">
     <value>Utilisateur</value>
   </data>
+  <data name="NotFoundMessage" xml:space="preserve">
+    <value>La page demandée est introuvable.</value>
+  </data>
+  <data name="NotFoundTitle" xml:space="preserve">
+    <value>Page introuvable</value>
+  </data>
+  <data name="BackToHome" xml:space="preserve">
+    <value>Retour à l'accueil</value>
+  </data>
 </root>

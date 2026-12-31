@@ -42,9 +42,26 @@ public sealed class BookService(IBookRepository repository, LibraryDbContext dbC
         try
         {
             var book = new Book(dto.Isbn, dto.Title, dto.AuthorId, dto.CategoryId, dto.TotalCopies);
-            await repository.AddAsync(book, cancellationToken);
-            await repository.SaveChangesAsync(cancellationToken);
-            return OperationResult.Ok();
+
+        await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
+
+        dbContext.Set<Book>().Add(book);
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        if (dto.TotalCopies > 0)
+        {
+            var movement = new StockMovement(
+                book.Id,
+                dto.TotalCopies,
+                "Initial stock",
+                "system",
+                DateTime.UtcNow);
+            dbContext.Set<StockMovement>().Add(movement);
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+
+        await transaction.CommitAsync(cancellationToken);
+        return OperationResult.Ok();
         }
         catch (DomainException ex)
         {

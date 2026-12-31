@@ -1,4 +1,4 @@
-﻿using LibrarySystem.Domain.Common;
+using LibrarySystem.Domain.Common;
 using LibrarySystem.Application.DTOs;
 using LibrarySystem.Application.Interfaces;
 using LibrarySystem.Domain.Entities;
@@ -42,9 +42,26 @@ public sealed class BookService(IBookRepository repository, LibraryDbContext dbC
         try
         {
             var book = new Book(dto.Isbn, dto.Title, dto.AuthorId, dto.CategoryId, dto.TotalCopies);
-            await repository.AddAsync(book, cancellationToken);
-            await repository.SaveChangesAsync(cancellationToken);
-            return OperationResult.Ok();
+
+        await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
+
+        dbContext.Set<Book>().Add(book);
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        if (dto.TotalCopies > 0)
+        {
+            var movement = new StockMovement(
+                book.Id,
+                dto.TotalCopies,
+                "Initial stock",
+                "system",
+                DateTime.UtcNow);
+            dbContext.Set<StockMovement>().Add(movement);
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+
+        await transaction.CommitAsync(cancellationToken);
+        return OperationResult.Ok();
         }
         catch (DomainException ex)
         {
@@ -137,6 +154,68 @@ public sealed class BookService(IBookRepository repository, LibraryDbContext dbC
         book.TotalCopies,
         book.AvailableCopies,
         book.RowVersion);
+
+    public async Task<OperationResult> AdjustStockAsync(
+        int bookId,
+        int quantityDelta,
+        string reason,
+        string createdByUserId,
+        CancellationToken cancellationToken = default)
+    {
+        if (quantityDelta == 0)
+            return OperationResult.Conflict("Quantity delta cannot be zero.");
+
+        if (string.IsNullOrWhiteSpace(reason))
+            return OperationResult.Conflict("Reason is required.");
+
+        var book = await repository.GetByIdAsync(bookId, cancellationToken);
+        if (book is null)
+            return OperationResult.NotFound("Book not found.");
+
+        try
+        {
+            if (quantityDelta > 0)
+                book.AddCopies(quantityDelta);
+            else
+                book.RemoveCopies(Math.Abs(quantityDelta));
+
+            var movement = new StockMovement(
+                bookId,
+                quantityDelta,
+                reason.Trim(),
+                string.IsNullOrWhiteSpace(createdByUserId) ? "system" : createdByUserId.Trim(),
+                DateTime.UtcNow);
+
+            dbContext.Set<StockMovement>().Add(movement);
+            await repository.SaveChangesAsync(cancellationToken);
+
+            return OperationResult.Ok();
+        }
+        catch (DomainException ex)
+        {
+            return OperationResult.Conflict(ex.Message);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return OperationResult.Conflict("Stock was modified by another operation. Please reload and try again.");
+        }
+    }
+
+    public async Task<IReadOnlyList<StockMovementDto>> GetStockMovementsAsync(
+        int bookId,
+        CancellationToken cancellationToken = default)
+    {
+        return await dbContext.Set<StockMovement>()
+            .AsNoTracking()
+            .Where(m => m.BookId == bookId)
+            .OrderByDescending(m => m.CreatedAtUtc)
+            .Select(m => new StockMovementDto(
+                m.Id,
+                m.BookId,
+                m.Quantity,
+                m.Reason,
+                m.CreatedByUserId,
+                m.CreatedAtUtc))
+            .ToListAsync(cancellationToken);
+    }
 }
-
-

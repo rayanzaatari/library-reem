@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model LibrarySystem.Web.Pages.Books.IndexModel
 @{
     ViewData["Title"] = "Books";
@@ -68,9 +68,75 @@
                 <td class="text-end text-nowrap">
                     <a asp-page="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-outline-primary">Edit</a>
                     <a asp-page="Delete" asp-route-id="@book.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                                <a asp-page-handler="Movements" asp-route-bookId="@book.Id" class="btn btn-sm btn-outline-secondary">History</a>
                 </td>
             </tr>
         }
     }
     </tbody>
 </table>
+
+<div class="card mt-4">
+    <div class="card-header">Adjust Stock</div>
+    <div class="card-body">
+        <form method="post" asp-page-handler="AdjustStock" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label" for="AdjustBookId">Book</label>
+                <select id="AdjustBookId" name="AdjustBookId" class="form-select" required>
+                    @foreach (var b in Model.Books)
+                    {
+                        <option value="@b.Id" selected="@(Model.SelectedBookId == b.Id ? "selected" : null)">@b.Title (@b.AvailableCopies / @b.TotalCopies)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="QuantityDelta">Delta (+/-)</label>
+                <input id="QuantityDelta" name="QuantityDelta" type="number" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="StockReason">Reason</label>
+                <input id="StockReason" name="StockReason" type="text" class="form-control" maxlength="200" required />
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">Apply</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (Model.SelectedBookId.HasValue)
+{
+    <div class="card mt-4">
+        <div class="card-header">Stock Movement History (Book #@Model.SelectedBookId)</div>
+        <div class="card-body p-0">
+            <table class="table table-sm mb-0">
+                <thead>
+                    <tr>
+                        <th>Date (UTC)</th>
+                        <th class="text-end">Delta</th>
+                        <th>Reason</th>
+                        <th>By</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.StockMovements.Count == 0)
+                    {
+                        <tr><td colspan="4" class="text-center text-muted py-3">No stock movements recorded yet.</td></tr>
+                    }
+                    else
+                    {
+                        @foreach (var m in Model.StockMovements)
+                        {
+                            <tr>
+                                <td>@m.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm")</td>
+                                <td class="text-end">@(m.Quantity > 0 ? $"+{m.Quantity}" : m.Quantity.ToString())</td>
+                                <td>@m.Reason</td>
+                                <td>@m.CreatedByUserId</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

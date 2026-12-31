@@ -1,4 +1,4 @@
-﻿using LibrarySystem.Infrastructure.Services;
+using LibrarySystem.Infrastructure.Services;
 using LibrarySystem.Infrastructure.Repositories;
 using LibrarySystem.Application.Interfaces;
 using LibrarySystem.Infrastructure.Identity;
@@ -21,6 +21,9 @@ builder.Services.AddScoped<IAuthorService, AuthorService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IBookRepository, BookRepository>();
 builder.Services.AddScoped<IBookService, BookService>();
+builder.Services.AddScoped<ILoanService, LoanService>();
+builder.Services.AddScoped<IBorrowerLoanQueryService, BorrowerLoanQueryService>();
+builder.Services.AddSingleton(TimeProvider.System);
 // Add services to the container.
 builder.Services
     .AddIdentity<ApplicationUser, IdentityRole>(options =>
@@ -53,6 +56,7 @@ var app = builder.Build();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
+        app.UseStatusCodePagesWithReExecute("/NotFound");
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
@@ -78,6 +82,9 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.Run();
+
+
+
 
 
 

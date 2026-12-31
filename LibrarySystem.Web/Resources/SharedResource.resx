@@ -72,4 +72,13 @@
   <data name="User" xml:space="preserve">
     <value>User</value>
   </data>
+  <data name="NotFoundMessage" xml:space="preserve">
+    <value>The page you requested could not be found.</value>
+  </data>
+  <data name="NotFoundTitle" xml:space="preserve">
+    <value>Page Not Found</value>
+  </data>
+  <data name="BackToHome" xml:space="preserve">
+    <value>Back to Home</value>
+  </data>
 </root>

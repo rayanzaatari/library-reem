@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace LibrarySystem.Web.Pages.Categories;
 
+
+[Authorize]
 public sealed class DeleteModel(ICategoryService categoryService) : PageModel
 {
     public CategoryDto? Category { get; private set; }

@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace LibrarySystem.Web.Pages.Categories;
 
+
+[Authorize]
 public sealed class IndexModel(ICategoryService categoryService) : PageModel
 {
     public IReadOnlyList<CategoryDto> Categories { get; private set; } = [];

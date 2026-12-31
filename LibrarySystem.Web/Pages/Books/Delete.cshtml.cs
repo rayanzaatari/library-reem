@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace LibrarySystem.Web.Pages.Books;
 
+
+[Authorize]
 public sealed class DeleteModel(IBookService bookService) : PageModel
 {
     public BookDto? Book { get; private set; }

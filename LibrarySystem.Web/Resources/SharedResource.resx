@@ -171,4 +171,64 @@
   <data name="Account_Register" xml:space="preserve">
     <value>Register</value>
   </data>
+  <data name="Category_UpdateFailed" xml:space="preserve">
+    <value>Unable to update category.</value>
+  </data>
+  <data name="Author_Created" xml:space="preserve">
+    <value>Author created.</value>
+  </data>
+  <data name="Category_Deleted" xml:space="preserve">
+    <value>Category deleted.</value>
+  </data>
+  <data name="Author_Updated" xml:space="preserve">
+    <value>Author updated.</value>
+  </data>
+  <data name="Author_UpdateFailed" xml:space="preserve">
+    <value>Unable to update author.</value>
+  </data>
+  <data name="Book_UpdateFailed" xml:space="preserve">
+    <value>Unable to update book.</value>
+  </data>
+  <data name="Admin_CannotDeactivateSelf" xml:space="preserve">
+    <value>You cannot deactivate your own Admin account.</value>
+  </data>
+  <data name="Author_Deleted" xml:space="preserve">
+    <value>Author deleted.</value>
+  </data>
+  <data name="Category_Created" xml:space="preserve">
+    <value>Category created.</value>
+  </data>
+  <data name="Books_StockAdjustFailed" xml:space="preserve">
+    <value>Stock adjustment failed. Check quantity, reason, and available copies.</value>
+  </data>
+  <data name="Book_CreateFailed" xml:space="preserve">
+    <value>Unable to create book.</value>
+  </data>
+  <data name="Operation_Failed" xml:space="preserve">
+    <value>Operation failed.</value>
+  </data>
+  <data name="Category_DeleteFailed" xml:space="preserve">
+    <value>Cannot delete category.</value>
+  </data>
+  <data name="Category_Updated" xml:space="preserve">
+    <value>Category updated.</value>
+  </data>
+  <data name="Author_CreateFailed" xml:space="preserve">
+    <value>Unable to create author.</value>
+  </data>
+  <data name="Author_DeleteFailed" xml:space="preserve">
+    <value>Cannot delete author.</value>
+  </data>
+  <data name="ISBN" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="Book_DeleteFailed" xml:space="preserve">
+    <value>Unable to delete book.</value>
+  </data>
+  <data name="Category_CreateFailed" xml:space="preserve">
+    <value>Unable to create category.</value>
+  </data>
+  <data name="Admin_UserStatusUpdateFailed" xml:space="preserve">
+    <value>Failed to update user status.</value>
+  </data>
 </root>

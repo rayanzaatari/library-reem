@@ -171,4 +171,64 @@
   <data name="Account_Register" xml:space="preserve">
     <value>S'inscrire</value>
   </data>
+  <data name="Category_UpdateFailed" xml:space="preserve">
+    <value>Impossible de mettre \u00E0 jour la cat\u00E9gorie.</value>
+  </data>
+  <data name="Author_Created" xml:space="preserve">
+    <value>Auteur cr\u00E9\u00E9.</value>
+  </data>
+  <data name="Category_Deleted" xml:space="preserve">
+    <value>Cat\u00E9gorie supprim\u00E9e.</value>
+  </data>
+  <data name="Author_Updated" xml:space="preserve">
+    <value>Auteur mis \u00E0 jour.</value>
+  </data>
+  <data name="Author_UpdateFailed" xml:space="preserve">
+    <value>Impossible de mettre \u00E0 jour l\u0027auteur.</value>
+  </data>
+  <data name="Book_UpdateFailed" xml:space="preserve">
+    <value>Impossible de mettre \u00E0 jour le livre.</value>
+  </data>
+  <data name="Admin_CannotDeactivateSelf" xml:space="preserve">
+    <value>Vous ne pouvez pas d\u00E9sactiver votre propre compte administrateur.</value>
+  </data>
+  <data name="Author_Deleted" xml:space="preserve">
+    <value>Auteur supprim\u00E9.</value>
+  </data>
+  <data name="Category_Created" xml:space="preserve">
+    <value>Cat\u00E9gorie cr\u00E9\u00E9e.</value>
+  </data>
+  <data name="Books_StockAdjustFailed" xml:space="preserve">
+    <value>\u00C9chec de l\u0027ajustement du stock. V\u00E9rifiez la quantit\u00E9, le motif et les exemplaires disponibles.</value>
+  </data>
+  <data name="Book_CreateFailed" xml:space="preserve">
+    <value>Impossible de cr\u00E9er le livre.</value>
+  </data>
+  <data name="Operation_Failed" xml:space="preserve">
+    <value>L\u0027op\u00E9ration a \u00E9chou\u00E9.</value>
+  </data>
+  <data name="Category_DeleteFailed" xml:space="preserve">
+    <value>Impossible de supprimer la cat\u00E9gorie.</value>
+  </data>
+  <data name="Category_Updated" xml:space="preserve">
+    <value>Cat\u00E9gorie mise \u00E0 jour.</value>
+  </data>
+  <data name="Author_CreateFailed" xml:space="preserve">
+    <value>Impossible de cr\u00E9er l\u0027auteur.</value>
+  </data>
+  <data name="Author_DeleteFailed" xml:space="preserve">
+    <value>Impossible de supprimer l\u0027auteur.</value>
+  </data>
+  <data name="ISBN" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="Book_DeleteFailed" xml:space="preserve">
+    <value>Impossible de supprimer le livre.</value>
+  </data>
+  <data name="Category_CreateFailed" xml:space="preserve">
+    <value>Impossible de cr\u00E9er la cat\u00E9gorie.</value>
+  </data>
+  <data name="Admin_UserStatusUpdateFailed" xml:space="preserve">
+    <value>\u00C9chec de la mise \u00E0 jour du statut de l\u0027utilisateur.</value>
+  </data>
 </root>

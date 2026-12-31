@@ -1,3 +1,5 @@
+using LibrarySystem.Web;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Authorization;
 using System.ComponentModel.DataAnnotations;
 using LibrarySystem.Application.DTOs;
@@ -9,7 +11,7 @@ namespace LibrarySystem.Web.Pages.Categories;
 
 
 [Authorize]
-public sealed class EditModel(ICategoryService categoryService) : PageModel
+public sealed class EditModel(ICategoryService categoryService, IStringLocalizer<SharedResource> localizer) : PageModel
 {
     [BindProperty]
     public InputModel Input { get; set; } = new();
@@ -45,11 +47,11 @@ public sealed class InputModel
             if (result.ErrorCode == "NotFound")
                 return NotFound();
 
-            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? "Unable to update category.");
+            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? localizer["Category_UpdateFailed"].Value);
             return Page();
         }
 
-        TempData["StatusMessage"] = "Category updated.";
+        TempData["StatusMessage"] = localizer["Category_Updated"].Value;
         return RedirectToPage("Index");
     }
 }

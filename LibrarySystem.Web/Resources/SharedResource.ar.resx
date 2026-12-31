@@ -171,4 +171,64 @@
   <data name="Account_Register" xml:space="preserve">
     <value>تسجيل</value>
   </data>
+  <data name="Category_UpdateFailed" xml:space="preserve">
+    <value>\u062A\u0639\u0630\u0631 \u062A\u062D\u062F\u064A\u062B \u0627\u0644\u0641\u0626\u0629.</value>
+  </data>
+  <data name="Author_Created" xml:space="preserve">
+    <value>\u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0645\u0624\u0644\u0641.</value>
+  </data>
+  <data name="Category_Deleted" xml:space="preserve">
+    <value>\u062A\u0645 \u062D\u0630\u0641 \u0627\u0644\u0641\u0626\u0629.</value>
+  </data>
+  <data name="Author_Updated" xml:space="preserve">
+    <value>\u062A\u0645 \u062A\u062D\u062F\u064A\u062B \u0627\u0644\u0645\u0624\u0644\u0641.</value>
+  </data>
+  <data name="Author_UpdateFailed" xml:space="preserve">
+    <value>\u062A\u0639\u0630\u0631 \u062A\u062D\u062F\u064A\u062B \u0627\u0644\u0645\u0624\u0644\u0641.</value>
+  </data>
+  <data name="Book_UpdateFailed" xml:space="preserve">
+    <value>\u062A\u0639\u0630\u0631 \u062A\u062D\u062F\u064A\u062B \u0627\u0644\u0643\u062A\u0627\u0628.</value>
+  </data>
+  <data name="Admin_CannotDeactivateSelf" xml:space="preserve">
+    <value>\u0644\u0627 \u064A\u0645\u0643\u0646\u0643 \u062A\u0639\u0637\u064A\u0644 \u062D\u0633\u0627\u0628 \u0627\u0644\u0645\u0633\u0624\u0648\u0644 \u0627\u0644\u062E\u0627\u0635 \u0628\u0643.</value>
+  </data>
+  <data name="Author_Deleted" xml:space="preserve">
+    <value>\u062A\u0645 \u062D\u0630\u0641 \u0627\u0644\u0645\u0624\u0644\u0641.</value>
+  </data>
+  <data name="Category_Created" xml:space="preserve">
+    <value>\u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0641\u0626\u0629.</value>
+  </data>
+  <data name="Books_StockAdjustFailed" xml:space="preserve">
+    <value>\u062A\u0639\u0630\u0631 \u062A\u0639\u062F\u064A\u0644 \u0627\u0644\u0645\u062E\u0632\u0648\u0646. \u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0643\u0645\u064A\u0629 \u0648\u0627\u0644\u0633\u0628\u0628 \u0648\u0627\u0644\u0646\u0633\u062E \u0627\u0644\u0645\u062A\u0627\u062D\u0629.</value>
+  </data>
+  <data name="Book_CreateFailed" xml:space="preserve">
+    <value>\u062A\u0639\u0630\u0631 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0643\u062A\u0627\u0628.</value>
+  </data>
+  <data name="Operation_Failed" xml:space="preserve">
+    <value>\u062A\u0639\u0630\u0631\u062A \u0627\u0644\u0639\u0645\u0644\u064A\u0629.</value>
+  </data>
+  <data name="Category_DeleteFailed" xml:space="preserve">
+    <value>\u064A\u062A\u0639\u0630\u0631 \u062D\u0630\u0641 \u0627\u0644\u0641\u0626\u0629.</value>
+  </data>
+  <data name="Category_Updated" xml:space="preserve">
+    <value>\u062A\u0645 \u062A\u062D\u062F\u064A\u062B \u0627\u0644\u0641\u0626\u0629.</value>
+  </data>
+  <data name="Author_CreateFailed" xml:space="preserve">
+    <value>\u062A\u0639\u0630\u0631 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0645\u0624\u0644\u0641.</value>
+  </data>
+  <data name="Author_DeleteFailed" xml:space="preserve">
+    <value>\u064A\u062A\u0639\u0630\u0631 \u062D\u0630\u0641 \u0627\u0644\u0645\u0624\u0644\u0641.</value>
+  </data>
+  <data name="ISBN" xml:space="preserve">
+    <value>\u0631\u0645\u0632 ISBN</value>
+  </data>
+  <data name="Book_DeleteFailed" xml:space="preserve">
+    <value>\u062A\u0639\u0630\u0631 \u062D\u0630\u0641 \u0627\u0644\u0643\u062A\u0627\u0628.</value>
+  </data>
+  <data name="Category_CreateFailed" xml:space="preserve">
+    <value>\u062A\u0639\u0630\u0631 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0641\u0626\u0629.</value>
+  </data>
+  <data name="Admin_UserStatusUpdateFailed" xml:space="preserve">
+    <value>\u062A\u0639\u0630\u0631 \u062A\u062D\u062F\u064A\u062B \u062D\u0627\u0644\u0629 \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645.</value>
+  </data>
 </root>

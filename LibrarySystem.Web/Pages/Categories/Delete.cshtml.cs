@@ -1,3 +1,5 @@
+using LibrarySystem.Web;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Authorization;
 using LibrarySystem.Application.DTOs;
 using LibrarySystem.Application.Interfaces;
@@ -8,7 +10,7 @@ namespace LibrarySystem.Web.Pages.Categories;
 
 
 [Authorize]
-public sealed class DeleteModel(ICategoryService categoryService) : PageModel
+public sealed class DeleteModel(ICategoryService categoryService, IStringLocalizer<SharedResource> localizer) : PageModel
 {
     public CategoryDto? Category { get; private set; }
 
@@ -29,11 +31,11 @@ public sealed class DeleteModel(ICategoryService categoryService) : PageModel
             if (result.ErrorCode == "NotFound")
                 return NotFound();
 
-            TempData["ErrorMessage"] = result.ErrorMessage ?? "Cannot delete category.";
+            TempData["ErrorMessage"] = result.ErrorMessage ?? localizer["Category_DeleteFailed"].Value;
             return RedirectToPage("Index");
         }
 
-        TempData["StatusMessage"] = "Category deleted.";
+        TempData["StatusMessage"] = localizer["Category_Deleted"].Value;
         return RedirectToPage("Index");
     }
 }

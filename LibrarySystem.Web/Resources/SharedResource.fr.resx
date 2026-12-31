@@ -136,7 +136,7 @@
     <value>Supprimer</value>
   </data>
   <data name="Common_Action" xml:space="preserve">
-    <value>Actions</value>
+    <value>Opérations</value>
   </data>
   <data name="Loans_NoActive" xml:space="preserve">
     <value>Aucun emprunt actif.</value>

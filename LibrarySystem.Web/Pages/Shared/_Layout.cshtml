@@ -1,4 +1,4 @@
-﻿@using System.Globalization
+@using System.Globalization
 @inject IStringLocalizer<SharedResource> Localizer
 @{
     var currentCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
@@ -35,6 +35,15 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-page="/Books/Index">Books</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Authors/Index">Authors</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Categories/Index">Categories</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Loans/Index">Loans</a>
                         </li>
                     @if (User.Identity?.IsAuthenticated == true && (User.IsInRole("Admin") || User.IsInRole("Librarian")))
 {

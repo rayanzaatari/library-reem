@@ -11,6 +11,8 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 
+using LibrarySystem.Web;
+
 namespace LibrarySystem.Web.Pages.Loans;
 
 
@@ -20,13 +22,13 @@ public class IndexModel : PageModel
     private readonly LibraryDbContext _db;
     private readonly ILoanService _loanService;
     private readonly UserManager<ApplicationUser> _userManager;
-    private readonly IStringLocalizer<IndexModel> _localizer;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
     public IndexModel(
         LibraryDbContext db,
         ILoanService loanService,
         UserManager<ApplicationUser> userManager,
-        IStringLocalizer<IndexModel> localizer)
+        IStringLocalizer<SharedResource> localizer)
     {
         _db = db;
         _loanService = loanService;

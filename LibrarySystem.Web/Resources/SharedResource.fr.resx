@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -80,5 +80,11 @@
   </data>
   <data name="BackToHome" xml:space="preserve">
     <value>Retour à l'accueil</value>
+  </data>
+  <data name="Loan_IssuedSuccess" xml:space="preserve">
+    <value>Prêt enregistré avec succès.</value>
+  </data>
+  <data name="Loan_ReturnedSuccess" xml:space="preserve">
+    <value>Retour enregistré avec succès.</value>
   </data>
 </root>

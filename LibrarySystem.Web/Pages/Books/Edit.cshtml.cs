@@ -136,4 +136,3 @@ public sealed class InputModel
         return localized.ResourceNotFound ? text : localized.Value;
     }
 }
-}

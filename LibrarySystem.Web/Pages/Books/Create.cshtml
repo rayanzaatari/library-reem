@@ -2,16 +2,16 @@
 @inject IStringLocalizer<SharedResource> Localizer
 @model LibrarySystem.Web.Pages.Books.CreateModel
 @{
-    ViewData["Title"] = "Add Book";
+    ViewData["Title"] = Localizer["Books_Create_Title"];
 }
 
-<h1 class="h3 mb-3">Add Book</h1>
+<h1 class="h3 mb-3">@Localizer["Books_Create_Title"]</h1>
 
 <form method="post" class="row g-3 col-lg-7">
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
     <div class="col-md-8">
-        <label asp-for="Input.Title" class="form-label"></label>
+        <label asp-for="Input.Title" class="form-label">@Localizer["Book_Title"]</label>
         <input asp-for="Input.Title" class="form-control" />
         <span asp-validation-for="Input.Title" class="text-danger"></span>
     </div>
@@ -23,7 +23,7 @@
     </div>
 
     <div class="col-md-6">
-        <label asp-for="Input.AuthorId" class="form-label"></label>
+        <label asp-for="Input.AuthorId" class="form-label">@Localizer["Books_ColAuthor"]</label>
         <select asp-for="Input.AuthorId" asp-items="Model.AuthorOptions" class="form-select">
             <option value="">@Localizer["SelectAuthor"]</option>
         </select>
@@ -31,7 +31,7 @@
     </div>
 
     <div class="col-md-6">
-        <label asp-for="Input.CategoryId" class="form-label"></label>
+        <label asp-for="Input.CategoryId" class="form-label">@Localizer["Books_ColCategory"]</label>
         <select asp-for="Input.CategoryId" asp-items="Model.CategoryOptions" class="form-select">
             <option value="">@Localizer["SelectCategory"]</option>
         </select>
@@ -39,7 +39,7 @@
     </div>
 
     <div class="col-md-4">
-        <label asp-for="Input.TotalCopies" class="form-label"></label>
+        <label asp-for="Input.TotalCopies" class="form-label">@Localizer["Book_TotalCopies"]</label>
         <input asp-for="Input.TotalCopies" class="form-control" />
         <span asp-validation-for="Input.TotalCopies" class="text-danger"></span>
     </div>

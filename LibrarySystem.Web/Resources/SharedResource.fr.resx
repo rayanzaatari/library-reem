@@ -534,4 +534,7 @@
   <data name="Book_DuplicateIsbn" xml:space="preserve">
     <value>Un livre avec cet ISBN existe deja.</value>
   </data>
+  <data name="Categories_Delete_HasBooks" xml:space="preserve">
+    <value>Impossible de supprimer une catégorie qui a des livres.</value>
+  </data>
 </root>

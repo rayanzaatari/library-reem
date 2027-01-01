@@ -34,7 +34,13 @@ public sealed class DeleteModel(ICategoryService categoryService, IStringLocaliz
         var result = await categoryService.DeleteAsync(id, cancellationToken);
         if (!result.Succeeded)
         {
-            TempData["ErrorMessage"] = result.ErrorMessage ?? localizer["Category_DeleteFailed"].Value;
+            var errorMessage = result.ErrorMessage;
+if (!string.IsNullOrWhiteSpace(errorMessage) &&
+    errorMessage.Contains("category that has books", StringComparison.OrdinalIgnoreCase))
+{
+    errorMessage = localizer["Categories_Delete_HasBooks"].Value;
+}
+TempData["ErrorMessage"] = errorMessage ?? localizer["Category_DeleteFailed"].Value;
             return RedirectToPage("Index");
         }
 

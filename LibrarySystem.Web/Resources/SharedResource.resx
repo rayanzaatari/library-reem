@@ -483,4 +483,7 @@
   <data name="Authors_Delete_HasBooks" xml:space="preserve">
     <value>Cannot delete an author that has books.</value>
   </data>
+  <data name="Categories_Delete_HasBooks" xml:space="preserve">
+    <value>Cannot delete a category that has books.</value>
+  </data>
 </root>

@@ -1,7 +1,7 @@
 @page "{id:int}"
 @model LibrarySystem.Web.Pages.Categories.EditModel
 @{
-    ViewData["Title"] = "Edit Category";
+    ViewData["Title"] = Localizer["Categories_EditTitle"].Value;
 }
 
 <h1>@Localizer["Categories_EditTitle"]</h1>
@@ -10,12 +10,18 @@
     <input type="hidden" asp-for="Input.Id" />
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     <div class="mb-3">
-        <label asp-for="Input.Name" class="form-label"></label>
-        <input asp-for="Input.Name" class="form-control" />
+        <label asp-for="Input.Name" class="form-label">@Localizer["Category_Name"]</label>
+        <input asp-for="Input.Name" class="form-control" list="category-suggestions" autocomplete="off" />
         <span asp-validation-for="Input.Name" class="text-danger"></span>
     </div>
     <button type="submit" class="btn btn-primary">@Localizer["Common_Save"]</button>
     <a asp-page="Index" class="btn btn-secondary">@Localizer["Common_Cancel"]</a>
+
+    <datalist id="category-suggestions">
+        <option value="@Localizer["Category_Fiction"]"></option>
+        <option value="@Localizer["Category_NonFiction"]"></option>
+        <option value="@Localizer["Category_Technology"]"></option>
+    </datalist>
 </form>
 
 @section Scripts {

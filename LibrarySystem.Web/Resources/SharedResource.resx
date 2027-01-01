@@ -400,7 +400,7 @@
     <value>Fiction</value>
   </data>
   <data name="Category_NonFiction" xml:space="preserve">
-    <value>non-fiction</value>
+    <value>Non-Fiction</value>
   </data>
   <data name="Category_Technology" xml:space="preserve">
     <value>Technology</value>

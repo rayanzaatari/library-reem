@@ -468,4 +468,13 @@
   <data name="Book_Updated" xml:space="preserve">
     <value>تم تحديث الكتاب بنجاح.</value>
   </data>
+  <data name="Books_TotalCopies" xml:space="preserve">
+    <value>إجمالي النسخ</value>
+  </data>
+  <data name="Books_Edit_Title" xml:space="preserve">
+    <value>تعديل كتاب</value>
+  </data>
+  <data name="Book_DuplicateIsbn" xml:space="preserve">
+    <value>يوجد كتاب برقم ISBN هذا بالفعل.</value>
+  </data>
 </root>

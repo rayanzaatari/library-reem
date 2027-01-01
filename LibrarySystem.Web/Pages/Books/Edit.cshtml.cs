@@ -95,7 +95,7 @@ public sealed class InputModel
             return Page();
         }
 
-        StatusMessage = "Book updated.";
+        StatusMessage = localizer["Book_Updated"].Value;
         return RedirectToPage("Index");
     }
 

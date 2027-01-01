@@ -501,4 +501,7 @@
   <data name="Book_DeleteHasLoans" xml:space="preserve">
     <value>Impossible de supprimer ce livre car il possede des historiques d&apos;emprunts.</value>
   </data>
+  <data name="Book_Updated" xml:space="preserve">
+    <value>Livre mis a jour.</value>
+  </data>
 </root>

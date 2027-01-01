@@ -189,3 +189,23 @@
         };
     }
 }
+
+@functions {
+    private static string ToArabicDigitsIfNeeded(string? input)
+    {
+        if (string.IsNullOrEmpty(input)) return string.Empty;
+        var isArabic = string.Equals(
+            System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
+            "ar",
+            StringComparison.OrdinalIgnoreCase);
+        if (!isArabic) return input;
+
+        var chars = input.ToCharArray();
+        for (var i = 0; i < chars.Length; i++)
+        {
+            if (chars[i] is >= '0' and <= '9')
+                chars[i] = (char)('\u0660' + (chars[i] - '0'));
+        }
+        return new string(chars);
+    }
+}

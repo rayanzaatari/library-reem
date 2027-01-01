@@ -35,6 +35,12 @@ public sealed class DeleteModel(
 
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
     {
+        if (!ModelState.IsValid || Id <= 0)
+        {
+            StatusMessage = localizer["Book_DeleteFailed"].Value;
+            return RedirectToPage("Index");
+        }
+
         var result = await bookService.DeleteAsync(Id, cancellationToken);
         if (!result.Succeeded)
         {

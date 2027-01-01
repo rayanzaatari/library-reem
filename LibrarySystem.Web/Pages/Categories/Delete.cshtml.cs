@@ -25,12 +25,15 @@ public sealed class DeleteModel(ICategoryService categoryService, IStringLocaliz
 
     public async Task<IActionResult> OnPostAsync(int id, CancellationToken cancellationToken)
     {
+        if (!ModelState.IsValid || id <= 0)
+        {
+            TempData["ErrorMessage"] = localizer["Category_DeleteFailed"].Value;
+            return RedirectToPage("Index");
+        }
+
         var result = await categoryService.DeleteAsync(id, cancellationToken);
         if (!result.Succeeded)
         {
-            if (result.ErrorCode == "NotFound")
-                return NotFound();
-
             TempData["ErrorMessage"] = result.ErrorMessage ?? localizer["Category_DeleteFailed"].Value;
             return RedirectToPage("Index");
         }

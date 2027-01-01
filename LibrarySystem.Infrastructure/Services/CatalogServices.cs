@@ -34,7 +34,7 @@ public async Task<OperationResult> DeleteAsync(int id, CancellationToken cancell
         return OperationResult.NotFound("Author not found.");
 
     if (await repository.HasBooksAsync(id, cancellationToken))
-        return OperationResult.Conflict(Localizer["Authors_Delete_HasBooks"].Value);
+        return OperationResult.Conflict("Cannot delete an author that has books.");
 
     await repository.DeleteAsync(id, cancellationToken);
     return OperationResult.Ok();

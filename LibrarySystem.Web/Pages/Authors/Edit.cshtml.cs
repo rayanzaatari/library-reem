@@ -23,7 +23,7 @@ public sealed class InputModel
 
         [Required]
         [StringLength(150)]
-        [Display(Name = "FullName", ResourceType = typeof(SharedResource))]
+        [Display(Name = "FullName")]
         public string Name { get; set; } = string.Empty;
     }
 

@@ -63,7 +63,7 @@
                 <td>@book.Title</td>
                 <td><code>@book.Isbn</code></td>
                 <td>@book.AuthorName</td>
-                <td>@book.CategoryName</td>
+                <td>@LocalizeCategoryName(book.CategoryName)</td>
                 <td class="text-end">@book.AvailableCopies / @book.TotalCopies</td>
                 <td class="text-end text-nowrap">
                     <a asp-page="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-outline-primary">@Localizer["Books_Edit"]</a>
@@ -139,4 +139,17 @@
             </table>
         </div>
     </div>
+}
+@functions {
+    private string LocalizeCategoryName(string? name)
+    {
+        if (string.IsNullOrWhiteSpace(name)) return string.Empty;
+        return name.Trim().ToLowerInvariant() switch
+        {
+            "fiction" => Localizer["Category_Fiction"].Value,
+            "non-fiction" or "nonfiction" => Localizer["Category_NonFiction"].Value,
+            "technology" => Localizer["Category_Technology"].Value,
+            _ => name
+        };
+    }
 }

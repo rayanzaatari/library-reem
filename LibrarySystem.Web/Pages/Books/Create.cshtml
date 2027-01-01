@@ -2,7 +2,7 @@
 @inject IStringLocalizer<SharedResource> Localizer
 @model LibrarySystem.Web.Pages.Books.CreateModel
 @{
-    ViewData["Title"] = Localizer["Books_Create_Title"];
+    ViewData["Title"] = Localizer["Books_Create_Title"].Value;
 }
 
 <h1 class="h3 mb-3">@Localizer["Books_Create_Title"]</h1>
@@ -17,7 +17,7 @@
     </div>
 
     <div class="col-md-4">
-        <label asp-for="Input.Isbn" class="form-label"></label>
+        <label asp-for="Input.Isbn" class="form-label">@Localizer["Books_Isbn"]</label>
         <input asp-for="Input.Isbn" class="form-control" />
         <span asp-validation-for="Input.Isbn" class="text-danger"></span>
     </div>

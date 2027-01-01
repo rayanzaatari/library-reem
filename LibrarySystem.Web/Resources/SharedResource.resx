@@ -516,4 +516,19 @@
   <data name="Books_IsbnSample2" xml:space="preserve">
     <value>978-0-262-03384-8</value>
   </data>
+  <data name="Books_Create_Title" xml:space="preserve">
+    <value>Add Book</value>
+  </data>
+  <data name="Books_SelectCategory" xml:space="preserve">
+    <value>-- Select Category --</value>
+  </data>
+  <data name="Book_TotalCopies" xml:space="preserve">
+    <value>Total Copies</value>
+  </data>
+  <data name="Book_Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Books_SelectAuthor" xml:space="preserve">
+    <value>-- Select Author --</value>
+  </data>
 </root>

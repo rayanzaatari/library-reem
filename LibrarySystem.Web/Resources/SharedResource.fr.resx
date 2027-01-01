@@ -478,7 +478,7 @@
     <value>Titre</value>
   </data>
   <data name="Book_TotalCopies" xml:space="preserve">
-    <value>Nombre total d'exemplaires</value>
+    <value>Exemplaires totaux</value>
   </data>
   <data name="Book_AddedToCatalog" xml:space="preserve">
     <value>Livre ajoute au catalogue.</value>
@@ -566,5 +566,11 @@
   </data>
   <data name="Books_IsbnSample2" xml:space="preserve">
     <value>978-0-262-03384-8</value>
+  </data>
+  <data name="Books_SelectCategory" xml:space="preserve">
+    <value>-- Choisir une catégorie --</value>
+  </data>
+  <data name="Books_SelectAuthor" xml:space="preserve">
+    <value>-- Choisir un auteur --</value>
   </data>
 </root>

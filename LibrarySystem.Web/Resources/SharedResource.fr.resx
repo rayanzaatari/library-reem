@@ -486,4 +486,7 @@
   <data name="Book_AddedToCatalog" xml:space="preserve">
     <value>Livre ajoute au catalogue.</value>
   </data>
+  <data name="Book_Deleted" xml:space="preserve">
+    <value>Livre supprime.</value>
+  </data>
 </root>

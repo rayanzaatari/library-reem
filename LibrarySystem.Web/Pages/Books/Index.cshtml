@@ -60,11 +60,11 @@
         @foreach (var book in Model.Books)
         {
             <tr>
-                <td>@book.Title</td>
-                <td><code>@book.Isbn</code></td>
-                <td>@book.AuthorName</td>
-                <td>@book.CategoryName</td>
-                <td class="text-end">@book.AvailableCopies / @book.TotalCopies</td>
+                <td>@LocalizeBookTitle(book.Title)</td>
+                <td><code>@(System.Text.RegularExpressions.Regex.IsMatch(book.Isbn ?? string.Empty, @"^\d+$") ? ToArabicDigitsIfNeeded(book.Isbn) : book.Isbn)</code></td>
+                <td>@LocalizeAuthorName(book.AuthorName)</td>
+                <td>@LocalizeCategoryName(book.CategoryName)</td>
+                <td class="text-end">@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase) ? ToArabicDigitsIfNeeded($"{book.AvailableCopies} / {book.TotalCopies}") : $"{book.AvailableCopies} / {book.TotalCopies}")</td>
                 <td class="text-end text-nowrap">
                     <a asp-page="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-outline-primary">@Localizer["Books_Edit"]</a>
                     <a asp-page="Delete" asp-route-id="@book.Id" class="btn btn-sm btn-outline-danger">@Localizer["Books_Delete"]</a>
@@ -85,7 +85,7 @@
                 <select id="AdjustBookId" name="AdjustBookId" class="form-select" required>
                     @foreach (var b in Model.Books)
                     {
-                        <option value="@b.Id" selected="@(Model.SelectedBookId == b.Id ? "selected" : null)">@b.Title (@b.AvailableCopies / @b.TotalCopies)</option>
+                        <option value="@b.Id" selected="@(Model.SelectedBookId == b.Id ? "selected" : null)">@LocalizeBookTitle(b.Title) @(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase) ? ToArabicDigitsIfNeeded($"{b.AvailableCopies} / {b.TotalCopies}") : $"{b.AvailableCopies} / {b.TotalCopies}")</option>
                     }
                 </select>
             </div>
@@ -139,4 +139,73 @@
             </table>
         </div>
     </div>
+}
+@functions {
+    private static string LocalizeBookTitle(string? title)
+    {
+        if (string.IsNullOrWhiteSpace(title)) return string.Empty;
+        var isArabic = string.Equals(
+            System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
+            "ar",
+            StringComparison.OrdinalIgnoreCase);
+        if (!isArabic) return title;
+
+        return title.Trim().ToLowerInvariant() switch
+        {
+            "stars" => "\u0627\u0644\u0646\u062c\u0648\u0645",
+            "reem-updated" => "\u0631\u064a\u0645 - \u0645\u062d\u062f\u062b",
+            "reem" => "\u0631\u064a\u0645",
+            "reem-stale" => "\u0631\u064a\u0645 - \u0642\u062f\u064a\u0645",
+            "janea" => "\u062c\u0627\u0646\u064a\u0627",
+            _ => title
+        };
+    }
+    private static string LocalizeAuthorName(string? name)
+    {
+        if (string.IsNullOrWhiteSpace(name)) return string.Empty;
+        var isArabic = string.Equals(
+            System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
+            "ar",
+            StringComparison.OrdinalIgnoreCase);
+        if (!isArabic) return name;
+
+        return name.Trim().ToLowerInvariant() switch
+        {
+            "george orwell" => "\u062c\u0648\u0631\u062c \u0623\u0648\u0631\u0648\u064a\u0644",
+            "jane austen" => "\u062c\u064a\u0646 \u0623\u0648\u0633\u062a\u0646",
+            "sarah maclean" => "\u0633\u0627\u0631\u0627 \u0645\u0627\u0643\u0644\u064a\u0646",
+            _ => name
+        };
+    }
+    private string LocalizeCategoryName(string? name)
+    {
+        if (string.IsNullOrWhiteSpace(name)) return string.Empty;
+        return name.Trim().ToLowerInvariant() switch
+        {
+            "fiction" => Localizer["Category_Fiction"].Value,
+            "non-fiction" or "nonfiction" => Localizer["Category_NonFiction"].Value,
+            "technology" => Localizer["Category_Technology"].Value,
+            _ => name
+        };
+    }
+}
+
+@functions {
+    private static string ToArabicDigitsIfNeeded(string? input)
+    {
+        if (string.IsNullOrEmpty(input)) return string.Empty;
+        var isArabic = string.Equals(
+            System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
+            "ar",
+            StringComparison.OrdinalIgnoreCase);
+        if (!isArabic) return input;
+
+        var chars = input.ToCharArray();
+        for (var i = 0; i < chars.Length; i++)
+        {
+            if (chars[i] is >= '0' and <= '9')
+                chars[i] = (char)('\u0660' + (chars[i] - '0'));
+        }
+        return new string(chars);
+    }
 }

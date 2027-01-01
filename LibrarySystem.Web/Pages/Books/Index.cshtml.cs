@@ -43,8 +43,8 @@ public sealed class IndexModel(
         var authors = await authorRepository.GetAllAsync(cancellationToken);
         var categories = await categoryRepository.GetAllAsync(cancellationToken);
 
-        AuthorOptions = new SelectList(authors.OrderBy(a => a.Name), "Id", "Name", AuthorId);
-        CategoryOptions = new SelectList(categories.OrderBy(c => c.Name), "Id", "Name", CategoryId);
+        AuthorOptions = new SelectList(authors.OrderBy(a => a.Name).Select(a => new { a.Id, Name = LocalizeBookFilterLabel(a.Name, false) }), "Id", "Name", AuthorId);
+        CategoryOptions = new SelectList(categories.OrderBy(c => c.Name).Select(c => new { c.Id, Name = LocalizeBookFilterLabel(c.Name, true) }), "Id", "Name", CategoryId);
     }
 
     [BindProperty]
@@ -88,5 +88,48 @@ public sealed class IndexModel(
         SelectedBookId = bookId;
         StockMovements = await bookService.GetStockMovementsAsync(bookId, cancellationToken);
         await OnGetAsync(cancellationToken);
+    }
+
+    private static string LocalizeBookFilterLabel(string? text, bool isCategory)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return string.Empty;
+
+        var lang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        var isArabic = string.Equals(lang, "ar", StringComparison.OrdinalIgnoreCase);
+        var isFrench = string.Equals(lang, "fr", StringComparison.OrdinalIgnoreCase);
+        if (!isArabic && !isFrench) return text;
+
+        var key = text.Trim().ToLowerInvariant();
+        if (isCategory)
+        {
+            if (isFrench)
+            {
+                return key switch
+                {
+                    "fiction" => "Roman",
+                    "non-fiction" or "nonfiction" => "Documentaires",
+                    "technology" => "Technologie",
+                    _ => text
+                };
+            }
+
+            return key switch
+            {
+                "fiction" => "\u062e\u064a\u0627\u0644",
+                "non-fiction" or "nonfiction" => "\u063a\u064a\u0631 \u062e\u064a\u0627\u0644\u064a",
+                "technology" => "\u062a\u0643\u0646\u0648\u0644\u0648\u062c\u064a\u0627",
+                _ => text
+            };
+        }
+
+        if (!isArabic) return text;
+
+        return key switch
+        {
+            "george orwell" => "\u062c\u0648\u0631\u062c \u0623\u0648\u0631\u0648\u064a\u0644",
+            "jane austen" => "\u062c\u064a\u0646 \u0623\u0648\u0633\u062a\u0646",
+            "sarah maclean" => "\u0633\u0627\u0631\u0627 \u0645\u0627\u0643\u0644\u064a\u0646",
+            _ => text
+        };
     }
 }

@@ -79,7 +79,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - @Localizer["AppTitle"] - <a asp-area="" asp-page="/Privacy">@Localizer["Privacy"]</a>
+            &copy; @(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase) ? "٢ ٠ ٢ ٦" : "2026") - @Localizer["AppTitle"] - <a asp-area="" asp-page="/Privacy">@Localizer["Privacy"]</a>
         </div>
     </footer>
 

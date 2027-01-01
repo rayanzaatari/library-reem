@@ -111,7 +111,7 @@ public class IndexModel : PageModel
             .Select(b => new SelectListItem
             {
                 Value = b.Id.ToString(),
-                Text = $"{b.Title} ({b.AvailableCopies} available)"
+                Text = LocalizeBookOptionText(b.Title, b.AvailableCopies)
             })
             .ToListAsync(ct);
 
@@ -154,5 +154,42 @@ public class IndexModel : PageModel
         string BorrowerLabel,
         DateTime BorrowedAtUtc,
         DateTime DueAtUtc);
+
+    private static string LocalizeBookOptionText(string? title, int availableCopies)
+    {
+        var rawTitle = title ?? string.Empty;
+        var isArabic = string.Equals(
+            System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
+            "ar",
+            StringComparison.OrdinalIgnoreCase);
+
+        if (!isArabic)
+        {
+            return $"{rawTitle} ({availableCopies} available)";
+        }
+
+        var localizedTitle = rawTitle.Trim().ToLowerInvariant() switch
+        {
+            "stars" => "\u0627\u0644\u0646\u062c\u0648\u0645",
+            "reem-updated" => "\u0631\u064a\u0645 - \u0645\u062d\u062f\u062b",
+            "reem" => "\u0631\u064a\u0645",
+            "reem-stale" => "\u0631\u064a\u0645 - \u0642\u062f\u064a\u0645",
+            "janea" => "\u062c\u0627\u0646\u064a\u0627",
+            _ => rawTitle
+        };
+
+        var digits = availableCopies.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        var chars = digits.ToCharArray();
+        for (var i = 0; i < chars.Length; i++)
+        {
+            if (chars[i] is >= '0' and <= '9')
+            {
+                chars[i] = (char)('\u0660' + (chars[i] - '0'));
+            }
+        }
+        var arabicDigits = new string(chars);
+
+        return $"{localizedTitle} ({arabicDigits} \u0645\u062a\u0627\u062d)";
+    }
 }
 

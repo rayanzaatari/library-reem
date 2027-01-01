@@ -88,6 +88,7 @@ public sealed class IndexModel(
         SelectedBookId = bookId;
         StockMovements = await bookService.GetStockMovementsAsync(bookId, cancellationToken);
         await OnGetAsync(cancellationToken);
+    }
 
     private static string LocalizeBookFilterLabel(string? text, bool isCategory)
         {

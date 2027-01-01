@@ -480,4 +480,7 @@
   <data name="Book_DuplicateIsbn" xml:space="preserve">
     <value>A book with this ISBN already exists.</value>
   </data>
+  <data name="Authors_Delete_HasBooks" xml:space="preserve">
+    <value>Cannot delete an author that has books.</value>
+  </data>
 </root>

@@ -34,7 +34,13 @@ public sealed class DeleteModel(IAuthorService authorService, IStringLocalizer<S
         var result = await authorService.DeleteAsync(id, cancellationToken);
         if (!result.Succeeded)
         {
-            TempData["ErrorMessage"] = result.ErrorMessage ?? localizer["Author_DeleteFailed"].Value;
+            var errorMessage = result.ErrorMessage;
+if (!string.IsNullOrWhiteSpace(errorMessage) &&
+    errorMessage.Contains("author that has books", StringComparison.OrdinalIgnoreCase))
+{
+    errorMessage = localizer["Authors_Delete_HasBooks"].Value;
+}
+TempData["ErrorMessage"] = errorMessage ?? localizer["Author_DeleteFailed"].Value;
             return RedirectToPage("Index");
         }
 

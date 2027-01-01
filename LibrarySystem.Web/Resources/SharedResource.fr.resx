@@ -537,4 +537,7 @@
   <data name="Categories_Delete_HasBooks" xml:space="preserve">
     <value>Impossible de supprimer une catégorie qui a des livres.</value>
   </data>
+  <data name="Category_Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
 </root>

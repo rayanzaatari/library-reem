@@ -486,4 +486,7 @@
   <data name="Categories_Delete_HasBooks" xml:space="preserve">
     <value>Cannot delete a category that has books.</value>
   </data>
+  <data name="Category_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
 </root>

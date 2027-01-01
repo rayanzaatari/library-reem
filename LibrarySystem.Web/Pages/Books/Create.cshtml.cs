@@ -72,7 +72,7 @@ public sealed class InputModel
             return Page();
         }
 
-        StatusMessage = "Book added to catalog.";
+        StatusMessage = localizer["Book_AddedToCatalog"].Value;
         return RedirectToPage("Index");
     }
 

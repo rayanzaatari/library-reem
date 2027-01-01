@@ -483,4 +483,7 @@
   <data name="Book_TotalCopies" xml:space="preserve">
     <value>Nombre total d'exemplaires</value>
   </data>
+  <data name="Book_AddedToCatalog" xml:space="preserve">
+    <value>Livre ajoute au catalogue.</value>
+  </data>
 </root>

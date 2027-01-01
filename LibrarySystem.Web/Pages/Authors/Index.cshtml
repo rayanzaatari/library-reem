@@ -75,3 +75,14 @@
         return err;
     }
 }
+@functions {
+    private string MapDeleteError(object? raw)
+    {
+        var err = raw?.ToString();
+        if (string.IsNullOrWhiteSpace(err)) return string.Empty;
+        if (err.Contains("has books", StringComparison.OrdinalIgnoreCase)
+            || err.Contains("loan", StringComparison.OrdinalIgnoreCase))
+            return Localizer["Common_Delete_HasLoans"].Value;
+        return err;
+    }
+}

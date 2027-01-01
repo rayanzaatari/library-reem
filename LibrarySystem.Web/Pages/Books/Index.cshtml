@@ -1,4 +1,6 @@
 @page
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> Localizer
 @model LibrarySystem.Web.Pages.Books.IndexModel
 @{
     ViewData["Title"] = Localizer["Books_Title"].Value;
@@ -12,7 +14,7 @@
 @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
 {
     <div class="alert alert-info alert-dismissible fade show" role="alert">
-        @Model.StatusMessage
+        @MapDeleteError(Model.StatusMessage)
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 }
@@ -275,3 +277,14 @@
   input.form?.addEventListener("submit", syncFromDisplay);
 })();
 </script>
+@functions {
+    private string MapDeleteError(object? raw)
+    {
+        var err = raw?.ToString();
+        if (string.IsNullOrWhiteSpace(err)) return string.Empty;
+        if (err.Contains("has books", StringComparison.OrdinalIgnoreCase)
+            || err.Contains("loan", StringComparison.OrdinalIgnoreCase))
+            return Localizer["Common_Delete_HasLoans"].Value;
+        return err;
+    }
+}

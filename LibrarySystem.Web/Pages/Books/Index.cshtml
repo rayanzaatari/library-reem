@@ -60,9 +60,9 @@
         @foreach (var book in Model.Books)
         {
             <tr>
-                <td>@book.Title</td>
+                <td>@LocalizeBookTitle(book.Title)</td>
                 <td><code>@book.Isbn</code></td>
-                <td>@book.AuthorName</td>
+                <td>@LocalizeAuthorName(book.AuthorName)</td>
                 <td>@LocalizeCategoryName(book.CategoryName)</td>
                 <td class="text-end">@book.AvailableCopies / @book.TotalCopies</td>
                 <td class="text-end text-nowrap">
@@ -85,7 +85,7 @@
                 <select id="AdjustBookId" name="AdjustBookId" class="form-select" required>
                     @foreach (var b in Model.Books)
                     {
-                        <option value="@b.Id" selected="@(Model.SelectedBookId == b.Id ? "selected" : null)">@b.Title (@b.AvailableCopies / @b.TotalCopies)</option>
+                        <option value="@b.Id" selected="@(Model.SelectedBookId == b.Id ? "selected" : null)">@LocalizeBookTitle(b.Title) (@b.AvailableCopies / @b.TotalCopies)</option>
                     }
                 </select>
             </div>

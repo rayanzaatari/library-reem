@@ -30,7 +30,7 @@
     @foreach (var author in Model.Authors)
     {
         <tr>
-            <td>@author.Name</td>
+            <td>@LocalizeAuthorName(author.Name)</td>
             <td>
                 <a asp-page="Edit" asp-route-id="@author.Id">@Localizer["Books_Edit"]</a> |
                 <a asp-page="Delete" asp-route-id="@author.Id">@Localizer["Books_Delete"]</a>

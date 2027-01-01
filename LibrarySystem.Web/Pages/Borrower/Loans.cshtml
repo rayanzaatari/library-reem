@@ -27,8 +27,8 @@ else
             {
                 <tr class="@(loan.IsOverdue ? "table-danger" : "")">
                     <td>@loan.BookTitle</td>
-                    <td>@loan.BorrowedAtUtc.ToString("yyyy-MM-dd")</td>
-                    <td>@loan.DueAtUtc.ToString("yyyy-MM-dd")</td>
+                    <td>@FormatLocalizedDate(loan.BorrowedAtUtc)</td>
+                    <td>@FormatLocalizedDate(loan.DueAtUtc)</td>
                     <td>@(loan.IsOverdue ? "Overdue" : "Active")</td>
                 </tr>
             }
@@ -57,11 +57,29 @@ else
             {
                 <tr>
                     <td>@loan.BookTitle</td>
-                    <td>@loan.BorrowedAtUtc.ToString("yyyy-MM-dd")</td>
-                    <td>@loan.DueAtUtc.ToString("yyyy-MM-dd")</td>
-                    <td>@loan.ReturnedAtUtc?.ToString("yyyy-MM-dd")</td>
+                    <td>@FormatLocalizedDate(loan.BorrowedAtUtc)</td>
+                    <td>@FormatLocalizedDate(loan.DueAtUtc)</td>
+                    <td>@FormatLocalizedDate(loan.ReturnedAtUtc)</td>
                 </tr>
             }
         </tbody>
     </table>
+}
+
+@functions {
+    private string FormatLocalizedDate(DateTime? value)
+    {
+        if (!value.HasValue) return string.Empty;
+        var formatted = value.Value.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CurrentCulture);
+        if (!string.Equals(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName, "ar", StringComparison.OrdinalIgnoreCase))
+            return formatted;
+
+        var chars = formatted.ToCharArray();
+        for (var i = 0; i < chars.Length; i++)
+        {
+            if (chars[i] is >= '0' and <= '9')
+                chars[i] = (char)('\u0660' + (chars[i] - '0'));
+        }
+        return new string(chars);
+    }
 }

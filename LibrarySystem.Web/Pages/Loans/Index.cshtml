@@ -56,7 +56,7 @@ else
                 <tr class="table-danger">
                     <td>@loan.BookTitle</td>
                     <td>@loan.BorrowerId</td>
-                    <td>@loan.DueAtUtc.ToString("yyyy-MM-dd")</td>
+                    <td>@FormatLocalizedDate(loan.DueAtUtc)</td>
                     <td>@loan.DaysOverdue</td>
                     <td>
                         <form method="post" asp-page-handler="Return" asp-route-loanId="@loan.LoanId" class="d-inline">
@@ -92,8 +92,8 @@ else
                 <tr>
                     <td>@loan.BookTitle</td>
                     <td>@loan.BorrowerLabel</td>
-                    <td>@loan.BorrowedAtUtc.ToString("yyyy-MM-dd")</td>
-                    <td>@loan.DueAtUtc.ToString("yyyy-MM-dd")</td>
+                    <td>@FormatLocalizedDate(loan.BorrowedAtUtc)</td>
+                    <td>@FormatLocalizedDate(loan.DueAtUtc)</td>
                     <td>
                         <form method="post" asp-page-handler="Return" asp-route-loanId="@loan.LoanId" class="d-inline">
                             <button type="submit" class="btn btn-sm btn-outline-primary">@Localizer["Loans_ReturnLoan"]</button>
@@ -103,4 +103,22 @@ else
             }
         </tbody>
     </table>
+}
+
+@functions {
+    private string FormatLocalizedDate(DateTime? value)
+    {
+        if (!value.HasValue) return string.Empty;
+        var formatted = value.Value.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CurrentCulture);
+        if (!string.Equals(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName, "ar", StringComparison.OrdinalIgnoreCase))
+            return formatted;
+
+        var chars = formatted.ToCharArray();
+        for (var i = 0; i < chars.Length; i++)
+        {
+            if (chars[i] is >= '0' and <= '9')
+                chars[i] = (char)('\u0660' + (chars[i] - '0'));
+        }
+        return new string(chars);
+    }
 }

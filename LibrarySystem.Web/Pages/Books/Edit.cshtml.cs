@@ -107,26 +107,35 @@ public sealed class InputModel
         AuthorOptions = new SelectList(authors.OrderBy(a => a.Name).Select(a => new { a.Id, Name = LocalizeBookFilterLabel(a.Name, false) }), "Id", "Name", Input.AuthorId);
         CategoryOptions = new SelectList(categories.OrderBy(c => c.Name).Select(c => new { c.Id, Name = LocalizeBookFilterLabel(c.Name, true) }), "Id", "Name", Input.CategoryId);
     }
-
-    private static string LocalizeBookFilterLabel(string? text, bool isCategory)
+    private string LocalizeBookFilterLabel(string? text, bool isCategory)
     {
-        if (string.IsNullOrWhiteSpace(text)) return string.Empty;
-        var isArabic = string.Equals(
-            System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
-            "ar",
-            StringComparison.OrdinalIgnoreCase);
-        if (!isArabic) return text;
-
-        var key = text.Trim().ToLowerInvariant();
-        if (isCategory)
+        if (string.IsNullOrWhiteSpace(text))
         {
-            return key switch
-            {
-                "fiction" => "\u062e\u064a\u0627\u0644",
-                "non-fiction" or "nonfiction" => "\u063a\u064a\u0631 \u062e\u064a\u0627\u0644\u064a",
-                "technology" => "\u062a\u0643\u0646\u0648\u0644\u0648\u062c\u064a\u0627",
-                _ => text
-            };
+            return string.Empty;
+        }
+
+        if (!isCategory)
+        {
+            return text;
+        }
+
+        var normalized = text.Trim().ToLowerInvariant();
+        var key = normalized switch
+        {
+            "fiction" or "roman" => "Category_Fiction",
+            "technology" or "technologie" => "Category_Technology",
+            "non-fiction" or "non fiction" or "documentaire" => "Category_NonFiction",
+            _ => null
+        };
+
+        if (key is null)
+        {
+            return text;
+        }
+
+        var localized = localizer[key];
+        return localized.ResourceNotFound ? text : localized.Value;
+    };
         }
 
         return key switch

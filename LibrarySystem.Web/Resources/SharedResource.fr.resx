@@ -396,13 +396,13 @@
     <data name="Books_ColIsbn" xml:space="preserve">
     <value>ISBN</value>
   </data>
-      <data name="Category_Fiction" xml:space="preserve">
+        <data name="Category_Fiction" xml:space="preserve">
     <value>Roman</value>
   </data>
   <data name="Category_NonFiction" xml:space="preserve">
     <value>Documentaires</value>
   </data>
-      <data name="Category_Technology" xml:space="preserve">
+        <data name="Category_Technology" xml:space="preserve">
     <value>Technologie</value>
   </data>
   <data name="Users" xml:space="preserve">

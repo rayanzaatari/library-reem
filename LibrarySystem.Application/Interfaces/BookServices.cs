@@ -56,6 +56,7 @@ public interface IBookRepository
     Task<bool> AuthorExistsAsync(int authorId, CancellationToken cancellationToken = default);
     Task<bool> CategoryExistsAsync(int categoryId, CancellationToken cancellationToken = default);
     Task<bool> HasActiveLoansAsync(int bookId, CancellationToken cancellationToken = default);
+    Task<bool> HasAnyLoansAsync(int bookId, CancellationToken cancellationToken = default);
     Task AddAsync(Book book, CancellationToken cancellationToken = default);
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
     Task RemoveAsync(Book book, CancellationToken cancellationToken = default);

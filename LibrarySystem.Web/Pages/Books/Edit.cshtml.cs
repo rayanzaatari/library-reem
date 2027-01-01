@@ -90,7 +90,14 @@ public sealed class InputModel
         var result = await bookService.UpdateAsync(Input.Id, dto, cancellationToken);
         if (!result.Succeeded)
         {
-            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? localizer["Book_UpdateFailed"].Value);
+            var errorMessage = result.ErrorMessage;
+if (!string.IsNullOrWhiteSpace(errorMessage) &&
+    errorMessage.Contains("ISBN", StringComparison.OrdinalIgnoreCase) &&
+    errorMessage.Contains("exists", StringComparison.OrdinalIgnoreCase))
+{
+    errorMessage = localizer["Book_DuplicateIsbn"].Value;
+}
+ModelState.AddModelError(string.Empty, errorMessage ?? localizer["Book_UpdateFailed"].Value);
             await LoadDropdownsAsync(cancellationToken);
             return Page();
         }

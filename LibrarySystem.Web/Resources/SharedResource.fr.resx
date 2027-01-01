@@ -516,4 +516,7 @@
       <data name="Authors_FullName" xml:space="preserve">
     <value>Nom complet</value>
   </data>
+  <data name="Authors_Edit_Title" xml:space="preserve">
+    <value>Modifier un auteur</value>
+  </data>
 </root>

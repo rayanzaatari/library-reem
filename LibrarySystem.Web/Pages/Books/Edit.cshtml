@@ -12,7 +12,7 @@
     <input type="hidden" asp-for="Input.RowVersion" />
 
     <div class="col-md-8">
-        <label asp-for="Input.Title" class="form-label"></label>
+        <label asp-for="Input.Title" class="form-label">@Localizer["Books_ColTitle"]</label>
         <input asp-for="Input.Title" class="form-control" />
         <span asp-validation-for="Input.Title" class="text-danger"></span>
     </div>
@@ -24,19 +24,19 @@
     </div>
 
     <div class="col-md-6">
-        <label asp-for="Input.AuthorId" class="form-label"></label>
+        <label asp-for="Input.AuthorId" class="form-label">@Localizer["Books_ColAuthor"]</label>
         <select asp-for="Input.AuthorId" asp-items="Model.AuthorOptions" class="form-select"></select>
         <span asp-validation-for="Input.AuthorId" class="text-danger"></span>
     </div>
 
     <div class="col-md-6">
-        <label asp-for="Input.CategoryId" class="form-label"></label>
+        <label asp-for="Input.CategoryId" class="form-label">@Localizer["Books_ColCategory"]</label>
         <select asp-for="Input.CategoryId" asp-items="Model.CategoryOptions" class="form-select"></select>
         <span asp-validation-for="Input.CategoryId" class="text-danger"></span>
     </div>
 
     <div class="col-md-4">
-        <label asp-for="Input.TotalCopies" class="form-label"></label>
+        <label asp-for="Input.TotalCopies" class="form-label">@Localizer["Books_TotalCopies"]</label>
         <input asp-for="Input.TotalCopies" class="form-control" />
         <span asp-validation-for="Input.TotalCopies" class="text-danger"></span>
     </div>

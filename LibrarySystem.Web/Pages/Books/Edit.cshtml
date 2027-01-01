@@ -20,7 +20,7 @@
     <div class="col-md-4">
         <label asp-for="Input.Isbn" class="form-label">@Localizer["Books_Isbn"]</label>
         <div class="input-group">
-            <input asp-for="Input.ISBN" id="bookIsbnInput" class="form-control" list="isbn-suggestions" autocomplete="off" />
+            <input asp-for="Input.Isbn" id="bookIsbnInput" class="form-control" list="isbn-suggestions" autocomplete="off" />
             <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@Localizer["Books_IsbnSuggestions"]"></button>
             <ul class="dropdown-menu dropdown-menu-end">
                 <li><button type="button" class="dropdown-item isbn-suggestion" data-value="@Localizer["Books_IsbnSample1"]">@Localizer["Books_IsbnSample1"]</button></li>

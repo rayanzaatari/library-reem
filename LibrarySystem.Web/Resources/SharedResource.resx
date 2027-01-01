@@ -393,9 +393,6 @@
   <data name="Books_NoBooksMatch" xml:space="preserve">
     <value>No books match the current filters.</value>
   </data>
-  <data name="Books_ColIsbn" xml:space="preserve">
-    <value>ISBN</value>
-  </data>
   <data name="Category_Fiction" xml:space="preserve">
     <value>Fiction</value>
   </data>

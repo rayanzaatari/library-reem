@@ -393,9 +393,6 @@
   <data name="Books_NoBooksMatch" xml:space="preserve">
     <value>لا يوجد كتب تطابق المرشحات الحالية.</value>
   </data>
-  <data name="Books_ColIsbn" xml:space="preserve">
-    <value>ردمك</value>
-  </data>
   <data name="Category_Fiction" xml:space="preserve">
     <value>خيال</value>
   </data>

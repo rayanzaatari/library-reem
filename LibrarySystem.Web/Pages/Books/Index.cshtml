@@ -61,7 +61,7 @@
         {
             <tr>
                 <td>@LocalizeBookTitle(book.Title)</td>
-                <td><code>@book.Isbn</code></td>
+                <td><code>@(System.Text.RegularExpressions.Regex.IsMatch(book.Isbn ?? string.Empty, @"^\d+$") ? ToArabicDigitsIfNeeded(book.Isbn) : book.Isbn)</code></td>
                 <td>@LocalizeAuthorName(book.AuthorName)</td>
                 <td>@LocalizeCategoryName(book.CategoryName)</td>
                 <td class="text-end">@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase) ? ToArabicDigitsIfNeeded($"{book.AvailableCopies} / {book.TotalCopies}") : $"{book.AvailableCopies} / {book.TotalCopies}")</td>

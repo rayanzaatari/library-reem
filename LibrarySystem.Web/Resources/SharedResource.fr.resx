@@ -426,7 +426,7 @@
   <data name="Common_Status" xml:space="preserve">
     <value>Statut</value>
   </data>
-  <data name="Common_Cancel" xml:space="preserve">
+    <data name="Common_Cancel" xml:space="preserve">
     <value>Annuler</value>
   </data>
   <data name="Categories_AddTitle" xml:space="preserve">
@@ -459,7 +459,7 @@
   <data name="BorrowerLoans_CurrentTitle" xml:space="preserve">
     <value>Emprunts en cours</value>
   </data>
-  <data name="Common_Save" xml:space="preserve">
+    <data name="Common_Save" xml:space="preserve">
     <value>Enregistrer</value>
   </data>
   <data name="SelectAuthor" xml:space="preserve">
@@ -509,5 +509,11 @@
   </data>
   <data name="Books_TotalCopies" xml:space="preserve">
     <value>Exemplaires totaux</value>
+  </data>
+  <data name="Authors_Create_Title" xml:space="preserve">
+    <value>Ajouter un auteur</value>
+  </data>
+  <data name="Authors_FullName" xml:space="preserve">
+    <value>Nom complet</value>
   </data>
 </root>

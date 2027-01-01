@@ -279,13 +279,13 @@
   <data name="Books_ColISBN" xml:space="preserve">
     <value>ISBN</value>
   </data>
-  <data name="Books_ColAuthor" xml:space="preserve">
+    <data name="Books_ColAuthor" xml:space="preserve">
     <value>Auteur</value>
   </data>
-  <data name="Books_ColCategory" xml:space="preserve">
+    <data name="Books_ColCategory" xml:space="preserve">
     <value>Categorie</value>
   </data>
-  <data name="Books_ColCopies" xml:space="preserve">
+    <data name="Books_ColCopies" xml:space="preserve">
     <value>Exemplaires</value>
   </data>
   <data name="Books_ColActions" xml:space="preserve">
@@ -393,7 +393,7 @@
   <data name="Books_NoBooksMatch" xml:space="preserve">
     <value>Aucun livre ne correspond aux filtres actuels.</value>
   </data>
-  <data name="Books_ColIsbn" xml:space="preserve">
+    <data name="Books_ColIsbn" xml:space="preserve">
     <value>ISBN</value>
   </data>
   <data name="Category_Fiction" xml:space="preserve">
@@ -468,7 +468,7 @@
   <data name="SelectCategory" xml:space="preserve">
     <value>-- Selectionner une categorie --</value>
   </data>
-  <data name="Cancel" xml:space="preserve">
+    <data name="Cancel" xml:space="preserve">
     <value>Annuler</value>
   </data>
   <data name="Save" xml:space="preserve">
@@ -488,5 +488,14 @@
   </data>
   <data name="Book_Deleted" xml:space="preserve">
     <value>Livre supprime.</value>
+  </data>
+  <data name="Books_Delete_Title" xml:space="preserve">
+    <value>Supprimer un livre</value>
+  </data>
+  <data name="Book_DeleteConfirmPrefix" xml:space="preserve">
+    <value>Etes-vous sur de vouloir supprimer</value>
+  </data>
+  <data name="Book_ConfirmDelete" xml:space="preserve">
+    <value>Confirmer la suppression</value>
   </data>
 </root>

@@ -1,31 +1,32 @@
-﻿@page "{id:int}"
+@page "{id:int}"
+@inject IStringLocalizer<SharedResource> Localizer
 @model LibrarySystem.Web.Pages.Books.DeleteModel
 @{
-    ViewData["Title"] = "Delete Book";
+    ViewData["Title"] = Localizer["Books_Delete_Title"].Value;
 }
 
-<h1 class="h3 mb-3">Delete Book</h1>
+<h1 class="h3 mb-3">@Localizer["Books_Delete_Title"]</h1>
 
 <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
 @if (Model.Book is not null)
 {
     <div class="alert alert-warning">
-        Are you sure you want to delete <strong>@Model.Book.Title</strong> (ISBN: <code>@Model.Book.Isbn</code>)?
+        @Localizer["Book_DeleteConfirmPrefix"] <strong>@Model.Book.Title</strong> (@Localizer["Books_ColIsbn"]: <code>@Model.Book.Isbn</code>)?
     </div>
 
     <dl class="row col-lg-6">
-        <dt class="col-sm-4">Author</dt>
+        <dt class="col-sm-4">@Localizer["Books_ColAuthor"]</dt>
         <dd class="col-sm-8">@Model.Book.AuthorName</dd>
-        <dt class="col-sm-4">Category</dt>
+        <dt class="col-sm-4">@Localizer["Books_ColCategory"]</dt>
         <dd class="col-sm-8">@Model.Book.CategoryName</dd>
-        <dt class="col-sm-4">Copies</dt>
+        <dt class="col-sm-4">@Localizer["Books_ColCopies"]</dt>
         <dd class="col-sm-8">@Model.Book.AvailableCopies / @Model.Book.TotalCopies</dd>
     </dl>
 
     <form method="post" class="d-flex gap-2">
         <input type="hidden" asp-for="Id" />
-        <button type="submit" class="btn btn-danger">Confirm Delete</button>
-        <a asp-page="Index" class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" class="btn btn-danger">@Localizer["Book_ConfirmDelete"]</button>
+        <a asp-page="Index" class="btn btn-outline-secondary">@Localizer["Cancel"]</a>
     </form>
 }

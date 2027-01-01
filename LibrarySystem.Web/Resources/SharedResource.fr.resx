@@ -13,469 +13,520 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AppTitle" xml:space="preserve">
-    <value>Library System</value>
+    <value>Système de bibliothèque</value>
   </data>
   <data name="Home" xml:space="preserve">
-    <value>Home</value>
+    <value>Accueil</value>
   </data>
   <data name="Login" xml:space="preserve">
-    <value>Log in</value>
+    <value>Connexion</value>
   </data>
   <data name="Register" xml:space="preserve">
-    <value>Register</value>
+    <value>Inscription</value>
   </data>
   <data name="Logout" xml:space="preserve">
-    <value>Log out</value>
+    <value>Deconnexion</value>
   </data>
   <data name="AccessDenied" xml:space="preserve">
-    <value>Access denied</value>
+    <value>Accès refuse</value>
   </data>
   <data name="Email" xml:space="preserve">
-    <value>Email</value>
+    <value>E-mail</value>
   </data>
   <data name="Password" xml:space="preserve">
-    <value>Password</value>
+    <value>Mot de passe</value>
   </data>
   <data name="ConfirmPassword" xml:space="preserve">
-    <value>Confirm password</value>
+    <value>Confirmer le mot de passe</value>
   </data>
   <data name="FullName" xml:space="preserve">
-    <value>Full name</value>
+    <value>Nom complet</value>
   </data>
   <data name="RememberMe" xml:space="preserve">
-    <value>Remember me</value>
+    <value>Se souvenir de moi</value>
   </data>
   <data name="SignInPrompt" xml:space="preserve">
-    <value>Sign in to your account</value>
+    <value>Connectez-vous Ã  votre compte</value>
   </data>
   <data name="RegisterPrompt" xml:space="preserve">
-    <value>Create a new account</value>
+    <value>Creer un nouveau compte</value>
   </data>
   <data name="RequiredField" xml:space="preserve">
-    <value>This field is required.</value>
+    <value>Ce champ est obligatoire.</value>
   </data>
   <data name="InvalidEmail" xml:space="preserve">
-    <value>Please enter a valid email address.</value>
+    <value>Veuillez saisir une adresse e-mail valide.</value>
   </data>
   <data name="PasswordMismatch" xml:space="preserve">
-    <value>Passwords do not match.</value>
+    <value>Les mots de passe ne correspondent pas.</value>
   </data>
   <data name="AccountInactive" xml:space="preserve">
-    <value>Your account is inactive.</value>
+    <value>Votre compte est inactif.</value>
   </data>
   <data name="InvalidCredentials" xml:space="preserve">
-    <value>Invalid email or password.</value>
+    <value>E-mail ou mot de passe invalide.</value>
   </data>
   <data name="Admin" xml:space="preserve">
-    <value>Admin</value>
+    <value>Administrateur</value>
   </data>
   <data name="User" xml:space="preserve">
-    <value>User</value>
+    <value>Utilisateur</value>
   </data>
   <data name="NotFoundMessage" xml:space="preserve">
-    <value>The page you requested could not be found.</value>
+    <value>La page demandee est introuvable.</value>
   </data>
   <data name="NotFoundTitle" xml:space="preserve">
-    <value>Page Not Found</value>
+    <value>Page introuvable</value>
   </data>
   <data name="BackToHome" xml:space="preserve">
-    <value>Back to Home</value>
+    <value>Retour Ã  l'accueil</value>
   </data>
   <data name="Loan_IssuedSuccess" xml:space="preserve">
-    <value>Loan issued successfully.</value>
+    <value>Prôt enregistre avec succès.</value>
   </data>
   <data name="Loan_ReturnedSuccess" xml:space="preserve">
-    <value>Loan returned successfully.</value>
+    <value>Retour enregistre avec succès.</value>
   </data>
   <data name="Loan_DuplicateBook" xml:space="preserve">
-    <value>This borrower already has an active loan for this book.</value>
+    <value>Cet emprunteur a dejÃ  un emprunt actif pour ce livre.</value>
   </data>
   <data name="Loans_ActiveLoans" xml:space="preserve">
-    <value>Active Loans</value>
+    <value>Emprunts actifs</value>
   </data>
   <data name="Loans_NoOverdue" xml:space="preserve">
-    <value>No overdue loans.</value>
+    <value>Aucun emprunt en retard.</value>
   </data>
   <data name="Privacy" xml:space="preserve">
-    <value>Privacy</value>
+    <value>Confidentialite</value>
   </data>
   <data name="Common_Borrower" xml:space="preserve">
-    <value>Borrower</value>
+    <value>Emprunteur</value>
   </data>
   <data name="Loans" xml:space="preserve">
-    <value>Loans</value>
+    <value>Emprunts</value>
   </data>
   <data name="Loans_DueUtc" xml:space="preserve">
-    <value>Due (UTC)</value>
+    <value>echeance (UTC)</value>
   </data>
   <data name="Loans_IssueLoan" xml:space="preserve">
-    <value>Issue Loan</value>
+    <value>Nouvel emprunt</value>
   </data>
   <data name="Loans_BorrowedUtc" xml:space="preserve">
-    <value>Borrowed (UTC)</value>
+    <value>Emprunte (UTC)</value>
   </data>
   <data name="Loans_DaysOverdue" xml:space="preserve">
-    <value>Days Overdue</value>
+    <value>Jours de retard</value>
   </data>
   <data name="Common_Book" xml:space="preserve">
-    <value>Book</value>
+    <value>Livre</value>
   </data>
   <data name="Account_NoPermission" xml:space="preserve">
-    <value>You do not have permission to view this page.</value>
+    <value>Vous n'avez pas l'autorisation d'afficher cette page.</value>
   </data>
   <data name="Authors" xml:space="preserve">
-    <value>Authors</value>
+    <value>Auteurs</value>
   </data>
   <data name="Categories" xml:space="preserve">
     <value>Categories</value>
   </data>
   <data name="Loans_OverdueLoans" xml:space="preserve">
-    <value>Overdue Loans</value>
+    <value>Emprunts en retard</value>
   </data>
   <data name="Common_Delete" xml:space="preserve">
-    <value>Delete</value>
+    <value>Supprimer</value>
   </data>
   <data name="Common_Action" xml:space="preserve">
-    <value>Action</value>
+    <value>Operations</value>
   </data>
   <data name="Loans_NoActive" xml:space="preserve">
-    <value>No active loans.</value>
+    <value>Aucun emprunt actif.</value>
   </data>
   <data name="Books" xml:space="preserve">
-    <value>Books</value>
+    <value>Livres</value>
   </data>
   <data name="Account_SignIn" xml:space="preserve">
-    <value>Sign In</value>
+    <value>Connexion</value>
   </data>
   <data name="Account_NeedAccount" xml:space="preserve">
-    <value>Create an account</value>
+    <value>Creer un compte</value>
   </data>
   <data name="Loans_ReturnLoan" xml:space="preserve">
-    <value>Return Loan</value>
+    <value>Retourner l'emprunt</value>
   </data>
   <data name="Common_Edit" xml:space="preserve">
-    <value>Edit</value>
+    <value>Modifier</value>
   </data>
   <data name="Common_Name" xml:space="preserve">
-    <value>Name</value>
+    <value>Nom</value>
   </data>
   <data name="Account_HaveAccount" xml:space="preserve">
-    <value>Already have an account? Sign in</value>
+    <value>Vous avez dejÃ  un compte ? Connexion</value>
   </data>
   <data name="Account_CreateAccount" xml:space="preserve">
-    <value>Create Account</value>
+    <value>Creer un compte</value>
   </data>
   <data name="Categories_AddCategory" xml:space="preserve">
-    <value>Add Category</value>
+    <value>Ajouter une categorie</value>
   </data>
   <data name="Account_Register" xml:space="preserve">
-    <value>Register</value>
+    <value>S'inscrire</value>
   </data>
   <data name="Category_UpdateFailed" xml:space="preserve">
-    <value>Unable to update category.</value>
+    <value>Impossible de mettre Ã  jour la categorie.</value>
   </data>
   <data name="Author_Created" xml:space="preserve">
-    <value>Author created.</value>
+    <value>Auteur cree.</value>
   </data>
   <data name="Category_Deleted" xml:space="preserve">
-    <value>Category deleted.</value>
+    <value>Categorie supprimee.</value>
   </data>
   <data name="Author_Updated" xml:space="preserve">
-    <value>Author updated.</value>
+    <value>Auteur mis Ã  jour.</value>
   </data>
   <data name="Author_UpdateFailed" xml:space="preserve">
-    <value>Unable to update author.</value>
+    <value>Impossible de mettre Ã  jour l'auteur.</value>
   </data>
   <data name="Book_UpdateFailed" xml:space="preserve">
-    <value>Unable to update book.</value>
+    <value>Impossible de mettre Ã  jour le livre.</value>
   </data>
   <data name="Admin_CannotDeactivateSelf" xml:space="preserve">
-    <value>You cannot deactivate your own Admin account.</value>
+    <value>Vous ne pouvez pas desactiver votre propre compte administrateur.</value>
   </data>
   <data name="Author_Deleted" xml:space="preserve">
-    <value>Author deleted.</value>
+    <value>Auteur supprime.</value>
   </data>
   <data name="Category_Created" xml:space="preserve">
-    <value>Category created.</value>
+    <value>Categorie creee.</value>
   </data>
   <data name="Books_StockAdjustFailed" xml:space="preserve">
-    <value>Stock adjustment failed. Check quantity, reason, and available copies.</value>
+    <value>echec de l'ajustement du stock. Verifiez la quantite, le motif et les exemplaires disponibles.</value>
   </data>
   <data name="Book_CreateFailed" xml:space="preserve">
-    <value>Unable to create book.</value>
+    <value>Impossible de creer le livre.</value>
   </data>
   <data name="Operation_Failed" xml:space="preserve">
-    <value>Operation failed.</value>
+    <value>L'operation a echoue.</value>
   </data>
   <data name="Category_DeleteFailed" xml:space="preserve">
-    <value>Cannot delete category.</value>
+    <value>Impossible de supprimer la categorie.</value>
   </data>
   <data name="Category_Updated" xml:space="preserve">
-    <value>Category updated.</value>
+    <value>Categorie mise Ã  jour.</value>
   </data>
   <data name="Author_CreateFailed" xml:space="preserve">
-    <value>Unable to create author.</value>
+    <value>Impossible de creer l'auteur.</value>
   </data>
   <data name="Author_DeleteFailed" xml:space="preserve">
-    <value>Cannot delete author.</value>
+    <value>Impossible de supprimer l'auteur.</value>
   </data>
   <data name="ISBN" xml:space="preserve">
     <value>ISBN</value>
   </data>
   <data name="Book_DeleteFailed" xml:space="preserve">
-    <value>Unable to delete book.</value>
+    <value>Impossible de supprimer le livre.</value>
   </data>
   <data name="Category_CreateFailed" xml:space="preserve">
-    <value>Unable to create category.</value>
+    <value>Impossible de creer la categorie.</value>
   </data>
   <data name="Admin_UserStatusUpdateFailed" xml:space="preserve">
-    <value>Failed to update user status.</value>
+    <value>echec de la mise Ã  jour du statut de l'utilisateur.</value>
   </data>
   <data name="Nav_Users" xml:space="preserve">
-    <value>Users</value>
+    <value>Utilisateurs</value>
   </data>
   <data name="Home_Title" xml:space="preserve">
-    <value>Home page</value>
+    <value>Accueil</value>
   </data>
   <data name="Home_Welcome" xml:space="preserve">
-    <value>Welcome</value>
+    <value>Bienvenue</value>
   </data>
   <data name="Home_LearnAbout" xml:space="preserve">
-    <value>Learn about</value>
+    <value>En savoir plus sur</value>
   </data>
   <data name="Home_AspNetLink" xml:space="preserve">
-    <value>building Web apps with ASP.NET Core</value>
+    <value>la creation d'applications Web avec ASP.NET Core</value>
   </data>
   <data name="Privacy_Title" xml:space="preserve">
-    <value>Privacy Policy</value>
+    <value>Politique de confidentialite</value>
   </data>
   <data name="Privacy_Body" xml:space="preserve">
-    <value>Use this page to detail your site's privacy policy.</value>
+    <value>Utilisez cette page pour detailler la politique de confidentialite de votre site.</value>
   </data>
   <data name="Books_Title" xml:space="preserve">
-    <value>Books</value>
+    <value>Livres</value>
   </data>
   <data name="Books_Add" xml:space="preserve">
-    <value>Add Book</value>
+    <value>Ajouter un livre</value>
   </data>
   <data name="Books_SearchPlaceholder" xml:space="preserve">
-    <value>Search title or ISBN...</value>
+    <value>Rechercher par titre ou ISBN...</value>
   </data>
   <data name="Books_AllAuthors" xml:space="preserve">
-    <value>All Authors</value>
+    <value>Tous les auteurs</value>
   </data>
   <data name="Books_AllCategories" xml:space="preserve">
-    <value>All Categories</value>
+    <value>Toutes les categories</value>
   </data>
   <data name="Books_Filter" xml:space="preserve">
-    <value>Filter</value>
+    <value>Filtrer</value>
   </data>
   <data name="Books_Reset" xml:space="preserve">
-    <value>Reset</value>
+    <value>Reinitialiser</value>
   </data>
   <data name="Books_ColTitle" xml:space="preserve">
-    <value>Title</value>
+    <value>Titre</value>
   </data>
   <data name="Books_ColISBN" xml:space="preserve">
     <value>ISBN</value>
   </data>
   <data name="Books_ColAuthor" xml:space="preserve">
-    <value>Author</value>
+    <value>Auteur</value>
   </data>
   <data name="Books_ColCategory" xml:space="preserve">
-    <value>Category</value>
+    <value>Categorie</value>
   </data>
   <data name="Books_ColCopies" xml:space="preserve">
-    <value>Copies</value>
+    <value>Exemplaires</value>
   </data>
   <data name="Books_ColActions" xml:space="preserve">
-    <value>Actions</value>
+    <value>Operations</value>
   </data>
   <data name="Books_Edit" xml:space="preserve">
-    <value>Edit</value>
+    <value>Modifier</value>
   </data>
   <data name="Books_Delete" xml:space="preserve">
-    <value>Delete</value>
+    <value>Supprimer</value>
   </data>
   <data name="Books_History" xml:space="preserve">
-    <value>History</value>
+    <value>Historique</value>
   </data>
   <data name="Books_AdjustStock" xml:space="preserve">
-    <value>Adjust Stock</value>
+    <value>Ajuster le stock</value>
   </data>
   <data name="Books_BookLabel" xml:space="preserve">
-    <value>Book</value>
+    <value>Livre</value>
   </data>
   <data name="Books_DeltaLabel" xml:space="preserve">
-    <value>Delta (+/-)</value>
+    <value>Variation (+/-)</value>
   </data>
   <data name="Books_ReasonLabel" xml:space="preserve">
-    <value>Reason</value>
+    <value>Motif</value>
   </data>
   <data name="Books_Apply" xml:space="preserve">
-    <value>Apply</value>
+    <value>Appliquer</value>
   </data>
   <data name="Authors_Title" xml:space="preserve">
-    <value>Authors</value>
+    <value>Auteurs</value>
   </data>
   <data name="Authors_Add" xml:space="preserve">
-    <value>Add Author</value>
+    <value>Ajouter un auteur</value>
   </data>
   <data name="Authors_ColName" xml:space="preserve">
-    <value>Name</value>
+    <value>Nom</value>
   </data>
   <data name="Categories_Title" xml:space="preserve">
     <value>Categories</value>
   </data>
   <data name="Loans_Title" xml:space="preserve">
-    <value>Loans</value>
+    <value>Emprunts</value>
   </data>
   <data name="Loans_SelectBorrower" xml:space="preserve">
-    <value>-- Select borrower --</value>
+    <value>-- Selectionner un emprunteur --</value>
   </data>
   <data name="Loans_SelectBook" xml:space="preserve">
-    <value>-- Select book --</value>
+    <value>-- Selectionner un livre --</value>
   </data>
   <data name="AdminUsers_Title" xml:space="preserve">
-    <value>User Management</value>
+    <value>Gestion des utilisateurs</value>
   </data>
   <data name="AdminUsers_CreateLibrarian" xml:space="preserve">
-    <value>Create Librarian</value>
+    <value>Creer un bibliothecaire</value>
   </data>
   <data name="AdminUsers_ColEmail" xml:space="preserve">
-    <value>Email</value>
+    <value>E-mail</value>
   </data>
   <data name="AdminUsers_ColFullName" xml:space="preserve">
-    <value>Full Name</value>
+    <value>Nom complet</value>
   </data>
   <data name="AdminUsers_ColRole" xml:space="preserve">
-    <value>Role</value>
+    <value>Rôle</value>
   </data>
   <data name="AdminUsers_ColStatus" xml:space="preserve">
-    <value>Status</value>
+    <value>Statut</value>
   </data>
   <data name="AdminUsers_ColChangeRole" xml:space="preserve">
-    <value>Change Role</value>
+    <value>Changer le rôle</value>
   </data>
   <data name="AdminUsers_Active" xml:space="preserve">
-    <value>Active</value>
+    <value>Actif</value>
   </data>
   <data name="AdminUsers_Inactive" xml:space="preserve">
-    <value>Inactive</value>
+    <value>Inactif</value>
   </data>
   <data name="AdminUsers_Save" xml:space="preserve">
-    <value>Save</value>
+    <value>Enregistrer</value>
   </data>
   <data name="AdminUsers_Deactivate" xml:space="preserve">
-    <value>Deactivate</value>
+    <value>Desactiver</value>
   </data>
   <data name="AdminUsers_Activate" xml:space="preserve">
-    <value>Activate</value>
+    <value>Activer</value>
   </data>
   <data name="Books_StockHistoryTitle" xml:space="preserve">
-    <value>Stock Movement History</value>
+    <value>Historique des mouvements de stock</value>
   </data>
   <data name="Books_BookPrefix" xml:space="preserve">
-    <value>Book</value>
+    <value>Livre</value>
   </data>
   <data name="Books_DateUtc" xml:space="preserve">
     <value>Date (UTC)</value>
   </data>
   <data name="Books_Delta" xml:space="preserve">
-    <value>Delta</value>
+    <value>Variation</value>
   </data>
   <data name="Books_By" xml:space="preserve">
-    <value>By</value>
+    <value>Par</value>
   </data>
   <data name="Books_NoStockMovements" xml:space="preserve">
-    <value>No stock movements recorded yet.</value>
+    <value>Aucun mouvement de stock enregistre pour le moment.</value>
   </data>
   <data name="Books_NoBooksMatch" xml:space="preserve">
-    <value>No books match the current filters.</value>
+    <value>Aucun livre ne correspond aux filtres actuels.</value>
   </data>
   <data name="Books_ColIsbn" xml:space="preserve">
     <value>ISBN</value>
   </data>
   <data name="Category_Fiction" xml:space="preserve">
-    <value>Fiction</value>
+    <value>Roman</value>
   </data>
   <data name="Category_NonFiction" xml:space="preserve">
-    <value>non-fiction</value>
+    <value>Documentaires</value>
   </data>
   <data name="Category_Technology" xml:space="preserve">
-    <value>Technology</value>
+    <value>Technologie</value>
   </data>
   <data name="Users" xml:space="preserve">
-    <value>Users</value>
+    <value>Utilisateurs</value>
   </data>
   <data name="AdminUsers_LibraryAdmin" xml:space="preserve">
-    <value>Library Admin</value>
+    <value>Administrateur de la bibliothèque</value>
   </data>
   <data name="Role_Member" xml:space="preserve">
-    <value>Member</value>
+    <value>Membre</value>
   </data>
   <data name="Role_Admin" xml:space="preserve">
-    <value>Admin</value>
+    <value>Administrateur</value>
   </data>
   <data name="Role_Librarian" xml:space="preserve">
-    <value>Librarian</value>
+    <value>Bibliothecaire</value>
   </data>
   <data name="BorrowerLoans_NoActive" xml:space="preserve">
-    <value>You have no active loans.</value>
+    <value>Vous n'avez aucun emprunt actif.</value>
   </data>
   <data name="Common_Status" xml:space="preserve">
-    <value>Status</value>
+    <value>Statut</value>
   </data>
   <data name="Common_Cancel" xml:space="preserve">
-    <value>Cancel</value>
+    <value>Annuler</value>
   </data>
   <data name="Categories_AddTitle" xml:space="preserve">
-    <value>Add Category</value>
+    <value>Ajouter une categorie</value>
   </data>
   <data name="BorrowerLoans_NoReturned" xml:space="preserve">
-    <value>You have no returned loans yet.</value>
+    <value>Vous n'avez pas encore retourne d'emprunt.</value>
   </data>
   <data name="Lang_English" xml:space="preserve">
-    <value>English</value>
+    <value>Anglais</value>
   </data>
   <data name="Categories_DeleteConfirm" xml:space="preserve">
-    <value>Are you sure you want to delete</value>
+    <value>Voulez-vous vraiment supprimer</value>
   </data>
   <data name="BorrowerLoans_ReturnedUtc" xml:space="preserve">
-    <value>Returned (UTC)</value>
+    <value>Retourne (UTC)</value>
   </data>
   <data name="Categories_DeleteTitle" xml:space="preserve">
-    <value>Delete Category</value>
+    <value>Supprimer la categorie</value>
   </data>
   <data name="Common_SaveChanges" xml:space="preserve">
-    <value>Save Changes</value>
+    <value>Enregistrer les modifications</value>
   </data>
   <data name="BorrowerLoans_PastTitle" xml:space="preserve">
-    <value>Past Loans</value>
+    <value>Historique des emprunts</value>
   </data>
   <data name="Categories_EditTitle" xml:space="preserve">
-    <value>Edit Category</value>
+    <value>Modifier la categorie</value>
   </data>
   <data name="BorrowerLoans_CurrentTitle" xml:space="preserve">
-    <value>Current Loans</value>
+    <value>Emprunts en cours</value>
   </data>
   <data name="Common_Save" xml:space="preserve">
-    <value>Save</value>
+    <value>Enregistrer</value>
   </data>
   <data name="SelectAuthor" xml:space="preserve">
-    <value>-- Select Author --</value>
+    <value>-- Selectionner un auteur --</value>
   </data>
   <data name="SelectCategory" xml:space="preserve">
-    <value>-- Select Category --</value>
+    <value>-- Selectionner une categorie --</value>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>Cancel</value>
+    <value>Annuler</value>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>Save</value>
+    <value>Enregistrer</value>
+  </data>
+  <data name="Books_Create_Title" xml:space="preserve">
+    <value>Ajouter un livre</value>
+  </data>
+  <data name="Book_Title" xml:space="preserve">
+    <value>Titre</value>
+  </data>
+  <data name="Book_TotalCopies" xml:space="preserve">
+    <value>Nombre total d'exemplaires</value>
+  </data>
+  <data name="Book_AddedToCatalog" xml:space="preserve">
+    <value>Livre ajoute au catalogue.</value>
   </data>
   <data name="Book_Deleted" xml:space="preserve">
-    <value>Book deleted.</value>
+    <value>Livre supprime.</value>
+  </data>
+  <data name="Books_Delete_Title" xml:space="preserve">
+    <value>Supprimer un livre</value>
+  </data>
+  <data name="Book_DeleteConfirmPrefix" xml:space="preserve">
+    <value>Etes-vous sur de vouloir supprimer</value>
+  </data>
+  <data name="Book_ConfirmDelete" xml:space="preserve">
+    <value>Confirmer la suppression</value>
+  </data>
+  <data name="Book_DeleteHasLoans" xml:space="preserve">
+    <value>Impossible de supprimer ce livre car il possede des historiques d'emprunts.</value>
+  </data>
+  <data name="Book_Updated" xml:space="preserve">
+    <value>Livre mis a jour.</value>
+  </data>
+  <data name="Books_Edit_Title" xml:space="preserve">
+    <value>Modifier un livre</value>
+  </data>
+  <data name="Books_TotalCopies" xml:space="preserve">
+    <value>Exemplaires totaux</value>
+  </data>
+  <data name="Authors_Create_Title" xml:space="preserve">
+    <value>Ajouter un auteur</value>
+  </data>
+  <data name="Authors_FullName" xml:space="preserve">
+    <value>Nom complet</value>
+  </data>
+  <data name="Authors_Edit_Title" xml:space="preserve">
+    <value>Modifier un auteur</value>
+  </data>
+  <data name="Authors_Delete_Title" xml:space="preserve">
+    <value>Supprimer un auteur</value>
+  </data>
+  <data name="Authors_Delete_Confirm" xml:space="preserve">
+    <value>Etes-vous sur de vouloir supprimer {0} ?</value>
+  </data>
+  <data name="Authors_Delete_HasBooks" xml:space="preserve">
+    <value>Impossible de supprimer un auteur qui a des livres.</value>
   </data>
   <data name="Common_Delete_HasLoans" xml:space="preserve">
     <value>Impossible de supprimer un element qui a des emprunts.</value>

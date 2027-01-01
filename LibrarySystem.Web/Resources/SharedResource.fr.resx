@@ -528,4 +528,7 @@
   <data name="Authors_Delete_HasBooks" xml:space="preserve">
     <value>Impossible de supprimer un auteur qui a des livres.</value>
   </data>
+  <data name="Common_Delete_HasLoans" xml:space="preserve">
+    <value>Impossible de supprimer un element qui a des emprunts.</value>
+  </data>
 </root>

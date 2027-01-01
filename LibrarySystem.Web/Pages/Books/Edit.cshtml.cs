@@ -119,8 +119,7 @@ public sealed class InputModel
             return text;
         }
 
-        var normalized = text.Trim().ToLowerInvariant();
-        var key = normalized switch
+        var key = text.Trim().ToLowerInvariant() switch
         {
             "fiction" or "roman" => "Category_Fiction",
             "technology" or "technologie" => "Category_Technology",

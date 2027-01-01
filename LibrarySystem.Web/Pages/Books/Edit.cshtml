@@ -18,8 +18,16 @@
     </div>
 
     <div class="col-md-4">
-        <label asp-for="Input.Isbn" class="form-label"></label>
-        <input asp-for="Input.Isbn" class="form-control" />
+        <label asp-for="Input.Isbn" class="form-label">@Localizer["Books_Isbn"]</label>
+        <div class="input-group">
+            <input asp-for="Input.ISBN" id="bookIsbnInput" class="form-control" list="isbn-suggestions" autocomplete="off" />
+            <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@Localizer["Books_IsbnSuggestions"]"></button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><button type="button" class="dropdown-item isbn-suggestion" data-value="@Localizer["Books_IsbnSample1"]">@Localizer["Books_IsbnSample1"]</button></li>
+                <li><button type="button" class="dropdown-item isbn-suggestion" data-value="@Localizer["Books_IsbnSample2"]">@Localizer["Books_IsbnSample2"]</button></li>
+                <li><button type="button" class="dropdown-item isbn-suggestion" data-value="@Localizer["Books_IsbnSample3"]">@Localizer["Books_IsbnSample3"]</button></li>
+            </ul>
+        </div>
         <span asp-validation-for="Input.Isbn" class="text-danger"></span>
     </div>
 
@@ -45,6 +53,12 @@
         <button type="submit" class="btn btn-primary">@Localizer["Common_SaveChanges"]</button>
         <a asp-page="Index" class="btn btn-outline-secondary">@Localizer["Common_Cancel"]</a>
     </div>
+
+<datalist id="isbn-suggestions">
+    <option value="@Localizer["Books_IsbnSample1"]"></option>
+    <option value="@Localizer["Books_IsbnSample2"]"></option>
+    <option value="@Localizer["Books_IsbnSample3"]"></option>
+</datalist>
 </form>
 
 @section Scripts {

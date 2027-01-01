@@ -108,6 +108,7 @@ ModelState.AddModelError(string.Empty, errorMessage ?? localizer["Book_CreateFai
                     "fiction" => "Roman",
                     "non-fiction" or "nonfiction" => "Documentaires",
                     "technology" => "Technologie",
+                            _ => text
                 };
             }
 

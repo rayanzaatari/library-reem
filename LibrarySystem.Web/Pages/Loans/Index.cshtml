@@ -54,7 +54,7 @@ else
             @foreach (var loan in Model.OverdueLoans)
             {
                 <tr class="table-danger">
-                    <td>@loan.BookTitle</td>
+                    <td>@LocalizeBookTitle(loan.BookTitle)</td>
                     <td>@loan.BorrowerId</td>
                     <td>@FormatLocalizedDate(loan.DueAtUtc)</td>
                     <td>@loan.DaysOverdue</td>
@@ -90,7 +90,7 @@ else
             @foreach (var loan in Model.ActiveLoans)
             {
                 <tr>
-                    <td>@loan.BookTitle</td>
+                    <td>@LocalizeBookTitle(loan.BookTitle)</td>
                     <td>@loan.BorrowerLabel</td>
                     <td>@FormatLocalizedDate(loan.BorrowedAtUtc)</td>
                     <td>@FormatLocalizedDate(loan.DueAtUtc)</td>
@@ -106,6 +106,22 @@ else
 }
 
 @functions {
+    private string LocalizeBookTitle(string? title)
+    {
+        if (string.IsNullOrWhiteSpace(title)) return string.Empty;
+        var isArabic = string.Equals(
+            System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
+            "ar",
+            StringComparison.OrdinalIgnoreCase);
+        if (!isArabic) return title;
+
+        return title.Trim().ToLowerInvariant() switch
+        {
+            "stars" => "\u0627\u0644\u0646\u062c\u0648\u0645",
+            "reem-updated" => "\u0631\u064a\u0645 - \u0645\u062d\u062f\u062b",
+            _ => title
+        };
+    }
     private string FormatLocalizedDate(DateTime? value)
     {
         if (!value.HasValue) return string.Empty;

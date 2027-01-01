@@ -134,16 +134,6 @@ public sealed class InputModel
 
         var localized = localizer[key];
         return localized.ResourceNotFound ? text : localized.Value;
-    };
-        }
-
-        return key switch
-        {
-            "george orwell" => "\u062c\u0648\u0631\u062c \u0623\u0648\u0631\u0648\u064a\u0644",
-            "jane austen" => "\u062c\u064a\u0646 \u0623\u0648\u0633\u062a\u0646",
-            "sarah maclean" => "\u0633\u0627\u0631\u0627 \u0645\u0627\u0643\u0644\u064a\u0646",
-            _ => text
-        };
     }
 }
-
+}

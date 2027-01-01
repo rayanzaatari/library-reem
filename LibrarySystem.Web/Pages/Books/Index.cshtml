@@ -209,3 +209,69 @@
         return new string(chars);
     }
 }
+<script>/* w4-02-quantity-delta-ar */
+(() => {
+  const input = document.getElementById("QuantityDelta");
+  if (!input) return;
+
+  const isAr = (document.documentElement.lang || "").toLowerCase().startsWith("ar")
+    || document.documentElement.dir === "rtl";
+  if (!isAr) return;
+
+  const arDigits = ["\u0660","\u0661","\u0662","\u0663","\u0664","\u0665","\u0666","\u0667","\u0668","\u0669"];
+  const toAr = (v) => String(v).replace(/\d/g, (d) => arDigits[Number(d)]);
+  const toEn = (v) => String(v)
+    .replace(/[\u0660-\u0669]/g, (d) => String(arDigits.indexOf(d)))
+    .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0));
+
+  const group = document.createElement("div");
+  group.className = "input-group";
+  group.dir = "ltr";
+  group.style.unicodeBidi = "isolate";
+
+  const decBtn = document.createElement("button");
+  decBtn.type = "button";
+  decBtn.className = "btn btn-outline-secondary";
+  decBtn.textContent = "\u2212";
+  decBtn.setAttribute("aria-label", "Decrease");
+
+  const display = document.createElement("input");
+  display.type = "text";
+  display.inputMode = "numeric";
+  display.className = input.className;
+  display.required = input.required;
+  display.value = input.value ? toAr(input.value) : "";
+
+  const incBtn = document.createElement("button");
+  incBtn.type = "button";
+  incBtn.className = "btn btn-outline-secondary";
+  incBtn.textContent = "+";
+  incBtn.setAttribute("aria-label", "Increase");
+
+  input.type = "hidden";
+  input.insertAdjacentElement("afterend", group);
+  group.append(decBtn, display, incBtn);
+
+  const syncFromDisplay = () => {
+    const normalized = toEn(display.value).replace(/[^0-9-]/g, "");
+    input.value = normalized;
+    const formatted = normalized === "" || normalized === "-" ? normalized : toAr(normalized);
+    if (display.value !== formatted) {
+      display.value = formatted;
+    }
+  };
+
+  const step = (delta) => {
+    const current = parseInt(toEn(display.value || "0"), 10);
+    const next = (Number.isNaN(current) ? 0 : current) + delta;
+    input.value = String(next);
+    display.value = toAr(next);
+  };
+
+  decBtn.addEventListener("click", () => step(-1));
+  incBtn.addEventListener("click", () => step(1));
+  display.addEventListener("input", syncFromDisplay);
+  display.addEventListener("blur", syncFromDisplay);
+  input.form?.addEventListener("submit", syncFromDisplay);
+})();
+</script>

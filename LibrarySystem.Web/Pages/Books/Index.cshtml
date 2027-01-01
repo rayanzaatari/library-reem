@@ -209,3 +209,32 @@
         return new string(chars);
     }
 }
+<script>
+/* w4-02-quantity-delta-ar */
+(() => {
+  const input = document.getElementById("QuantityDelta");
+  if (!input) return;
+  const isAr = (document.documentElement.lang || "").toLowerCase().startsWith("ar") || document.documentElement.dir === "rtl";
+  if (!isAr) return;
+
+  const digits = ["\u0660","\u0661","\u0662","\u0663","\u0664","\u0665","\u0666","\u0667","\u0668","\u0669"];
+  const toAr = (v) => String(v).replace(/\d/g, (d) => digits[Number(d)]);
+  const toEn = (v) => String(v).replace(/[\u0660-\u0669]/g, (d) => String(digits.indexOf(d)));
+
+  const badge = document.createElement("span");
+  badge.className = "form-text text-muted small d-inline-block ms-2";
+  badge.dir = "ltr";
+  badge.style.unicodeBidi = "isolate";
+
+  const sync = () => {
+    const clean = toEn(input.value || "");
+    badge.textContent = clean === "" ? "" : toAr(clean);
+  };
+
+  input.insertAdjacentElement("afterend", badge);
+  input.addEventListener("input", sync);
+  input.addEventListener("change", sync);
+  input.form?.addEventListener("submit", () => { input.value = toEn(input.value || ""); });
+  sync();
+})();
+</script>

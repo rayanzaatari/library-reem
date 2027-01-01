@@ -498,4 +498,7 @@
   <data name="Book_ConfirmDelete" xml:space="preserve">
     <value>Confirmer la suppression</value>
   </data>
+  <data name="Book_DeleteHasLoans" xml:space="preserve">
+    <value>Impossible de supprimer ce livre car il possede des historiques d&apos;emprunts.</value>
+  </data>
 </root>

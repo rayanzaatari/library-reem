@@ -209,32 +209,44 @@
         return new string(chars);
     }
 }
-<script>
-/* w4-02-quantity-delta-ar */
+<script>/* w4-02-quantity-delta-ar */
 (() => {
   const input = document.getElementById("QuantityDelta");
   if (!input) return;
-  const isAr = (document.documentElement.lang || "").toLowerCase().startsWith("ar") || document.documentElement.dir === "rtl";
+
+  const isAr = (document.documentElement.lang || "").toLowerCase().startsWith("ar")
+    || document.documentElement.dir === "rtl";
   if (!isAr) return;
 
-  const digits = ["\u0660","\u0661","\u0662","\u0663","\u0664","\u0665","\u0666","\u0667","\u0668","\u0669"];
-  const toAr = (v) => String(v).replace(/\d/g, (d) => digits[Number(d)]);
-  const toEn = (v) => String(v).replace(/[\u0660-\u0669]/g, (d) => String(digits.indexOf(d)));
+  const arDigits = ["\u0660","\u0661","\u0662","\u0663","\u0664","\u0665","\u0666","\u0667","\u0668","\u0669"];
+  const toAr = (v) => String(v).replace(/\d/g, (d) => arDigits[Number(d)]);
+  const toEn = (v) => String(v)
+    .replace(/[\u0660-\u0669]/g, (d) => String(arDigits.indexOf(d)))
+    .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0));
 
-  const badge = document.createElement("span");
-  badge.className = "form-text text-muted small d-inline-block ms-2";
-  badge.dir = "ltr";
-  badge.style.unicodeBidi = "isolate";
+  const display = document.createElement("input");
+  display.type = "text";
+  display.inputMode = "numeric";
+  display.className = input.className;
+  display.required = input.required;
+  display.dir = "ltr";
+  display.style.unicodeBidi = "isolate";
+  display.value = input.value ? toAr(input.value) : "";
 
-  const sync = () => {
-    const clean = toEn(input.value || "");
-    badge.textContent = clean === "" ? "" : toAr(clean);
+  input.type = "hidden";
+  input.insertAdjacentElement("afterend", display);
+
+  const syncFromDisplay = () => {
+    const normalized = toEn(display.value).replace(/[^0-9-]/g, "");
+    input.value = normalized;
+    const formatted = normalized === "" || normalized === "-" ? normalized : toAr(normalized);
+    if (display.value !== formatted) {
+      display.value = formatted;
+    }
   };
 
-  input.insertAdjacentElement("afterend", badge);
-  input.addEventListener("input", sync);
-  input.addEventListener("change", sync);
-  input.form?.addEventListener("submit", () => { input.value = toEn(input.value || ""); });
-  sync();
+  display.addEventListener("input", syncFromDisplay);
+  display.addEventListener("blur", syncFromDisplay);
+  input.form?.addEventListener("submit", syncFromDisplay);
 })();
 </script>

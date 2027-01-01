@@ -35,7 +35,7 @@ public sealed class InputModel
         public string Title { get; set; } = string.Empty;
 
         [Required, StringLength(32)]
-        [Display(Name = "ISBN", ResourceType = typeof(SharedResource))]
+        [Display(Name = "ISBN")]
         public string Isbn { get; set; } = string.Empty;
 
         [Required, Display(Name = "Author")]

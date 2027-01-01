@@ -477,4 +477,7 @@
   <data name="Book_Deleted" xml:space="preserve">
     <value>Book deleted.</value>
   </data>
+  <data name="Book_DuplicateIsbn" xml:space="preserve">
+    <value>A book with this ISBN already exists.</value>
+  </data>
 </root>

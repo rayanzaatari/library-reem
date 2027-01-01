@@ -88,7 +88,7 @@
     <value>Retour enregistre avec succès.</value>
   </data>
   <data name="Loan_DuplicateBook" xml:space="preserve">
-    <value>Cet emprunteur a dejÃ  un emprunt actif pour ce livre.</value>
+    <value>Cet emprunteur a deja un emprunt actif pour ce livre.</value>
   </data>
   <data name="Loans_ActiveLoans" xml:space="preserve">
     <value>Emprunts actifs</value>
@@ -530,5 +530,8 @@
   </data>
   <data name="Common_Delete_HasLoans" xml:space="preserve">
     <value>Impossible de supprimer un element qui a des emprunts.</value>
+  </data>
+  <data name="Book_DuplicateIsbn" xml:space="preserve">
+    <value>Un livre avec cet ISBN existe deja.</value>
   </data>
 </root>

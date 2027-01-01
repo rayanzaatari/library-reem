@@ -67,7 +67,14 @@ public sealed class InputModel
         var result = await bookService.CreateAsync(dto, cancellationToken);
         if (!result.Succeeded)
         {
-            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? localizer["Book_CreateFailed"].Value);
+            var errorMessage = result.ErrorMessage;
+if (!string.IsNullOrWhiteSpace(errorMessage) &&
+    errorMessage.Contains("ISBN", StringComparison.OrdinalIgnoreCase) &&
+    errorMessage.Contains("exists", StringComparison.OrdinalIgnoreCase))
+{
+    errorMessage = localizer["Book_DuplicateIsbn"].Value;
+}
+ModelState.AddModelError(string.Empty, errorMessage ?? localizer["Book_CreateFailed"].Value);
             await LoadDropdownsAsync(cancellationToken);
             return Page();
         }

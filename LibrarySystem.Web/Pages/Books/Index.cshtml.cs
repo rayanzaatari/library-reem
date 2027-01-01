@@ -131,18 +131,5 @@ public sealed class IndexModel(
             "sarah maclean" => "\u0633\u0627\u0631\u0627 \u0645\u0627\u0643\u0644\u064a\u0646",
             _ => text
         };
-    }sing LibrarySystem.Web;
-using Microsoft.Extensions.Localization;
-using Microsoft.AspNetCore.Authorization;
-using LibrarySystem.Application.DTOs;
-using LibrarySystem.Application.Interfaces;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.Mvc.Rendering;
-
-namespace LibrarySystem.Web.Pages.Books;
-
-
-[Authorize]
-}
+    }
 }

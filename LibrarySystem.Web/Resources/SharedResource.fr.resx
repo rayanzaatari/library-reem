@@ -525,4 +525,7 @@
   <data name="Authors_Delete_Confirm" xml:space="preserve">
     <value>Etes-vous sur de vouloir supprimer {0} ?</value>
   </data>
+  <data name="Authors_Delete_HasBooks" xml:space="preserve">
+    <value>Impossible de supprimer un auteur qui a des livres.</value>
+  </data>
 </root>

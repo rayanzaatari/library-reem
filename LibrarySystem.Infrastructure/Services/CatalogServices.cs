@@ -1,4 +1,4 @@
-﻿using LibrarySystem.Application.DTOs;
+using LibrarySystem.Application.DTOs;
 using LibrarySystem.Application.Interfaces;
 
 namespace LibrarySystem.Infrastructure.Services;
@@ -34,7 +34,7 @@ public async Task<OperationResult> DeleteAsync(int id, CancellationToken cancell
         return OperationResult.NotFound("Author not found.");
 
     if (await repository.HasBooksAsync(id, cancellationToken))
-        return OperationResult.Conflict("Cannot delete an author that has books.");
+        return OperationResult.Conflict(Localizer["Authors_Delete_HasBooks"].Value);
 
     await repository.DeleteAsync(id, cancellationToken);
     return OperationResult.Ok();

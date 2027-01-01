@@ -66,7 +66,7 @@ public sealed class BookRepository(LibraryDbContext dbContext) : IBookRepository
         dbContext.SaveChangesAsync(cancellationToken);
 
     public Task<bool> HasAnyLoansAsync(int bookId, CancellationToken cancellationToken = default) =>
-        dbContext.Loans.AnyAsync(l => l.BookId == bookId, cancellationToken);
+        dbContext.Loans.AnyAsync(l => l.BookId == bookId && l.ReturnedAtUtc == null, cancellationToken);
 
     public Task<bool> AuthorHasBooksAsync(int authorId, CancellationToken cancellationToken = default) =>
         dbContext.Books.AnyAsync(b => b.AuthorId == authorId, cancellationToken);

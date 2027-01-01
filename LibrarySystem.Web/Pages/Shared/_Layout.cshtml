@@ -79,7 +79,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; @(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase) ? "٢ ٠ ٢ ٦" : "2026") - @Localizer["AppTitle"] - <a asp-area="" asp-page="/Privacy">@Localizer["Privacy"]</a>
+                &copy; @if (System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase)) { <span dir="ltr" style="unicode-bidi: isolate;">&#x0662;&#x0660;&#x0662;&#x0666;</span> } else { <text>2026</text> } - @Localizer["AppTitle"] - <a asp-area="" asp-page="/Privacy">@Localizer["Privacy"]</a>
         </div>
     </footer>
 

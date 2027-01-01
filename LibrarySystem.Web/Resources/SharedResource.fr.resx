@@ -127,7 +127,7 @@
     <value>Auteurs</value>
   </data>
   <data name="Categories" xml:space="preserve">
-    <value>Categories</value>
+    <value>Catégories</value>
   </data>
   <data name="Loans_OverdueLoans" xml:space="preserve">
     <value>Emprunts en retard</value>
@@ -172,7 +172,7 @@
     <value>S'inscrire</value>
   </data>
   <data name="Category_UpdateFailed" xml:space="preserve">
-    <value>Impossible de mettre Ã  jour la categorie.</value>
+    <value>Impossible de mettre a jour la categorie.</value>
   </data>
   <data name="Author_Created" xml:space="preserve">
     <value>Auteur cree.</value>
@@ -211,7 +211,7 @@
     <value>Impossible de supprimer la categorie.</value>
   </data>
   <data name="Category_Updated" xml:space="preserve">
-    <value>Categorie mise Ã  jour.</value>
+    <value>Categorie mise a jour.</value>
   </data>
   <data name="Author_CreateFailed" xml:space="preserve">
     <value>Impossible de creer l'auteur.</value>
@@ -325,7 +325,7 @@
     <value>Nom</value>
   </data>
   <data name="Categories_Title" xml:space="preserve">
-    <value>Categories</value>
+    <value>Catégories</value>
   </data>
   <data name="Loans_Title" xml:space="preserve">
     <value>Emprunts</value>

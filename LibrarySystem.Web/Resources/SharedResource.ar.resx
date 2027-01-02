@@ -553,7 +553,7 @@
     <value>الاسم</value>
   </data>
   <data name="Book_Isbn_Required" xml:space="preserve">
-    <value>حقل الرقم الدولي المعياري (ISBN) مطلوب</value>
+    <value>حقل الرقم الدولي مطلوب</value>
   </data>
   <data name="Book_Title_Required" xml:space="preserve">
     <value>حقل العنوان مطلوب</value>

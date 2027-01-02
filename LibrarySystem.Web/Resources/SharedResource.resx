@@ -558,4 +558,4 @@
   <data name="Book_Category_Required" xml:space="preserve">
     <value>The Category field is required.</value>
   </data>
-</root>
+<data name="Book_Author_Required" xml:space="preserve"><value>The Author field is required.</value></data></root>

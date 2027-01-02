@@ -561,4 +561,4 @@
   <data name="Book_Category_Required" xml:space="preserve">
     <value>حقل الفئة مطلوب</value>
   </data>
-</root>
+<data name="Book_Author_Required" xml:space="preserve"><value>حقل المؤلف مطلوب</value></data></root>

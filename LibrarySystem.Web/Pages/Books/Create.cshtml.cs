@@ -1,3 +1,4 @@
+using LibrarySystem.Web.Localization;
 using LibrarySystem.Web;
 using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Authorization;
@@ -29,17 +30,17 @@ public sealed class CreateModel(
     
 public sealed class InputModel
     {
-        [Required, StringLength(200)]
+        [LocalizedRequired("Book_Title_Required"), StringLength(200)]
         public string Title { get; set; } = string.Empty;
 
-        [Required, StringLength(32)]
+        [LocalizedRequired("Book_Isbn_Required"), StringLength(32)]
         [Display(Name = "ISBN")]
         public string Isbn { get; set; } = string.Empty;
 
-        [Required, Display(Name = "Author")]
+        [LocalizedRequired("Book_Author_Required"), Display(Name = "Author")]
         public int AuthorId { get; set; }
 
-        [Required, Display(Name = "Category")]
+        [LocalizedRequired("Book_Category_Required"), Display(Name = "Category")]
         public int CategoryId { get; set; }
 
         [Range(0, 100000), Display(Name = "Total Copies")]

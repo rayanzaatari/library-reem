@@ -1,4 +1,4 @@
-@page
+﻿@page
 @model LibrarySystem.Web.Pages.Loans.IndexModel
 @{
     ViewData["Title"] = Localizer["Loans_Title"].Value;
@@ -138,3 +138,22 @@ else
         return new string(chars);
     }
 }
+@if (Model.OverdueTotalPages > 1 || Model.ActiveTotalPages > 1)
+{
+    <nav class="d-flex justify-content-between align-items-center mt-4" aria-label="Loans pagination">
+        <div class="text-muted small">
+            Page @Model.PageNumber (Overdue: @Model.OverdueTotalCount, Active: @Model.ActiveTotalCount)
+        </div>
+        <div class="btn-group">
+            <a class="btn btn-sm btn-outline-secondary @(Model.PageNumber > 1 ? "" : "disabled")"
+               asp-page="Index"
+               asp-route-pageNumber="@(Model.PageNumber - 1)"
+               asp-route-pageSize="@Model.PageSize">Previous</a>
+            <a class="btn btn-sm btn-outline-secondary @((Model.HasNextOverdue || Model.HasNextActive) ? "" : "disabled")"
+               asp-page="Index"
+               asp-route-pageNumber="@(Model.PageNumber + 1)"
+               asp-route-pageSize="@Model.PageSize">Next</a>
+        </div>
+    </nav>
+}
+

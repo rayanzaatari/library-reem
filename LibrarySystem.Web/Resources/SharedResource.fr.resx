@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -573,4 +573,28 @@
   <data name="Books_SelectAuthor" xml:space="preserve">
     <value>-- Choisir un auteur --</value>
   </data>
-<data name="Book_Title_Required" xml:space="preserve"><value>Le champ Titre est obligatoire.</value></data><data name="Book_Isbn_Required" xml:space="preserve"><value>Le champ ISBN est obligatoire.</value></data><data name="Book_Author_Required" xml:space="preserve"><value>Le champ Auteur est obligatoire.</value></data><data name="Book_Category_Required" xml:space="preserve"><value>Le champ Catégorie est obligatoire.</value></data></root>
+  <data name="Book_Title_Required" xml:space="preserve">
+    <value>Le champ Titre est obligatoire.</value>
+  </data>
+  <data name="Book_Isbn_Required" xml:space="preserve">
+    <value>Le champ ISBN est obligatoire.</value>
+  </data>
+  <data name="Book_Author_Required" xml:space="preserve">
+    <value>Le champ Auteur est obligatoire.</value>
+  </data>
+  <data name="Book_Category_Required" xml:space="preserve">
+    <value>Le champ Catégorie est obligatoire.</value>
+  </data>
+  <data name="Dashboard_Overdue" xml:space="preserve">
+    <value>En retard</value>
+  </data>
+  <data name="Dashboard_Books" xml:space="preserve">
+    <value>Livres</value>
+  </data>
+  <data name="Dashboard_ActiveLoans" xml:space="preserve">
+    <value>Emprunts actifs</value>
+  </data>
+  <data name="Dashboard_AvailableCopies" xml:space="preserve">
+    <value>Exemplaires disponibles</value>
+  </data>
+</root>

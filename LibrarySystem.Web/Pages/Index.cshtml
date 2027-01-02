@@ -1,10 +1,46 @@
-@page
+﻿@page
 @model IndexModel
 @{
     ViewData["Title"] = Localizer["Home_Title"].Value;
 }
 
-<div class="text-center">
+<div class="text-center mb-4">
     <h1 class="display-4">@Localizer["Home_Welcome"]</h1>
     <p>@Localizer["Home_LearnAbout"] <a href="https://learn.microsoft.com/aspnet/core">@Localizer["Home_AspNetLink"]</a>.</p>
 </div>
+
+<div class="row g-3">
+    <div class="col-6 col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="text-muted small">@Localizer["Dashboard_Books"]</div>
+                <div class="fs-3 fw-bold">@Model.BooksCount</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="text-muted small">@Localizer["Dashboard_AvailableCopies"]</div>
+                <div class="fs-3 fw-bold">@Model.AvailableCopiesCount</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="text-muted small">@Localizer["Dashboard_ActiveLoans"]</div>
+                <div class="fs-3 fw-bold">@Model.ActiveLoansCount</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="text-muted small">@Localizer["Dashboard_Overdue"]</div>
+                <div class="fs-3 fw-bold">@Model.OverdueLoansCount</div>
+            </div>
+        </div>
+    </div>
+</div>
+

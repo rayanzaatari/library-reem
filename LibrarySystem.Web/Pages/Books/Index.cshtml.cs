@@ -1,4 +1,4 @@
-using LibrarySystem.Web;
+﻿using LibrarySystem.Web;
 using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Authorization;
 using LibrarySystem.Application.DTOs;
@@ -25,6 +25,17 @@ public sealed class IndexModel(
     [BindProperty(SupportsGet = true)]
     public int? CategoryId { get; set; }
 
+    [BindProperty(SupportsGet = true)]
+    public int PageNumber { get; set; } = 1;
+
+    [BindProperty(SupportsGet = true)]
+    public int PageSize { get; set; } = 10;
+
+    public int TotalCount { get; private set; }
+    public int TotalPages { get; private set; }
+    public bool HasPreviousPage => PageNumber > 1;
+    public bool HasNextPage => PageNumber < TotalPages;
+
     public IReadOnlyList<BookDto> Books { get; private set; } = [];
     public SelectList AuthorOptions { get; private set; } = new(Array.Empty<object>(), "Id", "Name");
     public SelectList CategoryOptions { get; private set; } = new(Array.Empty<object>(), "Id", "Name");
@@ -34,7 +45,15 @@ public sealed class IndexModel(
 
     public async Task OnGetAsync(CancellationToken cancellationToken)
     {
-        Books = await bookService.GetAllAsync(Search, CategoryId, AuthorId, cancellationToken);
+        var allBooks = await bookService.GetAllAsync(Search, CategoryId, AuthorId, cancellationToken);
+        PageSize = Math.Clamp(PageSize, 1, 50);
+        TotalCount = allBooks.Count;
+        TotalPages = TotalCount == 0 ? 1 : (int)Math.Ceiling(TotalCount / (double)PageSize);
+        PageNumber = Math.Clamp(PageNumber, 1, TotalPages);
+        Books = allBooks
+            .Skip((PageNumber - 1) * PageSize)
+            .Take(PageSize)
+            .ToList();
         await LoadFiltersAsync(cancellationToken);
     }
 
@@ -139,3 +158,4 @@ public sealed class IndexModel(
         };
     }
 }
+

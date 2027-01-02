@@ -1,4 +1,4 @@
-@page
+﻿@page
 @using Microsoft.Extensions.Localization
 @inject IStringLocalizer<SharedResource> Localizer
 @model LibrarySystem.Web.Pages.Books.IndexModel
@@ -268,3 +268,28 @@
         return err;
     }
 }
+@if (Model.TotalPages > 1)
+{
+    <nav class="d-flex justify-content-between align-items-center mt-3" aria-label="Books pagination">
+        <div class="text-muted small">
+            Page @Model.PageNumber of @Model.TotalPages (@Model.TotalCount total)
+        </div>
+        <div class="btn-group">
+            <a class="btn btn-sm btn-outline-secondary @(Model.HasPreviousPage ? "" : "disabled")"
+               asp-page="Index"
+               asp-route-pageNumber="@(Model.PageNumber - 1)"
+               asp-route-pageSize="@Model.PageSize"
+               asp-route-search="@Model.Search"
+               asp-route-authorId="@Model.AuthorId"
+               asp-route-categoryId="@Model.CategoryId">Previous</a>
+            <a class="btn btn-sm btn-outline-secondary @(Model.HasNextPage ? "" : "disabled")"
+               asp-page="Index"
+               asp-route-pageNumber="@(Model.PageNumber + 1)"
+               asp-route-pageSize="@Model.PageSize"
+               asp-route-search="@Model.Search"
+               asp-route-authorId="@Model.AuthorId"
+               asp-route-categoryId="@Model.CategoryId">Next</a>
+        </div>
+    </nav>
+}
+

@@ -564,4 +564,19 @@
   <data name="User_FullName" xml:space="preserve">
     <value>الاسم الكامل</value>
   </data>
+  <data name="User_Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="User_Email" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="Admin_CreateLibrarian_Title" xml:space="preserve">
+    <value>إنشاء أمين مكتبة</value>
+  </data>
+  <data name="Common_Create" xml:space="preserve">
+    <value>إنشاء</value>
+  </data>
+  <data name="User_FullName" xml:space="preserve">
+    <value>الاسم الكامل</value>
+  </data>
 </root>

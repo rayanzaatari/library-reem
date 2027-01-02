@@ -573,4 +573,16 @@
   <data name="Book_AddedToCatalog" xml:space="preserve">
     <value>تمت إضافة الكتاب إلى الفهرس بنجاح.</value>
   </data>
+  <data name="Dashboard_Overdue" xml:space="preserve">
+    <value>المتأخرة</value>
+  </data>
+  <data name="Dashboard_Books" xml:space="preserve">
+    <value>الكتب</value>
+  </data>
+  <data name="Dashboard_ActiveLoans" xml:space="preserve">
+    <value>الإعارات النشطة</value>
+  </data>
+  <data name="Dashboard_AvailableCopies" xml:space="preserve">
+    <value>النسخ المتاحة</value>
+  </data>
 </root>

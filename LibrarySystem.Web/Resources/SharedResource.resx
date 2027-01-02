@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -558,4 +558,19 @@
   <data name="Book_Category_Required" xml:space="preserve">
     <value>The Category field is required.</value>
   </data>
-<data name="Book_Author_Required" xml:space="preserve"><value>The Author field is required.</value></data></root>
+  <data name="Book_Author_Required" xml:space="preserve">
+    <value>The Author field is required.</value>
+  </data>
+  <data name="Dashboard_Overdue" xml:space="preserve">
+    <value>Overdue</value>
+  </data>
+  <data name="Dashboard_Books" xml:space="preserve">
+    <value>Books</value>
+  </data>
+  <data name="Dashboard_ActiveLoans" xml:space="preserve">
+    <value>Active loans</value>
+  </data>
+  <data name="Dashboard_AvailableCopies" xml:space="preserve">
+    <value>Available copies</value>
+  </data>
+</root>

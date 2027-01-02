@@ -1,4 +1,4 @@
-using LibrarySystem.Infrastructure.Identity;
+﻿using LibrarySystem.Infrastructure.Identity;
 using Microsoft.AspNetCore.Authorization;
 using LibrarySystem.Infrastructure;
 using System.ComponentModel.DataAnnotations;
@@ -47,7 +47,19 @@ public class IndexModel : PageModel
     public List<SelectListItem> Borrowers { get; private set; } = [];
     public List<SelectListItem> Books { get; private set; } = [];
     public List<ActiveLoanRow> ActiveLoans { get; private set; } = [];
-    public IReadOnlyList<OverdueLoanDto> OverdueLoans { get; private set; } = [];
+    public IReadOnlyList<OverdueLoanDto> OverdueLoans { get; private set; }
+    [BindProperty(SupportsGet = true)]
+    public int PageNumber { get; set; } = 1;
+
+    [BindProperty(SupportsGet = true)]
+    public int PageSize { get; set; } = 10;
+
+    public int OverdueTotalCount { get; private set; }
+    public int OverdueTotalPages { get; private set; } = 1;
+    public int ActiveTotalCount { get; private set; }
+    public int ActiveTotalPages { get; private set; } = 1;
+    public bool HasNextOverdue => PageNumber < OverdueTotalPages;
+    public bool HasNextActive => PageNumber < ActiveTotalPages;
 
     [TempData]
     public string? StatusMessage { get; set; }
@@ -192,4 +204,6 @@ public class IndexModel : PageModel
         return $"{localizedTitle} ({arabicDigits} \u0645\u062a\u0627\u062d)";
     }
 }
+
+
 

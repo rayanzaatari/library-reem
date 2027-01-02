@@ -1,4 +1,4 @@
-using LibrarySystem.Infrastructure.Services;
+﻿using LibrarySystem.Infrastructure.Services;
 using LibrarySystem.Infrastructure.Repositories;
 using LibrarySystem.Application.Interfaces;
 using LibrarySystem.Infrastructure.Identity;
@@ -79,6 +79,13 @@ using (var scope = app.Services.CreateScope())
     await LibrarySystem.Infrastructure.Identity.IdentitySeeder.SeedAsync(
         scope.ServiceProvider,
         app.Configuration);
+
+    if (app.Environment.IsDevelopment())
+    {
+        await LibrarySystem.Infrastructure.Identity.DemoDataSeeder.SeedAsync(
+            scope.ServiceProvider,
+            app.Configuration);
+    }
 }
 
 app.Run();

@@ -504,4 +504,16 @@
   <data name="Books_SelectAuthor" xml:space="preserve">
     <value>-- اختر المؤلف --</value>
   </data>
+  <data name="SelectAuthor" xml:space="preserve">
+    <value>-- اختر المؤلف --</value>
+  </data>
+  <data name="SelectCategory" xml:space="preserve">
+    <value>-- اختر الفئة --</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
 </root>

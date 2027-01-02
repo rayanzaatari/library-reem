@@ -32,14 +32,14 @@ public sealed class InputModel
         [Required, StringLength(200)]
         public string Title { get; set; } = string.Empty;
 
-        [Required, StringLength(32)]
+        [Required(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = "Book_Isbn_Required"), StringLength(32)]
         [Display(Name = "ISBN")]
         public string Isbn { get; set; } = string.Empty;
 
-        [Required, Display(Name = "Author")]
+        [Required(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = "Book_Author_Required"), Display(Name = "Author")]
         public int AuthorId { get; set; }
 
-        [Required, Display(Name = "Category")]
+        [Required(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = "Book_Category_Required"), Display(Name = "Category")]
         public int CategoryId { get; set; }
 
         [Range(0, 100000), Display(Name = "Total Copies")]

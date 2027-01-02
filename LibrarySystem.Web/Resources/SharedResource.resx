@@ -549,4 +549,13 @@
   <data name="Create" xml:space="preserve">
     <value>Create</value>
   </data>
+  <data name="Book_Isbn_Required" xml:space="preserve">
+    <value>The ISBN field is required.</value>
+  </data>
+  <data name="Book_Title_Required" xml:space="preserve">
+    <value>The Title field is required.</value>
+  </data>
+  <data name="Book_Category_Required" xml:space="preserve">
+    <value>The Category field is required.</value>
+  </data>
 </root>

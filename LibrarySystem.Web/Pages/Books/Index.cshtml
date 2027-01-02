@@ -182,13 +182,20 @@
     private string LocalizeCategoryName(string? name)
     {
         if (string.IsNullOrWhiteSpace(name)) return string.Empty;
-        return name.Trim().ToLowerInvariant() switch
-        {
-            "fiction" => Localizer["Category_Fiction"].Value,
-            "non-fiction" or "nonfiction" => Localizer["Category_NonFiction"].Value,
-            "technology" => Localizer["Category_Technology"].Value,
-            _ => name
-        };
+
+        var trimmed = name.Trim();
+        var key = trimmed.ToLowerInvariant();
+
+        if (trimmed == "خيالي" || key is "fiction" or "roman")
+            return Localizer["Category_Fiction"].Value;
+
+        if (trimmed == "غير خيالي" || key is "non-fiction" or "nonfiction" or "documentaires" or "documentaire")
+            return Localizer["Category_NonFiction"].Value;
+
+        if (trimmed == "التقنية" || key is "technology" or "technologie")
+            return Localizer["Category_Technology"].Value;
+
+        return trimmed;
     }
 }
 

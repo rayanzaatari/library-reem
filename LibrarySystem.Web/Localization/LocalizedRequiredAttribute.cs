@@ -21,6 +21,17 @@ public sealed class LocalizedRequiredAttribute : RequiredAttribute
         ["CategoryId"] = "الفئة"
     };
 
+    private static readonly Dictionary<string, string> FrenchFieldNames = new(System.StringComparer.OrdinalIgnoreCase)
+    {
+        ["Title"] = "Titre",
+        ["ISBN"] = "ISBN",
+        ["Isbn"] = "ISBN",
+        ["Author"] = "Auteur",
+        ["AuthorId"] = "Auteur",
+        ["Category"] = "Catégorie",
+        ["CategoryId"] = "Catégorie"
+    };
+
     private static readonly Dictionary<string, string> ArabicMessagesByKey = new(System.StringComparer.OrdinalIgnoreCase)
     {
         ["Book_Title_Required"] = "حقل العنوان مطلوب",
@@ -29,33 +40,56 @@ public sealed class LocalizedRequiredAttribute : RequiredAttribute
         ["Book_Category_Required"] = "حقل الفئة مطلوب"
     };
 
+    private static readonly Dictionary<string, string> FrenchMessagesByKey = new(System.StringComparer.OrdinalIgnoreCase)
+    {
+        ["Book_Title_Required"] = "Le champ Titre est obligatoire.",
+        ["Book_Isbn_Required"] = "Le champ ISBN est obligatoire.",
+        ["Book_Author_Required"] = "Le champ Auteur est obligatoire.",
+        ["Book_Category_Required"] = "Le champ Catégorie est obligatoire."
+    };
+
     public LocalizedRequiredAttribute(string resourceKey)
     {
         _resourceKey = resourceKey;
     }
 
-    private static string LocalizeFieldName(string? name)
+    private static string LocalizeFieldName(string? name, string lang)
     {
         if (string.IsNullOrWhiteSpace(name))
         {
-            return CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "هذا الحقل" : "This field";
+            return lang switch
+            {
+                "ar" => "هذا الحقل",
+                "fr" => "ce champ",
+                _ => "This field"
+            };
         }
 
-        if (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" &&
-            ArabicFieldNames.TryGetValue(name.Trim(), out var arName))
+        var trimmed = name.Trim();
+        if (lang == "ar" && ArabicFieldNames.TryGetValue(trimmed, out var arName))
         {
             return arName;
         }
 
-        return name.Trim();
+        if (lang == "fr" && FrenchFieldNames.TryGetValue(trimmed, out var frName))
+        {
+            return frName;
+        }
+
+        return trimmed;
     }
 
     public override string FormatErrorMessage(string name)
     {
-        var label = LocalizeFieldName(name);
-        return CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar"
-            ? $"حقل {label} مطلوب"
-            : $"The {label} field is required.";
+        var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        var label = LocalizeFieldName(name, lang);
+
+        return lang switch
+        {
+            "ar" => $"حقل {label} مطلوب",
+            "fr" => $"Le champ {label} est obligatoire.",
+            _ => $"The {label} field is required."
+        };
     }
 
     protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
@@ -66,18 +100,22 @@ public sealed class LocalizedRequiredAttribute : RequiredAttribute
             return ValidationResult.Success;
         }
 
-        var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+        var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
         var localizer = validationContext.GetService<IStringLocalizer<SharedResource>>();
         var localized = localizer?[_resourceKey];
 
         string message;
         if (localized is not null && !localized.ResourceNotFound && !string.IsNullOrWhiteSpace(localized.Value))
         {
-            message = localized.Value.TrimEnd('.');
+            message = lang == "ar" ? localized.Value.TrimEnd('.') : localized.Value;
         }
-        else if (isArabic && ArabicMessagesByKey.TryGetValue(_resourceKey, out var arMessage))
+        else if (lang == "ar" && ArabicMessagesByKey.TryGetValue(_resourceKey, out var arMessage))
         {
             message = arMessage;
+        }
+        else if (lang == "fr" && FrenchMessagesByKey.TryGetValue(_resourceKey, out var frMessage))
+        {
+            message = frMessage;
         }
         else
         {

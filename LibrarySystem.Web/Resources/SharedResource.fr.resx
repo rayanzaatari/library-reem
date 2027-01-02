@@ -573,4 +573,4 @@
   <data name="Books_SelectAuthor" xml:space="preserve">
     <value>-- Choisir un auteur --</value>
   </data>
-</root>
+<data name="Book_Title_Required" xml:space="preserve"><value>Le champ Titre est obligatoire.</value></data><data name="Book_Isbn_Required" xml:space="preserve"><value>Le champ ISBN est obligatoire.</value></data><data name="Book_Author_Required" xml:space="preserve"><value>Le champ Auteur est obligatoire.</value></data><data name="Book_Category_Required" xml:space="preserve"><value>Le champ Catégorie est obligatoire.</value></data></root>

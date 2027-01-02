@@ -549,4 +549,7 @@
   <data name="User_FullName" xml:space="preserve">
     <value>الاسم الكامل</value>
   </data>
+  <data name="Category_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
 </root>

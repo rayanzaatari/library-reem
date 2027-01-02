@@ -53,7 +53,6 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }
-
 <script id="ar-total-copies-digits">
 (() => {
   const isArabic = (document.documentElement.lang || "").toLowerCase().startsWith("ar")
@@ -63,18 +62,35 @@
   const input = document.querySelector('input[name="Input.TotalCopies"], #Input_TotalCopies');
   if (!input) return;
 
-  const toArabicDigits = (v) => String(v).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
-  const toLatinDigits = (v) => String(v).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  const arDigits = "٠١٢٣٤٥٦٧٨٩";
+  const toAr = (v) => String(v).replace(/[0-9]/g, d => arDigits[Number(d)]);
+  const toEn = (v) => String(v).replace(/[٠-٩]/g, d => String(arDigits.indexOf(d)));
 
-  // Wrap in a visible Arabic-digit display if type="number" forces Latin digits
-  const badge = document.createElement("small");
-  badge.className = "form-text text-muted d-block mt-1";
-  const sync = () => {
-    const rawVal = toLatinDigits(input.value || "0");
-    badge.textContent = toArabicDigits(rawVal);
+  const hidden = document.createElement("input");
+  hidden.type = "hidden";
+  hidden.name = input.name;
+  hidden.value = toEn(input.value || "1");
+
+  input.removeAttribute("name");
+  input.type = "text";
+  input.setAttribute("inputmode", "numeric");
+  input.value = toAr(hidden.value);
+  input.insertAdjacentElement("afterend", hidden);
+
+  const syncFromBox = () => {
+    const cleanedEn = toEn(input.value).replace(/[^0-9]/g, "");
+    hidden.value = cleanedEn;
+    const formattedAr = toAr(cleanedEn);
+    if (input.value !== formattedAr) {
+      const pos = input.selectionStart;
+      input.value = formattedAr;
+      if (pos !== null) input.setSelectionRange(pos, pos);
+    }
   };
-  input.insertAdjacentElement("afterend", badge);
-  input.addEventListener("input", sync);
-  sync();
+
+  input.addEventListener("input", syncFromBox);
+  input.form?.addEventListener("submit", () => {
+    hidden.value = toEn(input.value).replace(/[^0-9]/g, "") || "0";
+  });
 })();
 </script>

@@ -34,7 +34,7 @@ public sealed class InputModel
         if (author is null)
             return NotFound();
 
-        Input = new InputModel { Id = author.Id, Name = author.Name };
+        Input = new InputModel { Id = author.Id, Name = AuthorLocalization.Localize(author.Name) };
         return Page();
     }
 

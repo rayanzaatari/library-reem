@@ -31,16 +31,16 @@
     <value>تم رفض الوصول</value>
   </data>
   <data name="Email" xml:space="preserve">
-    <value>البريد الإلكتروني</value>
+    <value>\u0627\u0644\u0628\u0631\u064A\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A</value>
   </data>
   <data name="Password" xml:space="preserve">
-    <value>كلمة المرور</value>
+    <value>\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631</value>
   </data>
   <data name="ConfirmPassword" xml:space="preserve">
     <value>تأكيد كلمة المرور</value>
   </data>
   <data name="FullName" xml:space="preserve">
-    <value>الاسم الكامل</value>
+    <value>\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0643\u0627\u0645\u0644</value>
   </data>
   <data name="RememberMe" xml:space="preserve">
     <value>تذكرني</value>
@@ -527,5 +527,11 @@
   </data>
   <data name="Authors_FullName" xml:space="preserve">
     <value>الاسم الكامل</value>
+  </data>
+  <data name="Admin_Users_Create_Title" xml:space="preserve">
+    <value>\u0625\u0646\u0634\u0627\u0621 \u0623\u0645\u064A\u0646 \u0645\u0643\u062A\u0628\u0629</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>\u0625\u0646\u0634\u0627\u0621</value>
   </data>
 </root>

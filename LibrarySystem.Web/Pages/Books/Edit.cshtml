@@ -44,8 +44,21 @@
     </div>
 
     <div class="col-md-4">
-        <label asp-for="Input.TotalCopies" class="form-label">@Localizer["Books_TotalCopies"]</label>
-        <input asp-for="Input.TotalCopies" class="form-control" />
+        <label asp-for="Input.TotalCopies" class="form-label">
+@Localizer["Books_TotalCopies"]</label>
+        @if (System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar")
+{
+    <div class="input-group" dir="ltr" style="max-width: 220px;">
+        <button type="button" class="btn btn-outline-secondary" id="totalCopiesDec" aria-label="Decrease">&#9660;</button>
+        <input type="text" class="form-control text-center" id="totalCopiesArDisplay" inputmode="numeric" autocomplete="off" />
+        <button type="button" class="btn btn-outline-secondary" id="totalCopiesInc" aria-label="Increase">&#9650;</button>
+    </div>
+    <input asp-for="Input.TotalCopies" type="hidden" />
+}
+else
+{
+    <input asp-for="Input.TotalCopies" type="number" min="0" class="form-control" />
+}
         <span asp-validation-for="Input.TotalCopies" class="text-danger"></span>
     </div>
 
@@ -62,5 +75,44 @@
 </form>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const hiddenInput = document.getElementById('Input_TotalCopies') || document.querySelector('[name="Input.TotalCopies"]');
+            const displayInput = document.getElementById('totalCopiesArDisplay');
+            const incBtn = document.getElementById('totalCopiesInc');
+            const decBtn = document.getElementById('totalCopiesDec');
+            if (!hiddenInput || !displayInput) return;
+
+            const toAr = (v) => String(v ?? '').replace(/[0-9]/g, d => String.fromCharCode(0x0660 + Number(d)));
+            const toEn = (v) => String(v ?? '').replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660)).replace(/[^0-9]/g, '');
+
+            const syncFromHidden = () => {
+                const n = Math.max(0, parseInt(toEn(hiddenInput.value) || '0', 10));
+                hiddenInput.value = String(n);
+                displayInput.value = toAr(n);
+            };
+
+            const syncFromDisplay = () => {
+                const cleaned = toEn(displayInput.value);
+                const n = cleaned === '' ? 0 : Math.max(0, parseInt(cleaned, 10));
+                hiddenInput.value = String(n);
+                displayInput.value = toAr(n);
+            };
+
+            syncFromHidden();
+
+            incBtn?.addEventListener('click', () => {
+                hiddenInput.value = String(Math.max(0, parseInt(hiddenInput.value || '0', 10) + 1));
+                syncFromHidden();
+            });
+
+            decBtn?.addEventListener('click', () => {
+                hiddenInput.value = String(Math.max(0, parseInt(hiddenInput.value || '0', 10) - 1));
+                syncFromHidden();
+            });
+
+            displayInput.addEventListener('input', syncFromDisplay);
+            displayInput.addEventListener('blur', syncFromHidden);
+        })();
+    </script>
 }

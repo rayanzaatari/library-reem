@@ -1,3 +1,4 @@
+using LibrarySystem.Web.Localization;
 using LibrarySystem.Web;
 using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Authorization;
@@ -116,30 +117,6 @@ ModelState.AddModelError(string.Empty, errorMessage ?? localizer["Book_UpdateFai
     }
     private string LocalizeBookFilterLabel(string? text, bool isCategory)
     {
-        if (string.IsNullOrWhiteSpace(text))
-        {
-            return string.Empty;
-        }
-
-        if (!isCategory)
-        {
-            return text;
-        }
-
-        var key = text.Trim().ToLowerInvariant() switch
-        {
-            "fiction" or "roman" => "Category_Fiction",
-            "technology" or "technologie" => "Category_Technology",
-            "non-fiction" or "non fiction" or "documentaire" => "Category_NonFiction",
-            _ => null
-        };
-
-        if (key is null)
-        {
-            return text;
-        }
-
-        var localized = localizer[key];
-        return localized.ResourceNotFound ? text : localized.Value;
+        return CatalogLocalization.Localize(text, isCategory);
     }
 }

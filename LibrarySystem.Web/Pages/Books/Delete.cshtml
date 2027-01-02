@@ -1,32 +1,42 @@
 @page "{id:int}"
 @inject IStringLocalizer<SharedResource> Localizer
-@model LibrarySystem.Web.Pages.Books.DeleteModel
+@model LibrarySystem.Web.Pages.Books.DeleteModel
+
+@functions {
+    private string Tr(string key, string arFallback)
+    {
+        var v = Localizer[key];
+        if (!v.ResourceNotFound && !string.IsNullOrWhiteSpace(v.Value) && !string.Equals(v.Value, key, StringComparison.OrdinalIgnoreCase))
+            return v.Value;
+        return System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? arFallback : v.Value;
+    }
+}
 @{
-    ViewData["Title"] = Localizer["Books_Delete_Title"].Value;
+    ViewData["Title"] = Tr("Books_Delete_Title", "حذف كتاب");
 }
 
-<h1 class="h3 mb-3">@Localizer["Books_Delete_Title"]</h1>
+<h1 class="h3 mb-3">@Tr("Books_Delete_Title", "حذف كتاب")</h1>
 
 <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
 @if (Model.Book is not null)
 {
     <div class="alert alert-warning">
-        @Localizer["Book_DeleteConfirmPrefix"] <strong>@Model.Book.Title</strong> (@Localizer["Books_ColIsbn"]: <code>@Model.Book.Isbn</code>)?
+        @Tr("Book_DeleteConfirmPrefix", "هل أنت متأكد من حذف") <strong>@Model.Book.Title</strong> (@Tr("Books_ColISBN", "الرقم الدولي المعياري (ISBN)"): <code>@Model.Book.Isbn</code>)?
     </div>
 
     <dl class="row col-lg-6">
         <dt class="col-sm-4">@Localizer["Books_ColAuthor"]</dt>
-        <dd class="col-sm-8">@Model.Book.AuthorName</dd>
+        <dd class="col-sm-8">@CatalogLocalization.Localize(Model.Book.AuthorName, isCategory: false)</dd>
         <dt class="col-sm-4">@Localizer["Books_ColCategory"]</dt>
-        <dd class="col-sm-8">@Model.Book.CategoryName</dd>
+        <dd class="col-sm-8">@CatalogLocalization.Localize(Model.Book.CategoryName, isCategory: true)</dd>
         <dt class="col-sm-4">@Localizer["Books_ColCopies"]</dt>
-        <dd class="col-sm-8">@Model.Book.AvailableCopies / @Model.Book.TotalCopies</dd>
+        <dd class="col-sm-8">@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? string.Concat(($"{Model.Book.AvailableCopies} / {Model.Book.TotalCopies}").Select(c => (c >= '0' && c <= '9') ? (char)(0x0660 + (c - '0')) : c)) : $"{Model.Book.AvailableCopies} / {Model.Book.TotalCopies}")</dd>
     </dl>
 
     <form method="post" class="d-flex gap-2">
         <input type="hidden" asp-for="Id" />
-        <button type="submit" class="btn btn-danger">@Localizer["Book_ConfirmDelete"]</button>
+        <button type="submit" class="btn btn-danger">@Tr("Book_ConfirmDelete", "تأكيد الحذف")</button>
         <a asp-page="Index" class="btn btn-outline-secondary">@Localizer["Cancel"]</a>
     </form>
 }

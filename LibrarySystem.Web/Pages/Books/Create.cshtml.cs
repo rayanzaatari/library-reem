@@ -95,40 +95,6 @@ ModelState.AddModelError(string.Empty, errorMessage ?? localizer["Book_CreateFai
 
     private static string LocalizeBookFilterLabel(string? text, bool isCategory)
     {
-        if (string.IsNullOrWhiteSpace(text)) return string.Empty;
-
-        var trimmed = text.Trim();
-        var key = trimmed.ToLowerInvariant();
-        var lang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-
-        if (string.Equals(lang, "fr", StringComparison.OrdinalIgnoreCase))
-        {
-            if (isCategory)
-            {
-                if (trimmed == "خيالي" || key is "fiction" or "roman") return "Roman";
-                if (trimmed == "غير خيالي" || key is "non-fiction" or "nonfiction" or "documentaires" or "documentaire") return "Documentaires";
-                if (trimmed == "التقنية" || key is "technology" or "technologie") return "Technologie";
-                return trimmed;
-            }
-
-            if (trimmed == "جين أوستن" || key == "jane austen") return "Jane Austen";
-            return trimmed;
-        }
-
-        if (string.Equals(lang, "ar", StringComparison.OrdinalIgnoreCase))
-        {
-            if (isCategory)
-            {
-                if (key is "fiction" or "roman") return "خيالي";
-                if (key is "non-fiction" or "nonfiction" or "documentaires" or "documentaire") return "غير خيالي";
-                if (key is "technology" or "technologie") return "التقنية";
-                return trimmed;
-            }
-
-            if (key == "jane austen") return "جين أوستن";
-            return trimmed;
-        }
-
-        return trimmed;
+        return CatalogLocalization.Localize(text, isCategory);
     }
 }

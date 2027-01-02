@@ -65,32 +65,69 @@
   const arDigits = "٠١٢٣٤٥٦٧٨٩";
   const toAr = (v) => String(v).replace(/[0-9]/g, d => arDigits[Number(d)]);
   const toEn = (v) => String(v).replace(/[٠-٩]/g, d => String(arDigits.indexOf(d)));
+  const minVal = Number(input.min || 1);
 
   const hidden = document.createElement("input");
   hidden.type = "hidden";
   hidden.name = input.name;
-  hidden.value = toEn(input.value || "1");
+  hidden.value = String(Math.max(minVal, Number(toEn(input.value || minVal)) || minVal));
+
+  const group = document.createElement("div");
+  group.className = "input-group";
+
+  const decBtn = document.createElement("button");
+  decBtn.type = "button";
+  decBtn.className = "btn btn-outline-secondary";
+  decBtn.textContent = "−";
+  decBtn.setAttribute("aria-label", "Decrease");
+
+  const incBtn = document.createElement("button");
+  incBtn.type = "button";
+  incBtn.className = "btn btn-outline-secondary";
+  incBtn.textContent = "+";
+  incBtn.setAttribute("aria-label", "Increase");
 
   input.removeAttribute("name");
   input.type = "text";
   input.setAttribute("inputmode", "numeric");
-  input.value = toAr(hidden.value);
-  input.insertAdjacentElement("afterend", hidden);
+
+  input.parentNode.insertBefore(group, input);
+  group.append(decBtn, input, incBtn, hidden);
+
+  const setCount = (num) => {
+    const safe = Math.max(minVal, Number.isFinite(num) ? num : minVal);
+    hidden.value = String(safe);
+    input.value = toAr(safe);
+  };
+
+  setCount(Number(hidden.value));
 
   const syncFromBox = () => {
-    const cleanedEn = toEn(input.value).replace(/[^0-9]/g, "");
-    hidden.value = cleanedEn;
-    const formattedAr = toAr(cleanedEn);
-    if (input.value !== formattedAr) {
+    const cleaned = toEn(input.value).replace(/[^0-9]/g, "");
+    if (cleaned === "") {
+      hidden.value = "";
+      return;
+    }
+    const num = Math.max(minVal, Number(cleaned));
+    hidden.value = String(num);
+    const formatted = toAr(num);
+    if (input.value !== formatted) {
       const pos = input.selectionStart;
-      input.value = formattedAr;
+      input.value = formatted;
       if (pos !== null) input.setSelectionRange(pos, pos);
     }
   };
 
+  decBtn.addEventListener("click", () => setCount((Number(hidden.value) || minVal) - 1));
+  incBtn.addEventListener("click", () => setCount((Number(hidden.value) || minVal) + 1));
   input.addEventListener("input", syncFromBox);
+  input.addEventListener("blur", () => setCount(Number(toEn(input.value).replace(/[^0-9]/g, "")) || minVal));
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowUp") { e.preventDefault(); incBtn.click(); }
+    if (e.key === "ArrowDown") { e.preventDefault(); decBtn.click(); }
+  });
   input.form?.addEventListener("submit", () => {
-    hidden.value = toEn(input.value).replace(/[^0-9]/g, "") || "0";
+    hidden.value = String(Math.max(minVal, Number(toEn(input.value).replace(/[^0-9]/g, "")) || minVal));
   });
 })();
 </script>

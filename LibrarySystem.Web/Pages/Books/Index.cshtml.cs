@@ -68,6 +68,12 @@ public sealed class IndexModel(
             ?? User.Identity?.Name
             ?? "system";
 
+        if (!ModelState.IsValid || AdjustBookId <= 0)
+        {
+            ErrorMessage = localizer["Books_StockAdjustFailed"].Value;
+            return RedirectToPage(new { Search, AuthorId, CategoryId, bookId = AdjustBookId });
+        }
+
         var result = await bookService.AdjustStockAsync(
             AdjustBookId,
             QuantityDelta,

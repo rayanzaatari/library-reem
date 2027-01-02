@@ -1,3 +1,4 @@
+using LibrarySystem.Web.Localization;
 using LibrarySystem.Web;
 using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Authorization;
@@ -29,17 +30,17 @@ public sealed class CreateModel(
     
 public sealed class InputModel
     {
-        [Required, StringLength(200)]
+        [LocalizedRequired("Book_Title_Required"), StringLength(200)]
         public string Title { get; set; } = string.Empty;
 
-        [Required, StringLength(32)]
-        [Display(Name = "ISBN", ResourceType = typeof(SharedResource))]
+        [LocalizedRequired("Book_Isbn_Required"), StringLength(32)]
+        [Display(Name = "ISBN")]
         public string Isbn { get; set; } = string.Empty;
 
-        [Required, Display(Name = "Author")]
+        [LocalizedRequired("Book_Author_Required"), Display(Name = "Author")]
         public int AuthorId { get; set; }
 
-        [Required, Display(Name = "Category")]
+        [LocalizedRequired("Book_Category_Required"), Display(Name = "Category")]
         public int CategoryId { get; set; }
 
         [Range(0, 100000), Display(Name = "Total Copies")]
@@ -67,12 +68,19 @@ public sealed class InputModel
         var result = await bookService.CreateAsync(dto, cancellationToken);
         if (!result.Succeeded)
         {
-            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? localizer["Book_CreateFailed"].Value);
+            var errorMessage = result.ErrorMessage;
+if (!string.IsNullOrWhiteSpace(errorMessage) &&
+    errorMessage.Contains("ISBN", StringComparison.OrdinalIgnoreCase) &&
+    errorMessage.Contains("exists", StringComparison.OrdinalIgnoreCase))
+{
+    errorMessage = localizer["Book_DuplicateIsbn"].Value;
+}
+ModelState.AddModelError(string.Empty, errorMessage ?? localizer["Book_CreateFailed"].Value);
             await LoadDropdownsAsync(cancellationToken);
             return Page();
         }
 
-        StatusMessage = "Book added to catalog.";
+        StatusMessage = localizer["Book_AddedToCatalog"].Value;
         return RedirectToPage("Index");
     }
 
@@ -87,32 +95,6 @@ public sealed class InputModel
 
     private static string LocalizeBookFilterLabel(string? text, bool isCategory)
     {
-        if (string.IsNullOrWhiteSpace(text)) return string.Empty;
-        var isArabic = string.Equals(
-            System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
-            "ar",
-            StringComparison.OrdinalIgnoreCase);
-        if (!isArabic) return text;
-
-        var key = text.Trim().ToLowerInvariant();
-        if (isCategory)
-        {
-            return key switch
-            {
-                "fiction" => "\u062e\u064a\u0627\u0644",
-                "non-fiction" or "nonfiction" => "\u063a\u064a\u0631 \u062e\u064a\u0627\u0644\u064a",
-                "technology" => "\u062a\u0643\u0646\u0648\u0644\u0648\u062c\u064a\u0627",
-                _ => text
-            };
-        }
-
-        return key switch
-        {
-            "george orwell" => "\u062c\u0648\u0631\u062c \u0623\u0648\u0631\u0648\u064a\u0644",
-            "jane austen" => "\u062c\u064a\u0646 \u0623\u0648\u0633\u062a\u0646",
-            "sarah maclean" => "\u0633\u0627\u0631\u0627 \u0645\u0627\u0643\u0644\u064a\u0646",
-            _ => text
-        };
+        return CatalogLocalization.Localize(text, isCategory);
     }
 }
-

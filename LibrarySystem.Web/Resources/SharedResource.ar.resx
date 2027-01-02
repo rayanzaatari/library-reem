@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -31,16 +31,16 @@
     <value>تم رفض الوصول</value>
   </data>
   <data name="Email" xml:space="preserve">
-    <value>البريد الإلكتروني</value>
+    <value>\u0627\u0644\u0628\u0631\u064A\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A</value>
   </data>
   <data name="Password" xml:space="preserve">
-    <value>كلمة المرور</value>
+    <value>\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631</value>
   </data>
   <data name="ConfirmPassword" xml:space="preserve">
     <value>تأكيد كلمة المرور</value>
   </data>
   <data name="FullName" xml:space="preserve">
-    <value>الاسم الكامل</value>
+    <value>\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0643\u0627\u0645\u0644</value>
   </data>
   <data name="RememberMe" xml:space="preserve">
     <value>تذكرني</value>
@@ -231,57 +231,346 @@
   <data name="Admin_UserStatusUpdateFailed" xml:space="preserve">
     <value>تعذر تحديث حالة المستخدم.</value>
   </data>
-<data name="Nav_Users" xml:space="preserve"><value>المستخدمون</value></data>
-<data name="Home_Title" xml:space="preserve"><value>الصفحة الرئيسية</value></data>
-<data name="Home_Welcome" xml:space="preserve"><value>مرحباً</value></data>
-<data name="Home_LearnAbout" xml:space="preserve"><value>تعرف على</value></data>
-<data name="Home_AspNetLink" xml:space="preserve"><value>بناء تطبيقات الويب باستخدام ASP.NET Core</value></data>
-<data name="Privacy_Title" xml:space="preserve"><value>سياسة الخصوصية</value></data>
-<data name="Privacy_Body" xml:space="preserve"><value>استخدم هذه الصفحة لتوضيح سياسة الخصوصية لموقعك.</value></data>
-<data name="Books_Title" xml:space="preserve"><value>الكتب</value></data>
-<data name="Books_Add" xml:space="preserve"><value>إضافة كتاب</value></data>
-<data name="Books_SearchPlaceholder" xml:space="preserve"><value>ابحث بالعنوان أو ردمك...</value></data>
-<data name="Books_AllAuthors" xml:space="preserve"><value>جميع المؤلفين</value></data>
-<data name="Books_AllCategories" xml:space="preserve"><value>جميع الفئات</value></data>
-<data name="Books_Filter" xml:space="preserve"><value>تصفية</value></data>
-<data name="Books_Reset" xml:space="preserve"><value>إعادة تعيين</value></data>
-<data name="Books_ColTitle" xml:space="preserve"><value>العنوان</value></data>
-<data name="Books_ColISBN" xml:space="preserve"><value>ردمك</value></data>
-<data name="Books_ColAuthor" xml:space="preserve"><value>المؤلف</value></data>
-<data name="Books_ColCategory" xml:space="preserve"><value>الفئة</value></data>
-<data name="Books_ColCopies" xml:space="preserve"><value>النسخ</value></data>
-<data name="Books_ColActions" xml:space="preserve"><value>الإجراءات</value></data>
-<data name="Books_Edit" xml:space="preserve"><value>تعديل</value></data>
-<data name="Books_Delete" xml:space="preserve"><value>حذف</value></data>
-<data name="Books_History" xml:space="preserve"><value>السجل</value></data>
-<data name="Books_AdjustStock" xml:space="preserve"><value>تعديل المخزون</value></data>
-<data name="Books_BookLabel" xml:space="preserve"><value>الكتاب</value></data>
-<data name="Books_DeltaLabel" xml:space="preserve"><value>التغيير (+/-)</value></data>
-<data name="Books_ReasonLabel" xml:space="preserve"><value>السبب</value></data>
-<data name="Books_Apply" xml:space="preserve"><value>تطبيق</value></data>
-<data name="Authors_Title" xml:space="preserve"><value>المؤلفون</value></data>
-<data name="Authors_Add" xml:space="preserve"><value>إضافة مؤلف</value></data>
-<data name="Authors_ColName" xml:space="preserve"><value>الاسم</value></data>
-<data name="Categories_Title" xml:space="preserve"><value>الفئات</value></data>
-<data name="Loans_Title" xml:space="preserve"><value>الإعارات</value></data>
-<data name="Loans_SelectBorrower" xml:space="preserve"><value>-- اختر مستعيراً --</value></data>
-<data name="Loans_SelectBook" xml:space="preserve"><value>-- اختر كتاباً --</value></data>
-<data name="AdminUsers_Title" xml:space="preserve"><value>إدارة المستخدمين</value></data>
-<data name="AdminUsers_CreateLibrarian" xml:space="preserve"><value>إنشاء أمين مكتبة</value></data>
-<data name="AdminUsers_ColEmail" xml:space="preserve"><value>البريد الإلكتروني</value></data>
-<data name="AdminUsers_ColFullName" xml:space="preserve"><value>الاسم الكامل</value></data>
-<data name="AdminUsers_ColRole" xml:space="preserve"><value>الدور</value></data>
-<data name="AdminUsers_ColStatus" xml:space="preserve"><value>الحالة</value></data>
-<data name="AdminUsers_ColChangeRole" xml:space="preserve"><value>تغيير الدور</value></data>
-<data name="AdminUsers_Active" xml:space="preserve"><value>نشط</value></data>
-<data name="AdminUsers_Inactive" xml:space="preserve"><value>غير نشط</value></data>
-<data name="AdminUsers_Save" xml:space="preserve"><value>حفظ</value></data>
-<data name="AdminUsers_Deactivate" xml:space="preserve"><value>تعطيل</value></data>
-<data name="AdminUsers_Activate" xml:space="preserve"><value>تفعيل</value></data>
-<data name="Books_StockHistoryTitle" xml:space="preserve"><value>سجل حركة المخزون</value></data>
-<data name="Books_BookPrefix" xml:space="preserve"><value>كتاب</value></data>
-<data name="Books_DateUtc" xml:space="preserve"><value>التاريخ (UTC)</value></data>
-<data name="Books_Delta" xml:space="preserve"><value>التغيير</value></data>
-<data name="Books_By" xml:space="preserve"><value>بواسطة</value></data>
-<data name="Books_NoStockMovements" xml:space="preserve"><value>لا توجد حركات مخزون مسجلة بعد.</value></data>
-<data name="Books_NoBooksMatch" xml:space="preserve"><value>لا يوجد كتب تطابق المرشحات الحالية.</value></data><data name="Books_ColIsbn" xml:space="preserve"><value>ردمك</value></data><data name="Category_Fiction" xml:space="preserve"><value>خيال</value></data><data name="Category_NonFiction" xml:space="preserve"><value>غير خيالي</value></data><data name="Category_Technology" xml:space="preserve"><value>تكنولوجيا</value></data><data name="Users" xml:space="preserve"><value>المستخدمون</value></data><data name="AdminUsers_LibraryAdmin" xml:space="preserve"><value>مسؤول المكتبة</value></data><data name="Role_Member" xml:space="preserve"><value>عضو</value></data><data name="Role_Admin" xml:space="preserve"><value>مسؤول</value></data><data name="Role_Librarian" xml:space="preserve"><value>أمين مكتبة</value></data><data name="BorrowerLoans_NoActive" xml:space="preserve"><value>لا توجد لديك استعارات نشطة.</value></data><data name="Common_Status" xml:space="preserve"><value>الحالة</value></data><data name="Common_Cancel" xml:space="preserve"><value>إلغاء</value></data><data name="Categories_AddTitle" xml:space="preserve"><value>إضافة تصنيف</value></data><data name="BorrowerLoans_NoReturned" xml:space="preserve"><value>لم تقم بإرجاع أي استعارات بعد.</value></data><data name="Lang_English" xml:space="preserve"><value>الإنجليزية</value></data><data name="Categories_DeleteConfirm" xml:space="preserve"><value>هل أنت متأكد من أنك تريد حذف</value></data><data name="BorrowerLoans_ReturnedUtc" xml:space="preserve"><value>تاريخ الإرجاع (UTC)</value></data><data name="Categories_DeleteTitle" xml:space="preserve"><value>حذف التصنيف</value></data><data name="Common_SaveChanges" xml:space="preserve"><value>حفظ التغييرات</value></data><data name="BorrowerLoans_PastTitle" xml:space="preserve"><value>الاستعارات السابقة</value></data><data name="Categories_EditTitle" xml:space="preserve"><value>تعديل التصنيف</value></data><data name="BorrowerLoans_CurrentTitle" xml:space="preserve"><value>الاستعارات الحالية</value></data><data name="Common_Save" xml:space="preserve"><value>حفظ</value></data></root>
+  <data name="Nav_Users" xml:space="preserve">
+    <value>المستخدمون</value>
+  </data>
+  <data name="Home_Title" xml:space="preserve">
+    <value>الصفحة الرئيسية</value>
+  </data>
+  <data name="Home_Welcome" xml:space="preserve">
+    <value>مرحباً</value>
+  </data>
+  <data name="Home_LearnAbout" xml:space="preserve">
+    <value>تعرف على</value>
+  </data>
+  <data name="Home_AspNetLink" xml:space="preserve">
+    <value>بناء تطبيقات الويب باستخدام ASP.NET Core</value>
+  </data>
+  <data name="Privacy_Title" xml:space="preserve">
+    <value>سياسة الخصوصية</value>
+  </data>
+  <data name="Privacy_Body" xml:space="preserve">
+    <value>استخدم هذه الصفحة لتوضيح سياسة الخصوصية لموقعك.</value>
+  </data>
+  <data name="Books_Title" xml:space="preserve">
+    <value>الكتب</value>
+  </data>
+  <data name="Books_Add" xml:space="preserve">
+    <value>إضافة كتاب</value>
+  </data>
+  <data name="Books_SearchPlaceholder" xml:space="preserve">
+    <value>ابحث بالعنوان أو ردمك...</value>
+  </data>
+  <data name="Books_AllAuthors" xml:space="preserve">
+    <value>جميع المؤلفين</value>
+  </data>
+  <data name="Books_AllCategories" xml:space="preserve">
+    <value>جميع الفئات</value>
+  </data>
+  <data name="Books_Filter" xml:space="preserve">
+    <value>تصفية</value>
+  </data>
+  <data name="Books_Reset" xml:space="preserve">
+    <value>إعادة تعيين</value>
+  </data>
+  <data name="Books_ColTitle" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Books_ColISBN" xml:space="preserve">
+    <value>ردمك</value>
+  </data>
+  <data name="Books_ColAuthor" xml:space="preserve">
+    <value>المؤلف</value>
+  </data>
+  <data name="Books_ColCategory" xml:space="preserve">
+    <value>الفئة</value>
+  </data>
+  <data name="Books_ColCopies" xml:space="preserve">
+    <value>النسخ</value>
+  </data>
+  <data name="Books_ColActions" xml:space="preserve">
+    <value>الإجراءات</value>
+  </data>
+  <data name="Books_Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="Books_Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Books_History" xml:space="preserve">
+    <value>السجل</value>
+  </data>
+  <data name="Books_AdjustStock" xml:space="preserve">
+    <value>تعديل المخزون</value>
+  </data>
+  <data name="Books_BookLabel" xml:space="preserve">
+    <value>الكتاب</value>
+  </data>
+  <data name="Books_DeltaLabel" xml:space="preserve">
+    <value>التغيير (+/-)</value>
+  </data>
+  <data name="Books_ReasonLabel" xml:space="preserve">
+    <value>السبب</value>
+  </data>
+  <data name="Books_Apply" xml:space="preserve">
+    <value>تطبيق</value>
+  </data>
+  <data name="Authors_Title" xml:space="preserve">
+    <value>المؤلفون</value>
+  </data>
+  <data name="Authors_Add" xml:space="preserve">
+    <value>إضافة مؤلف</value>
+  </data>
+  <data name="Authors_ColName" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Categories_Title" xml:space="preserve">
+    <value>الفئات</value>
+  </data>
+  <data name="Loans_Title" xml:space="preserve">
+    <value>الإعارات</value>
+  </data>
+  <data name="Loans_SelectBorrower" xml:space="preserve">
+    <value>-- اختر مستعيراً --</value>
+  </data>
+  <data name="Loans_SelectBook" xml:space="preserve">
+    <value>-- اختر كتاباً --</value>
+  </data>
+  <data name="AdminUsers_Title" xml:space="preserve">
+    <value>إدارة المستخدمين</value>
+  </data>
+  <data name="AdminUsers_CreateLibrarian" xml:space="preserve">
+    <value>إنشاء أمين مكتبة</value>
+  </data>
+  <data name="AdminUsers_ColEmail" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="AdminUsers_ColFullName" xml:space="preserve">
+    <value>الاسم الكامل</value>
+  </data>
+  <data name="AdminUsers_ColRole" xml:space="preserve">
+    <value>الدور</value>
+  </data>
+  <data name="AdminUsers_ColStatus" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="AdminUsers_ColChangeRole" xml:space="preserve">
+    <value>تغيير الدور</value>
+  </data>
+  <data name="AdminUsers_Active" xml:space="preserve">
+    <value>نشط</value>
+  </data>
+  <data name="AdminUsers_Inactive" xml:space="preserve">
+    <value>غير نشط</value>
+  </data>
+  <data name="AdminUsers_Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="AdminUsers_Deactivate" xml:space="preserve">
+    <value>تعطيل</value>
+  </data>
+  <data name="AdminUsers_Activate" xml:space="preserve">
+    <value>تفعيل</value>
+  </data>
+  <data name="Books_StockHistoryTitle" xml:space="preserve">
+    <value>سجل حركة المخزون</value>
+  </data>
+  <data name="Books_BookPrefix" xml:space="preserve">
+    <value>كتاب</value>
+  </data>
+  <data name="Books_DateUtc" xml:space="preserve">
+    <value>التاريخ (UTC)</value>
+  </data>
+  <data name="Books_Delta" xml:space="preserve">
+    <value>التغيير</value>
+  </data>
+  <data name="Books_By" xml:space="preserve">
+    <value>بواسطة</value>
+  </data>
+  <data name="Books_NoStockMovements" xml:space="preserve">
+    <value>لا توجد حركات مخزون مسجلة بعد.</value>
+  </data>
+  <data name="Books_NoBooksMatch" xml:space="preserve">
+    <value>لا يوجد كتب تطابق المرشحات الحالية.</value>
+  </data>
+  <data name="Category_Fiction" xml:space="preserve">
+    <value>خيال</value>
+  </data>
+  <data name="Category_NonFiction" xml:space="preserve">
+    <value>غير خيالي</value>
+  </data>
+  <data name="Category_Technology" xml:space="preserve">
+    <value>تكنولوجيا</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>المستخدمون</value>
+  </data>
+  <data name="AdminUsers_LibraryAdmin" xml:space="preserve">
+    <value>مسؤول المكتبة</value>
+  </data>
+  <data name="Role_Member" xml:space="preserve">
+    <value>عضو</value>
+  </data>
+  <data name="Role_Admin" xml:space="preserve">
+    <value>مسؤول</value>
+  </data>
+  <data name="Role_Librarian" xml:space="preserve">
+    <value>أمين مكتبة</value>
+  </data>
+  <data name="BorrowerLoans_NoActive" xml:space="preserve">
+    <value>لا توجد لديك استعارات نشطة.</value>
+  </data>
+  <data name="Common_Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Categories_AddTitle" xml:space="preserve">
+    <value>إضافة تصنيف</value>
+  </data>
+  <data name="BorrowerLoans_NoReturned" xml:space="preserve">
+    <value>لم تقم بإرجاع أي استعارات بعد.</value>
+  </data>
+  <data name="Lang_English" xml:space="preserve">
+    <value>الإنجليزية</value>
+  </data>
+  <data name="Categories_DeleteConfirm" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف</value>
+  </data>
+  <data name="BorrowerLoans_ReturnedUtc" xml:space="preserve">
+    <value>تاريخ الإرجاع (UTC)</value>
+  </data>
+  <data name="Categories_DeleteTitle" xml:space="preserve">
+    <value>حذف التصنيف</value>
+  </data>
+  <data name="Common_SaveChanges" xml:space="preserve">
+    <value>حفظ التغييرات</value>
+  </data>
+  <data name="BorrowerLoans_PastTitle" xml:space="preserve">
+    <value>الاستعارات السابقة</value>
+  </data>
+  <data name="Categories_EditTitle" xml:space="preserve">
+    <value>تعديل التصنيف</value>
+  </data>
+  <data name="BorrowerLoans_CurrentTitle" xml:space="preserve">
+    <value>الاستعارات الحالية</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Book_Deleted" xml:space="preserve">
+    <value>تم حذف الكتاب.</value>
+  </data>
+  <data name="Book_Updated" xml:space="preserve">
+    <value>تم تحديث الكتاب بنجاح.</value>
+  </data>
+  <data name="Books_TotalCopies" xml:space="preserve">
+    <value>إجمالي النسخ</value>
+  </data>
+  <data name="Books_Edit_Title" xml:space="preserve">
+    <value>تعديل كتاب</value>
+  </data>
+  <data name="Book_DuplicateIsbn" xml:space="preserve">
+    <value>يوجد كتاب برقم ISBN هذا بالفعل.</value>
+  </data>
+  <data name="Books_Isbn" xml:space="preserve">
+    <value>الرقم الدولي المعياري (ISBN)</value>
+  </data>
+  <data name="Books_IsbnSample3" xml:space="preserve">
+    <value>978-1-61729-456-3</value>
+  </data>
+  <data name="Books_IsbnSuggestions" xml:space="preserve">
+    <value>اقتراحات ISBN</value>
+  </data>
+  <data name="Books_IsbnSample1" xml:space="preserve">
+    <value>978-0-14-044913-6</value>
+  </data>
+  <data name="Books_IsbnSample2" xml:space="preserve">
+    <value>978-0-262-03384-8</value>
+  </data>
+  <data name="Books_Create_Title" xml:space="preserve">
+    <value>إضافة كتاب</value>
+  </data>
+  <data name="Books_SelectCategory" xml:space="preserve">
+    <value>-- اختر الفئة --</value>
+  </data>
+  <data name="Book_TotalCopies" xml:space="preserve">
+    <value>إجمالي النسخ</value>
+  </data>
+  <data name="Book_Title" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Books_SelectAuthor" xml:space="preserve">
+    <value>-- اختر المؤلف --</value>
+  </data>
+  <data name="SelectAuthor" xml:space="preserve">
+    <value>-- اختر المؤلف --</value>
+  </data>
+  <data name="SelectCategory" xml:space="preserve">
+    <value>-- اختر الفئة --</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Authors_Delete_Confirm" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا المؤلف؟</value>
+  </data>
+  <data name="Authors_Delete_Title" xml:space="preserve">
+    <value>حذف مؤلف</value>
+  </data>
+  <data name="Authors_Edit_Title" xml:space="preserve">
+    <value>تعديل مؤلف</value>
+  </data>
+  <data name="Authors_FullName" xml:space="preserve">
+    <value>الاسم الكامل</value>
+  </data>
+  <data name="Admin_Users_Create_Title" xml:space="preserve">
+    <value>\u0625\u0646\u0634\u0627\u0621 \u0623\u0645\u064A\u0646 \u0645\u0643\u062A\u0628\u0629</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>\u0625\u0646\u0634\u0627\u0621</value>
+  </data>
+  <data name="User_Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="User_Email" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="Admin_CreateLibrarian_Title" xml:space="preserve">
+    <value>إنشاء أمين مكتبة</value>
+  </data>
+  <data name="Common_Create" xml:space="preserve">
+    <value>إنشاء</value>
+  </data>
+  <data name="User_FullName" xml:space="preserve">
+    <value>الاسم الكامل</value>
+  </data>
+  <data name="Category_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Book_Isbn_Required" xml:space="preserve">
+    <value>حقل الرقم الدولي مطلوب</value>
+  </data>
+  <data name="Book_Title_Required" xml:space="preserve">
+    <value>حقل العنوان مطلوب</value>
+  </data>
+  <data name="Book_Category_Required" xml:space="preserve">
+    <value>حقل الفئة مطلوب</value>
+  </data>
+  <data name="Book_Author_Required" xml:space="preserve">
+    <value>حقل المؤلف مطلوب</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Book_AddedToCatalog" xml:space="preserve">
+    <value>تمت إضافة الكتاب إلى الفهرس بنجاح.</value>
+  </data>
+</root>

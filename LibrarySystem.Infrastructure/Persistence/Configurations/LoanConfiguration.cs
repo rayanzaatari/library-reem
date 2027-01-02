@@ -1,4 +1,4 @@
-﻿using LibrarySystem.Domain.Entities;
+using LibrarySystem.Domain.Entities;
 using LibrarySystem.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -23,6 +23,6 @@ public class LoanConfiguration : IEntityTypeConfiguration<Loan>
         builder.HasOne(l => l.Book)
             .WithMany()
             .HasForeignKey(l => l.BookId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

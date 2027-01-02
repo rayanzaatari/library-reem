@@ -70,4 +70,13 @@ public class Book
         if (quantity <= 0)
             throw new DomainException("Stock_QuantityMustBePositive", "Quantity must be positive.");
     }
+
+    public bool IsDeleted { get; set; }
+    public DateTime? DeletedAtUtc { get; set; }
+
+    public void MarkDeleted(DateTime? deletedAtUtc = null)
+    {
+        IsDeleted = true;
+        DeletedAtUtc = deletedAtUtc ?? DateTime.UtcNow;
+    }
 }

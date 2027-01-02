@@ -1,14 +1,16 @@
-﻿@page "{id:int}"
+@page "{id:int}"
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> Localizer
 @model LibrarySystem.Web.Pages.Authors.DeleteModel
 @{
-    ViewData["Title"] = "Delete Author";
+    ViewData["Title"] = Localizer["Authors_Delete_Title"].Value;
 }
 
-<h1>Delete Author</h1>
+<h1>@Localizer["Authors_Delete_Title"]</h1>
 
-<p>Are you sure you want to delete <strong>@Model.Author?.Name</strong>?</p>
+<p>@Html.Raw(string.Format(Localizer["Authors_Delete_Confirm"].Value, "<strong>@Model.Author?.Name</strong>"))</p>
 
 <form method="post">
-    <button type="submit" class="btn btn-danger">Delete</button>
-    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-danger">@Localizer["Common_Delete"]</button>
+    <a asp-page="Index" class="btn btn-secondary">@Localizer["Common_Cancel"]</a>
 </form>

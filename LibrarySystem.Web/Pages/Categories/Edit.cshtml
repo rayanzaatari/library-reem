@@ -1,7 +1,8 @@
 @page "{id:int}"
+@inject IStringLocalizer<SharedResource> Localizer
 @model LibrarySystem.Web.Pages.Categories.EditModel
 @{
-    ViewData["Title"] = "Edit Category";
+    ViewData["Title"] = Localizer["Categories_EditTitle"].Value;
 }
 
 <h1>@Localizer["Categories_EditTitle"]</h1>
@@ -10,14 +11,41 @@
     <input type="hidden" asp-for="Input.Id" />
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     <div class="mb-3">
-        <label asp-for="Input.Name" class="form-label"></label>
-        <input asp-for="Input.Name" class="form-control" />
+        <label asp-for="Input.Name" class="form-label">@Localizer["Category_Name"]</label>
+        <div class="input-group">
+            <input asp-for="Input.Name" id="categoryNameInput" class="form-control" list="category-suggestions" autocomplete="off" />
+            <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Suggestions">
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><button type="button" class="dropdown-item category-suggestion" data-value="@Localizer["Category_Fiction"]">@Localizer["Category_Fiction"]</button></li>
+                <li><button type="button" class="dropdown-item category-suggestion" data-value="@Localizer["Category_NonFiction"]">@Localizer["Category_NonFiction"]</button></li>
+                <li><button type="button" class="dropdown-item category-suggestion" data-value="@Localizer["Category_Technology"]">@Localizer["Category_Technology"]</button></li>
+            </ul>
+        </div>
         <span asp-validation-for="Input.Name" class="text-danger"></span>
     </div>
     <button type="submit" class="btn btn-primary">@Localizer["Common_Save"]</button>
     <a asp-page="Index" class="btn btn-secondary">@Localizer["Common_Cancel"]</a>
+
+    <datalist id="category-suggestions">
+        <option value="@Localizer["Category_Fiction"]"></option>
+        <option value="@Localizer["Category_NonFiction"]"></option>
+        <option value="@Localizer["Category_Technology"]"></option>
+    </datalist>
 </form>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.querySelectorAll(".category-suggestion").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const input = document.getElementById("categoryNameInput");
+                if (input) {
+                    input.value = btn.dataset.value || "";
+                    input.dispatchEvent(new Event("input", { bubbles: true }));
+                    input.focus();
+                }
+            });
+        });
+    </script>
 }

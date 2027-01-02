@@ -1,4 +1,4 @@
-﻿using LibrarySystem.Application.Interfaces;
+using LibrarySystem.Application.Interfaces;
 using LibrarySystem.Domain.Entities;
 using LibrarySystem.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -64,6 +64,12 @@ public sealed class BookRepository(LibraryDbContext dbContext) : IBookRepository
 
     public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>
         dbContext.SaveChangesAsync(cancellationToken);
+
+    public Task<bool> HasAnyLoansAsync(int bookId, CancellationToken cancellationToken = default) =>
+        dbContext.Loans.AnyAsync(l => l.BookId == bookId && l.ReturnedAtUtc == null, cancellationToken);
+
+    public Task<bool> AuthorHasBooksAsync(int authorId, CancellationToken cancellationToken = default) =>
+        dbContext.Books.AnyAsync(b => b.AuthorId == authorId, cancellationToken);
 
     public Task RemoveAsync(Book book, CancellationToken cancellationToken = default)
     {

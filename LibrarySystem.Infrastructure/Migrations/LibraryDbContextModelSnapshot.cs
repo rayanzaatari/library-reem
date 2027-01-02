@@ -57,6 +57,14 @@ namespace LibrarySystem.Infrastructure.Migrations
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("DeletedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
                     b.Property<string>("Isbn")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -408,7 +416,7 @@ namespace LibrarySystem.Infrastructure.Migrations
                     b.HasOne("LibrarySystem.Domain.Entities.Book", "Book")
                         .WithMany()
                         .HasForeignKey("BookId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("LibrarySystem.Infrastructure.Identity.ApplicationUser", null)
@@ -425,7 +433,7 @@ namespace LibrarySystem.Infrastructure.Migrations
                     b.HasOne("LibrarySystem.Domain.Entities.Book", "Book")
                         .WithMany()
                         .HasForeignKey("BookId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Book");

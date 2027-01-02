@@ -59,6 +59,12 @@ public class IndexModel : PageModel
 
     public async Task<IActionResult> OnPostChangeRoleAsync(string userId, string newRole)
     {
+        if (!ModelState.IsValid || string.IsNullOrWhiteSpace(userId))
+        {
+            ErrorMessage = "User not found.";
+            return RedirectToPage();
+        }
+
         CurrentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
         if (!AppRoles.All.Contains(newRole))
@@ -105,6 +111,12 @@ public class IndexModel : PageModel
 
     public async Task<IActionResult> OnPostToggleActiveAsync(string userId)
     {
+        if (!ModelState.IsValid || string.IsNullOrWhiteSpace(userId))
+        {
+            ErrorMessage = "User not found.";
+            return RedirectToPage();
+        }
+
         CurrentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
         var user = await _userManager.FindByIdAsync(userId);

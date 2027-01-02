@@ -1,34 +1,35 @@
-﻿@page
+@page
+@inject IStringLocalizer<SharedResource> Localizer
 @model LibrarySystem.Web.Pages.Admin.Users.CreateModel
 @{
-    ViewData["Title"] = "Create Librarian";
+    ViewData["Title"] = Localizer["Admin_CreateLibrarian_Title"].Value;
 }
 
-<h1 class="h3 mb-3">Create Librarian</h1>
+<h1 class="h3 mb-3">@Localizer["Admin_CreateLibrarian_Title"]</h1>
 
 <form method="post" class="col-md-6">
     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
     <div class="mb-3">
-        <label asp-for="Input.FullName" class="form-label"></label>
+        <label asp-for="Input.FullName" class="form-label">@Localizer["User_FullName"]</label>
         <input asp-for="Input.FullName" class="form-control" />
         <span asp-validation-for="Input.FullName" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-        <label asp-for="Input.Email" class="form-label"></label>
+        <label asp-for="Input.Email" class="form-label">@Localizer["User_Email"]</label>
         <input asp-for="Input.Email" class="form-control" />
         <span asp-validation-for="Input.Email" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-        <label asp-for="Input.Password" class="form-label"></label>
+        <label asp-for="Input.Password" class="form-label">@Localizer["User_Password"]</label>
         <input asp-for="Input.Password" class="form-control" />
         <span asp-validation-for="Input.Password" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary">Create</button>
-    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-primary">@Localizer["Common_Create"]</button>
+    <a asp-page="Index" class="btn btn-secondary">@Localizer["Common_Cancel"]</a>
 </form>
 
 @section Scripts {

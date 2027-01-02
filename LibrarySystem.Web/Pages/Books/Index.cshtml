@@ -1,4 +1,6 @@
 @page
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> Localizer
 @model LibrarySystem.Web.Pages.Books.IndexModel
 @{
     ViewData["Title"] = Localizer["Books_Title"].Value;
@@ -12,7 +14,7 @@
 @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
 {
     <div class="alert alert-info alert-dismissible fade show" role="alert">
-        @Model.StatusMessage
+        @MapDeleteError(Model.StatusMessage)
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 }
@@ -95,7 +97,7 @@
             </div>
             <div class="col-md-4">
                 <label class="form-label" for="StockReason">@Localizer["Books_ReasonLabel"]</label>
-                <input id="StockReason" name="StockReason" type="text" class="form-control" maxlength="200" required />
+                <input id="StockReason" name="StockReason" autocomplete="off" type="text" class="form-control" maxlength="200" required />
             </div>
             <div class="col-md-2 d-flex align-items-end">
                 <button type="submit" class="btn btn-primary w-100">@Localizer["Books_Apply"]</button>
@@ -162,31 +164,11 @@
     }
     private static string LocalizeAuthorName(string? name)
     {
-        if (string.IsNullOrWhiteSpace(name)) return string.Empty;
-        var isArabic = string.Equals(
-            System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
-            "ar",
-            StringComparison.OrdinalIgnoreCase);
-        if (!isArabic) return name;
-
-        return name.Trim().ToLowerInvariant() switch
-        {
-            "george orwell" => "\u062c\u0648\u0631\u062c \u0623\u0648\u0631\u0648\u064a\u0644",
-            "jane austen" => "\u062c\u064a\u0646 \u0623\u0648\u0633\u062a\u0646",
-            "sarah maclean" => "\u0633\u0627\u0631\u0627 \u0645\u0627\u0643\u0644\u064a\u0646",
-            _ => name
-        };
+        return CatalogLocalization.Localize(name, isCategory: false);
     }
     private string LocalizeCategoryName(string? name)
     {
-        if (string.IsNullOrWhiteSpace(name)) return string.Empty;
-        return name.Trim().ToLowerInvariant() switch
-        {
-            "fiction" => Localizer["Category_Fiction"].Value,
-            "non-fiction" or "nonfiction" => Localizer["Category_NonFiction"].Value,
-            "technology" => Localizer["Category_Technology"].Value,
-            _ => name
-        };
+        return CatalogLocalization.Localize(name, isCategory: true);
     }
 }
 
@@ -275,3 +257,14 @@
   input.form?.addEventListener("submit", syncFromDisplay);
 })();
 </script>
+@functions {
+    private string MapDeleteError(object? raw)
+    {
+        var err = raw?.ToString();
+        if (string.IsNullOrWhiteSpace(err)) return string.Empty;
+        if (err.Contains("has books", StringComparison.OrdinalIgnoreCase)
+            || err.Contains("loan", StringComparison.OrdinalIgnoreCase))
+            return Localizer["Common_Delete_HasLoans"].Value;
+        return err;
+    }
+}

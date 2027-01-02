@@ -34,6 +34,11 @@ public class BookConfiguration : IEntityTypeConfiguration<Book>
             .HasForeignKey(b => b.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        builder.Property(b => b.IsDeleted)
+            .HasDefaultValue(false);
+
+        builder.Property(b => b.DeletedAtUtc);
+
         builder.ToTable(t =>
         {
             t.HasCheckConstraint("CK_Books_TotalCopies", "[TotalCopies] >= 0");

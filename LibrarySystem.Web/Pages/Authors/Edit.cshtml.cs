@@ -1,3 +1,4 @@
+using LibrarySystem.Web.Helpers;
 using LibrarySystem.Web;
 using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Authorization;
@@ -23,7 +24,7 @@ public sealed class InputModel
 
         [Required]
         [StringLength(150)]
-        [Display(Name = "FullName", ResourceType = typeof(SharedResource))]
+        [Display(Name = "FullName")]
         public string Name { get; set; } = string.Empty;
     }
 
@@ -33,7 +34,7 @@ public sealed class InputModel
         if (author is null)
             return NotFound();
 
-        Input = new InputModel { Id = author.Id, Name = author.Name };
+        Input = new InputModel { Id = author.Id, Name = AuthorLocalization.Localize(author.Name) };
         return Page();
     }
 

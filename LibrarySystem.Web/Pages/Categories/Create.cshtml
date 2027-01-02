@@ -1,7 +1,8 @@
 @page
+@inject IStringLocalizer<SharedResource> Localizer
 @model LibrarySystem.Web.Pages.Categories.CreateModel
 @{
-    ViewData["Title"] = "Add Category";
+    ViewData["Title"] = Localizer["Categories_AddTitle"].Value;
 }
 
 <h1>@Localizer["Categories_AddTitle"]</h1>
@@ -9,13 +10,26 @@
 <form method="post">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     <div class="mb-3">
-        <label asp-for="Input.Name" class="form-label"></label>
-        <input asp-for="Input.Name" class="form-control" />
+        <label asp-for="Input.Name" class="form-label">@Localizer["Category_Name"]</label>
+        <input asp-for="Input.Name" class="form-control" / list="category-suggestions">
         <span asp-validation-for="Input.Name" class="text-danger"></span>
     </div>
     <button type="submit" class="btn btn-primary">@Localizer["Common_Save"]</button>
     <a asp-page="Index" class="btn btn-secondary">@Localizer["Common_Cancel"]</a>
 </form>
+
+<datalist id="category-suggestions">
+    <option value="خيال"></option>
+    <option value="روايات"></option>
+    <option value="تاريخ"></option>
+    <option value="علوم"></option>
+    <option value="فلسفة"></option>
+    <option value="أدب"></option>
+    <option value="برمجة"></option>
+    <option value="Fiction"></option>
+    <option value="History"></option>
+    <option value="Science"></option>
+</datalist>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

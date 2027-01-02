@@ -1,3 +1,4 @@
+using LibrarySystem.Web.Localization;
 using LibrarySystem.Web;
 using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Authorization;
@@ -35,7 +36,7 @@ public sealed class InputModel
         public string Title { get; set; } = string.Empty;
 
         [Required, StringLength(32)]
-        [Display(Name = "ISBN", ResourceType = typeof(SharedResource))]
+        [Display(Name = "ISBN")]
         public string Isbn { get; set; } = string.Empty;
 
         [Required, Display(Name = "Author")]
@@ -90,12 +91,19 @@ public sealed class InputModel
         var result = await bookService.UpdateAsync(Input.Id, dto, cancellationToken);
         if (!result.Succeeded)
         {
-            ModelState.AddModelError(string.Empty, result.ErrorMessage ?? localizer["Book_UpdateFailed"].Value);
+            var errorMessage = result.ErrorMessage;
+if (!string.IsNullOrWhiteSpace(errorMessage) &&
+    errorMessage.Contains("ISBN", StringComparison.OrdinalIgnoreCase) &&
+    errorMessage.Contains("exists", StringComparison.OrdinalIgnoreCase))
+{
+    errorMessage = localizer["Book_DuplicateIsbn"].Value;
+}
+ModelState.AddModelError(string.Empty, errorMessage ?? localizer["Book_UpdateFailed"].Value);
             await LoadDropdownsAsync(cancellationToken);
             return Page();
         }
 
-        StatusMessage = "Book updated.";
+        StatusMessage = localizer["Book_Updated"].Value;
         return RedirectToPage("Index");
     }
 
@@ -107,35 +115,8 @@ public sealed class InputModel
         AuthorOptions = new SelectList(authors.OrderBy(a => a.Name).Select(a => new { a.Id, Name = LocalizeBookFilterLabel(a.Name, false) }), "Id", "Name", Input.AuthorId);
         CategoryOptions = new SelectList(categories.OrderBy(c => c.Name).Select(c => new { c.Id, Name = LocalizeBookFilterLabel(c.Name, true) }), "Id", "Name", Input.CategoryId);
     }
-
-    private static string LocalizeBookFilterLabel(string? text, bool isCategory)
+    private string LocalizeBookFilterLabel(string? text, bool isCategory)
     {
-        if (string.IsNullOrWhiteSpace(text)) return string.Empty;
-        var isArabic = string.Equals(
-            System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
-            "ar",
-            StringComparison.OrdinalIgnoreCase);
-        if (!isArabic) return text;
-
-        var key = text.Trim().ToLowerInvariant();
-        if (isCategory)
-        {
-            return key switch
-            {
-                "fiction" => "\u062e\u064a\u0627\u0644",
-                "non-fiction" or "nonfiction" => "\u063a\u064a\u0631 \u062e\u064a\u0627\u0644\u064a",
-                "technology" => "\u062a\u0643\u0646\u0648\u0644\u0648\u062c\u064a\u0627",
-                _ => text
-            };
-        }
-
-        return key switch
-        {
-            "george orwell" => "\u062c\u0648\u0631\u062c \u0623\u0648\u0631\u0648\u064a\u0644",
-            "jane austen" => "\u062c\u064a\u0646 \u0623\u0648\u0633\u062a\u0646",
-            "sarah maclean" => "\u0633\u0627\u0631\u0627 \u0645\u0627\u0643\u0644\u064a\u0646",
-            _ => text
-        };
+        return CatalogLocalization.Localize(text, isCategory);
     }
 }
-

@@ -129,8 +129,8 @@ public sealed class BookService(IBookRepository repository, LibraryDbContext dbC
         if (book is null)
             return OperationResult.NotFound("Book not found.");
 
-        if (await repository.HasActiveLoansAsync(id, cancellationToken))
-            return OperationResult.Conflict("Cannot delete a book that has active loans.");
+        if (await repository.HasAnyLoansAsync(id, cancellationToken))
+                return OperationResult.Conflict("Cannot delete a book because it has loan records.");
 
         try
         {

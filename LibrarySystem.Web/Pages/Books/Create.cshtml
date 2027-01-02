@@ -53,3 +53,28 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }
+
+<script id="ar-total-copies-digits">
+(() => {
+  const isArabic = (document.documentElement.lang || "").toLowerCase().startsWith("ar")
+    || document.documentElement.dir === "rtl";
+  if (!isArabic) return;
+
+  const input = document.querySelector('input[name="Input.TotalCopies"], #Input_TotalCopies');
+  if (!input) return;
+
+  const toArabicDigits = (v) => String(v).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+  const toLatinDigits = (v) => String(v).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+
+  // Wrap in a visible Arabic-digit display if type="number" forces Latin digits
+  const badge = document.createElement("small");
+  badge.className = "form-text text-muted d-block mt-1";
+  const sync = () => {
+    const rawVal = toLatinDigits(input.value || "0");
+    badge.textContent = toArabicDigits(rawVal);
+  };
+  input.insertAdjacentElement("afterend", badge);
+  input.addEventListener("input", sync);
+  sync();
+})();
+</script>

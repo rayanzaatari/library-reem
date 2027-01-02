@@ -97,46 +97,38 @@ ModelState.AddModelError(string.Empty, errorMessage ?? localizer["Book_CreateFai
     {
         if (string.IsNullOrWhiteSpace(text)) return string.Empty;
 
+        var trimmed = text.Trim();
+        var key = trimmed.ToLowerInvariant();
         var lang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-        var key = text.Trim().ToLowerInvariant();
 
         if (string.Equals(lang, "fr", StringComparison.OrdinalIgnoreCase))
         {
             if (isCategory)
             {
-                return key switch
-                {
-                    "fiction" => "Roman",
-                    "non-fiction" or "nonfiction" => "Documentaires",
-                    "technology" => "Technologie",
-                            _ => text
-                };
+                if (trimmed == "خيالي" || key is "fiction" or "roman") return "Roman";
+                if (trimmed == "غير خيالي" || key is "non-fiction" or "nonfiction" or "documentaires" or "documentaire") return "Documentaires";
+                if (trimmed == "التقنية" || key is "technology" or "technologie") return "Technologie";
+                return trimmed;
             }
 
-            return text;
+            if (trimmed == "جين أوستن" || key == "jane austen") return "Jane Austen";
+            return trimmed;
         }
 
-        if (!string.Equals(lang, "ar", StringComparison.OrdinalIgnoreCase))
-            return text;
-
-        if (isCategory)
+        if (string.Equals(lang, "ar", StringComparison.OrdinalIgnoreCase))
         {
-            return key switch
+            if (isCategory)
             {
-                "fiction" => "\u062e\u064a\u0627\u0644",
-                "non-fiction" or "nonfiction" => "\u063a\u064a\u0631 \u062e\u064a\u0627\u0644\u064a",
-                "technology" => "\u062a\u0643\u0646\u0648\u0644\u0648\u062c\u064a\u0627",
-                    _ => text
-            };
+                if (key is "fiction" or "roman") return "خيالي";
+                if (key is "non-fiction" or "nonfiction" or "documentaires" or "documentaire") return "غير خيالي";
+                if (key is "technology" or "technologie") return "التقنية";
+                return trimmed;
+            }
+
+            if (key == "jane austen") return "جين أوستن";
+            return trimmed;
         }
-        return key switch
-        {
-            "george orwell" => "\u062c\u0648\u0631\u062c \u0623\u0648\u0631\u0648\u064a\u0644",
-            "jane austen" => "\u062c\u064a\u0646 \u0623\u0648\u0633\u062a\u0646",
-            "sarah maclean" => "\u0633\u0627\u0631\u0627 \u0645\u0627\u0643\u0644\u064a\u0646",
-            _ => text
-        };
+
+        return trimmed;
     }
-
-
 }
